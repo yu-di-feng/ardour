@@ -1283,6 +1283,44 @@ _gdk_quartz_synthesize_null_key_event (GdkWindow *window)
 {
   GdkEvent *event;
 
+  /* If the text input client committed text (e.g. the user picked a
+   * candidate with the mouse), deliver it as key events instead. */
+  {
+    gchar *insert_str = g_object_get_data (G_OBJECT (window), TIC_INSERT_TEXT);
+    GdkWindowObject *private = GDK_WINDOW_OBJECT (window);
+    GdkWindowImplQuartz *impl = GDK_WINDOW_IMPL_QUARTZ (private->impl);
+    NSView *view = impl ? impl->view : NULL;
+
+    if (insert_str && *insert_str && view)
+      {
+        const gchar *p;
+
+        for (p = insert_str; *p; p = g_utf8_next_char (p))
+          {
+            gunichar ch = g_utf8_get_char (p);
+            gchar buf[6];
+            gint len = g_unichar_to_utf8 (ch, buf);
+            buf[len] = '\0';
+
+            event = gdk_event_new (GDK_KEY_PRESS);
+            event->any.type = GDK_KEY_PRESS;
+            event->key.window = window;
+            event->key.state = 0;
+            event->key.time = GDK_CURRENT_TIME;
+            event->key.hardware_keycode = 0;
+            event->key.group = 0;
+            event->key.is_modifier = 0;
+            event->key.keyval = gdk_unicode_to_keyval (ch);
+            event->key.string = g_strdup (buf);
+            event->key.length = len;
+            append_event (event, FALSE);
+          }
+
+        g_object_set_data_full (G_OBJECT (window), TIC_INSERT_TEXT, NULL, g_free);
+        return;
+      }
+  }
+
   event = gdk_event_new (GDK_KEY_PRESS);
   event->any.type = GDK_KEY_PRESS;
   event->key.window = window;
@@ -1667,6 +1705,101 @@ gdk_event_translate (GdkEvent *event,
         type = _gdk_quartz_keys_event_type (nsevent);
         if (type == GDK_NOTHING)
           return_val = FALSE;
+        else if (type == GDK_KEY_PRESS &&
+                 [nsevent type] == NSKeyDown &&
+                 ([nsevent modifierFlags] & (NSCommandKeyMask | NSControlKeyMask | NSAlternateKeyMask)) == 0)
+          {
+            /* Route plain key presses through the macOS text input system
+             * so that input methods (e.g. for CJK languages) can process
+             * them. The NSTextInputClient implementation in GdkQuartzView
+             * stores committed text in TIC_INSERT_TEXT and preedit text
+             * in TIC_MARKED_TEXT. Keys with command/control/alt modifiers
+             * bypass this entirely (they are keyboard shortcuts, not text
+             * input).
+             */
+            GdkWindowObject *private = GDK_WINDOW_OBJECT (window);
+            GdkWindowImplQuartz *impl = GDK_WINDOW_IMPL_QUARTZ (private->impl);
+            NSView *view = impl ? impl->view : NULL;
+            gchar *insert_str, *marked_str;
+
+            g_object_set_data (G_OBJECT (window), TIC_IN_KEY_DOWN, GUINT_TO_POINTER (1));
+            g_object_set_data_full (G_OBJECT (window), TIC_INSERT_TEXT, NULL, g_free);
+            g_object_set_data_full (G_OBJECT (window), TIC_MARKED_TEXT, NULL, g_free);
+            g_object_set_data (G_OBJECT (window), GIC_FILTER_KEY, GUINT_TO_POINTER (GIC_FILTER_PASSTHRU));
+
+            if (view)
+              [(GdkQuartzView *) view interpretKeyEvents: [NSArray arrayWithObject: nsevent]];
+
+            g_object_set_data (G_OBJECT (window), TIC_IN_KEY_DOWN, GUINT_TO_POINTER (0));
+
+            insert_str = g_object_get_data (G_OBJECT (window), TIC_INSERT_TEXT);
+            marked_str = g_object_get_data (G_OBJECT (window), TIC_MARKED_TEXT);
+
+            if (insert_str && *insert_str)
+              {
+                /* Deliver the committed text: one key event per Unicode
+                 * character, consumed by the IM context (commit) and the
+                 * receiving widget. */
+                const gchar *p;
+                gunichar ch;
+                gchar buf[6];
+                gint len;
+
+                ch = g_utf8_get_char (insert_str);
+                len = g_unichar_to_utf8 (ch, buf);
+                buf[len] = '\0';
+
+                fill_key_event (window, event, nsevent, GDK_KEY_PRESS);
+                g_free (event->key.string);
+                event->key.keyval = gdk_unicode_to_keyval (ch);
+                event->key.hardware_keycode = 0;
+                event->key.is_modifier = 0;
+                event->key.string = g_strdup (buf);
+                event->key.length = len;
+                return_val = TRUE;
+
+                for (p = g_utf8_next_char (insert_str); *p; p = g_utf8_next_char (p))
+                  {
+                    GdkEvent *tmp;
+
+                    ch = g_utf8_get_char (p);
+                    len = g_unichar_to_utf8 (ch, buf);
+                    buf[len] = '\0';
+
+                    tmp = gdk_event_new (GDK_KEY_PRESS);
+                    fill_key_event (window, tmp, nsevent, GDK_KEY_PRESS);
+                    g_free (tmp->key.string);
+                    tmp->key.keyval = gdk_unicode_to_keyval (ch);
+                    tmp->key.hardware_keycode = 0;
+                    tmp->key.is_modifier = 0;
+                    tmp->key.string = g_strdup (buf);
+                    tmp->key.length = len;
+                    append_event (tmp, FALSE);
+                  }
+
+                g_object_set_data_full (G_OBJECT (window), TIC_INSERT_TEXT, NULL, g_free);
+              }
+            else if (marked_str && *marked_str)
+              {
+                /* Preedit (e.g. pinyin) in progress: swallow the raw key
+                 * event so that raw latin characters are not inserted.
+                 * The IME will deliver the committed text via insertText:. */
+                return_val = TRUE;
+              }
+            else if (GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (window), GIC_FILTER_KEY)) == GIC_FILTER_FILTERED)
+              {
+                /* The text input system swallowed the key (e.g. control
+                 * characters discarded): don't deliver anything. */
+                return_val = TRUE;
+              }
+            else
+              {
+                /* Plain key (navigation, return, tab, etc.): deliver as
+                 * usual. */
+                fill_key_event (window, event, nsevent, type);
+                return_val = TRUE;
+              }
+          }
         else
           fill_key_event (window, event, nsevent, type);
       }
