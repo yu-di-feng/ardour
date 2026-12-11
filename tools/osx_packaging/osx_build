@@ -87,12 +87,20 @@ while [ $# -gt 0 ] ; do
 		lower_case_appname=ardour;
 		BUNDLE_ID_BASE=org.ardour
 		shift ;;
+	--minimal)
+		PRODUCT_PKG_DIR=Ardour;
+		APPNAME=Ardour ;
+		BUNDLENAME=Ardour${major_version} ;
+		lower_case_appname=ardour;
+		BUNDLE_ID_BASE=org.ardour
+		shift ;;
 
 	#
 	# specific build flags
 	#
 
 	--noharvid) shift ;;
+	--noxjadeo) WITH_XJADEO= ; shift ;;
 	--nostrip) STRIP= ; shift ;;
 	--clean) CLEANBUILD=1 ; shift ;;
 	--sysdeps) PRINT_SYSDEPS=1; shift ;;
