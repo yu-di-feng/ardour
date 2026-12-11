@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtk_new_eu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 15:38+0200\n"
+"POT-Creation-Date: 2026-11-15 08:20+0800\n"
 "PO-Revision-Date: 2010-09-08 12:12+0200\n"
 "Last-Translator: Iñaki Larrañaga Murgoitio <dooteo@euskalgnu.org>\n"
 "Language-Team: Basque <itzulpena@euskalgnu.org>\n"
@@ -457,7 +457,7 @@ msgid "Could not read the contents of the folder"
 msgstr "Ezin izan da karpetaren edukia irakurri"
 
 #: gtkfilechooserdefault.c:6581 gtkfilechooserdefault.c:6649
-#: gtkfilechooserdefault.c:6834
+#: gtkfilechooserdefault.c:6833
 msgid "Unknown"
 msgstr "Ezezaguna"
 
@@ -469,26 +469,26 @@ msgstr "%H:%M"
 msgid "Yesterday at %H:%M"
 msgstr "Atzo %H:%M orduan"
 
-#: gtkfilechooserdefault.c:7306
+#: gtkfilechooserdefault.c:7305
 msgid "Cannot change to folder because it is not local"
 msgstr "Ezin aldatu karpetara, lokala ez delako."
 
-#: gtkfilechooserdefault.c:7903 gtkfilechooserdefault.c:7924
+#: gtkfilechooserdefault.c:7902 gtkfilechooserdefault.c:7923
 #, c-format
 msgid "Shortcut %s already exists"
 msgstr "%s lasterbidea badago lehendik ere"
 
-#: gtkfilechooserdefault.c:8014
+#: gtkfilechooserdefault.c:8013
 #, c-format
 msgid "Shortcut %s does not exist"
 msgstr "%s lasterbidea ez da existitzen"
 
-#: gtkfilechooserdefault.c:8255
+#: gtkfilechooserdefault.c:8254
 #, c-format
 msgid "A file named \"%s\" already exists.  Do you want to replace it?"
 msgstr " \"%s\" izeneko fitxategia badago lehendik. Ordeztea nahi duzu?"
 
-#: gtkfilechooserdefault.c:8258
+#: gtkfilechooserdefault.c:8257
 #, c-format
 msgid ""
 "The file already exists in \"%s\".  Replacing it will overwrite its contents."
@@ -496,15 +496,15 @@ msgstr ""
 "\"%s\"(e)n badago fitxategia lehendik. Hau ordeztean bere eduki guztia "
 "gainidatziko da."
 
-#: gtkfilechooserdefault.c:8263
+#: gtkfilechooserdefault.c:8262
 msgid "_Replace"
 msgstr "_Ordeztu"
 
-#: gtkfilechooserdefault.c:9136
+#: gtkfilechooserdefault.c:9135
 msgid "Could not start the search process"
 msgstr "Ezin izan da bilaketako prozesua abiarazi"
 
-#: gtkfilechooserdefault.c:9137
+#: gtkfilechooserdefault.c:9136
 msgid ""
 "The program was not able to create a connection to the indexer daemon.  "
 "Please make sure it is running."
@@ -512,11 +512,11 @@ msgstr ""
 "Programak ezin izan du indexatzaileren daemon-arekin konexiorik sortu. "
 "Ziurtatu exekutatzen ari dela."
 
-#: gtkfilechooserdefault.c:9151
+#: gtkfilechooserdefault.c:9150
 msgid "Could not send the search request"
 msgstr "Ezin izan da bilaketako eskaera bidali"
 
-#: gtkfilechooserdefault.c:9752
+#: gtkfilechooserdefault.c:9751
 #, c-format
 msgid "Could not mount %s"
 msgstr "Ezin da %s muntatu"
@@ -571,7 +571,7 @@ msgstr "Letra-tipoaren hautapena"
 msgid "Error loading icon: %s"
 msgstr "Errorea ikonoa kargatzean: %s"
 
-#: gtkicontheme.c:1374
+#: gtkicontheme.c:1375
 #, c-format
 msgid ""
 "Could not find the icon '%s'. The '%s' theme\n"
@@ -584,12 +584,12 @@ msgstr ""
 "Kopia bat hemen lor dezakezu:\n"
 "\t%s"
 
-#: gtkicontheme.c:1555
+#: gtkicontheme.c:1556
 #, c-format
 msgid "Icon '%s' not present in theme"
 msgstr "'%s' ikonoa ez dago gaian"
 
-#: gtkicontheme.c:3101
+#: gtkicontheme.c:3100
 msgid "Failed to load icon"
 msgstr "Huts egin du ikonoa kargatzean"
 
@@ -637,20 +637,20 @@ msgstr "BANDERAK"
 msgid "GTK+ debugging flags to unset"
 msgstr "Ezarpenetik kendu beharreko Gtk+ arazketa-banderak"
 
-#: gtkmain.c:698
+#: gtkmain.c:706
 msgid "default:LTR"
 msgstr "default:LTR"
 
-#: gtkmain.c:763
+#: gtkmain.c:768
 #, c-format
 msgid "Cannot open display: %s"
 msgstr "Ezin da pantaila ireki: %s"
 
-#: gtkmain.c:800
+#: gtkmain.c:805
 msgid "GTK+ Options"
 msgstr "GTK+ aukerak"
 
-#: gtkmain.c:800
+#: gtkmain.c:805
 msgid "Show GTK+ Options"
 msgstr "Erakutsi GTK+ aukerak"
 

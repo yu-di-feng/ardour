@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtk+\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-07 12:00+0200\n"
+"POT-Creation-Date: 2026-11-15 08:20+0800\n"
 "PO-Revision-Date: 2026-09-28 09:42+0200\n"
 "Last-Translator: Martin Vlk <martin@vlkk.cz>\n"
 "Language-Team: Czech <translation-team-cs@lists.sourceforge.net>\n"
@@ -462,7 +462,7 @@ msgid "Could not read the contents of the folder"
 msgstr "Nelze přečíst obsah složky"
 
 #: gtkfilechooserdefault.c:6581 gtkfilechooserdefault.c:6649
-#: gtkfilechooserdefault.c:6834
+#: gtkfilechooserdefault.c:6833
 msgid "Unknown"
 msgstr "Neznámé"
 
@@ -474,40 +474,40 @@ msgstr "%H:%M"
 msgid "Yesterday at %H:%M"
 msgstr "Včera v %H:%M"
 
-#: gtkfilechooserdefault.c:7306
+#: gtkfilechooserdefault.c:7305
 msgid "Cannot change to folder because it is not local"
 msgstr "Nelze přejít do složky, protože není místní"
 
-#: gtkfilechooserdefault.c:7903 gtkfilechooserdefault.c:7924
+#: gtkfilechooserdefault.c:7902 gtkfilechooserdefault.c:7923
 #, c-format
 msgid "Shortcut %s already exists"
 msgstr "Zkratka %s již existuje"
 
-#: gtkfilechooserdefault.c:8014
+#: gtkfilechooserdefault.c:8013
 #, c-format
 msgid "Shortcut %s does not exist"
 msgstr "Zkratka %s neexistuje"
 
-#: gtkfilechooserdefault.c:8255
+#: gtkfilechooserdefault.c:8254
 #, c-format
 msgid "A file named \"%s\" already exists.  Do you want to replace it?"
 msgstr "Soubor nazvaný \"%s\" již existuje. Chcete jej nahradit?"
 
-#: gtkfilechooserdefault.c:8258
+#: gtkfilechooserdefault.c:8257
 #, c-format
 msgid ""
 "The file already exists in \"%s\".  Replacing it will overwrite its contents."
 msgstr "V \"%s\" již tento soubor existuje. Jeho nahrazení přepíše celý obsah."
 
-#: gtkfilechooserdefault.c:8263
+#: gtkfilechooserdefault.c:8262
 msgid "_Replace"
 msgstr "Na_hradit"
 
-#: gtkfilechooserdefault.c:9136
+#: gtkfilechooserdefault.c:9135
 msgid "Could not start the search process"
 msgstr "Nelze spustit proces hledání"
 
-#: gtkfilechooserdefault.c:9137
+#: gtkfilechooserdefault.c:9136
 msgid ""
 "The program was not able to create a connection to the indexer daemon.  "
 "Please make sure it is running."
@@ -515,11 +515,11 @@ msgstr ""
 "Program nebyl schopen vytvořit spojení s indexovacím démonem. Ujistěte se "
 "prosím, že běží."
 
-#: gtkfilechooserdefault.c:9151
+#: gtkfilechooserdefault.c:9150
 msgid "Could not send the search request"
 msgstr "Nelze odeslat vyhledávací požadavek"
 
-#: gtkfilechooserdefault.c:9752
+#: gtkfilechooserdefault.c:9751
 #, c-format
 msgid "Could not mount %s"
 msgstr "Nelze připojit %s"
@@ -574,7 +574,7 @@ msgstr "Výběr písma"
 msgid "Error loading icon: %s"
 msgstr "Chyba při načítání ikony: %s"
 
-#: gtkicontheme.c:1374
+#: gtkicontheme.c:1375
 #, c-format
 msgid ""
 "Could not find the icon '%s'. The '%s' theme\n"
@@ -587,12 +587,12 @@ msgstr ""
 "Získat ho je možné z:\n"
 "\t%s"
 
-#: gtkicontheme.c:1555
+#: gtkicontheme.c:1556
 #, c-format
 msgid "Icon '%s' not present in theme"
 msgstr "V motivu není obsažena ikona \"%s\""
 
-#: gtkicontheme.c:3101
+#: gtkicontheme.c:3100
 msgid "Failed to load icon"
 msgstr "Nelze načíst ikonu"
 
@@ -644,16 +644,16 @@ msgstr "Ladicí příznaky GTK+, jejichž nastavení zruší"
 msgid "default:LTR"
 msgstr "default:LTR"
 
-#: gtkmain.c:771
+#: gtkmain.c:768
 #, c-format
 msgid "Cannot open display: %s"
 msgstr "Nelze otevřít displej: %s"
 
-#: gtkmain.c:808
+#: gtkmain.c:805
 msgid "GTK+ Options"
 msgstr "Přepínače GTK+"
 
-#: gtkmain.c:808
+#: gtkmain.c:805
 msgid "Show GTK+ Options"
 msgstr "Zobrazit přepínače GTK+"
 
@@ -1444,5 +1444,3 @@ msgstr "Neočekávaná data znaků na řádku %d, znak %d"
 #: gtkuimanager.c:2444
 msgid "Empty"
 msgstr "Prázdný"
-
-

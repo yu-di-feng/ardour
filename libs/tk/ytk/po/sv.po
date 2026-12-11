@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtk+\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 15:38+0200\n"
+"POT-Creation-Date: 2026-11-15 08:20+0800\n"
 "PO-Revision-Date: 2026-01-16 20:38+0100\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -456,7 +456,7 @@ msgid "Could not read the contents of the folder"
 msgstr "Kunde inte läsa innehållet i mappen"
 
 #: gtkfilechooserdefault.c:6581 gtkfilechooserdefault.c:6649
-#: gtkfilechooserdefault.c:6834
+#: gtkfilechooserdefault.c:6833
 msgid "Unknown"
 msgstr "Okänd"
 
@@ -468,26 +468,26 @@ msgstr "%H.%M"
 msgid "Yesterday at %H:%M"
 msgstr "Igår klockan %H.%M"
 
-#: gtkfilechooserdefault.c:7306
+#: gtkfilechooserdefault.c:7305
 msgid "Cannot change to folder because it is not local"
 msgstr "Kan inte byta till mappen eftersom den inte är lokal"
 
-#: gtkfilechooserdefault.c:7903 gtkfilechooserdefault.c:7924
+#: gtkfilechooserdefault.c:7902 gtkfilechooserdefault.c:7923
 #, c-format
 msgid "Shortcut %s already exists"
 msgstr "Genvägen %s finns redan"
 
-#: gtkfilechooserdefault.c:8014
+#: gtkfilechooserdefault.c:8013
 #, c-format
 msgid "Shortcut %s does not exist"
 msgstr "Genvägen %s finns inte"
 
-#: gtkfilechooserdefault.c:8255
+#: gtkfilechooserdefault.c:8254
 #, c-format
 msgid "A file named \"%s\" already exists.  Do you want to replace it?"
 msgstr "En fil med namnet \"%s\" finns redan. Vill du ersätta den?"
 
-#: gtkfilechooserdefault.c:8258
+#: gtkfilechooserdefault.c:8257
 #, c-format
 msgid ""
 "The file already exists in \"%s\".  Replacing it will overwrite its contents."
@@ -495,15 +495,15 @@ msgstr ""
 "Filen finns redan i \"%s\". Att ersätta den kommer att skriva över dess "
 "innehåll."
 
-#: gtkfilechooserdefault.c:8263
+#: gtkfilechooserdefault.c:8262
 msgid "_Replace"
 msgstr "_Ersätt"
 
-#: gtkfilechooserdefault.c:9136
+#: gtkfilechooserdefault.c:9135
 msgid "Could not start the search process"
 msgstr "Kunde inte starta sökprocessen"
 
-#: gtkfilechooserdefault.c:9137
+#: gtkfilechooserdefault.c:9136
 msgid ""
 "The program was not able to create a connection to the indexer daemon.  "
 "Please make sure it is running."
@@ -511,11 +511,11 @@ msgstr ""
 "Programmet kunde inte skapa en anslutning till indexeringsdemonen. Försäkra "
 "dig om att den kör."
 
-#: gtkfilechooserdefault.c:9151
+#: gtkfilechooserdefault.c:9150
 msgid "Could not send the search request"
 msgstr "Kunde inte skicka sökbegäran"
 
-#: gtkfilechooserdefault.c:9752
+#: gtkfilechooserdefault.c:9751
 #, c-format
 msgid "Could not mount %s"
 msgstr "Kunde inte montera %s"
@@ -570,7 +570,7 @@ msgstr "Typsnittsval"
 msgid "Error loading icon: %s"
 msgstr "Fel vid inläsning av ikonen: %s"
 
-#: gtkicontheme.c:1374
+#: gtkicontheme.c:1375
 #, c-format
 msgid ""
 "Could not find the icon '%s'. The '%s' theme\n"
@@ -583,12 +583,12 @@ msgstr ""
 "Du kan få tag i en kopia från:\n"
 "\t%s"
 
-#: gtkicontheme.c:1555
+#: gtkicontheme.c:1556
 #, c-format
 msgid "Icon '%s' not present in theme"
 msgstr "Ikonen \"%s\" finns inte i temat"
 
-#: gtkicontheme.c:3101
+#: gtkicontheme.c:3100
 msgid "Failed to load icon"
 msgstr "Misslyckades med att läsa in ikon"
 
@@ -636,20 +636,20 @@ msgstr "FLAGGOR"
 msgid "GTK+ debugging flags to unset"
 msgstr "GTK+-felsökningsflaggor att inte ställa in"
 
-#: gtkmain.c:698
+#: gtkmain.c:706
 msgid "default:LTR"
 msgstr "default:LTR"
 
-#: gtkmain.c:763
+#: gtkmain.c:768
 #, c-format
 msgid "Cannot open display: %s"
 msgstr "Kan inte öppna display: %s"
 
-#: gtkmain.c:800
+#: gtkmain.c:805
 msgid "GTK+ Options"
 msgstr "GTK+-flaggor"
 
-#: gtkmain.c:800
+#: gtkmain.c:805
 msgid "Show GTK+ Options"
 msgstr "Visa GTK+-flaggor"
 

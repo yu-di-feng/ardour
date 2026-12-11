@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtk+\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 15:38+0200\n"
+"POT-Creation-Date: 2026-11-15 08:20+0800\n"
 "PO-Revision-Date: 2017-12-02 18:38+0100\n"
 "Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <community-poland@mozilla.org>\n"
@@ -464,7 +464,7 @@ msgid "Could not read the contents of the folder"
 msgstr "Nie można odczytać zawartości katalogu"
 
 #: gtkfilechooserdefault.c:6581 gtkfilechooserdefault.c:6649
-#: gtkfilechooserdefault.c:6834
+#: gtkfilechooserdefault.c:6833
 msgid "Unknown"
 msgstr "Nieznany"
 
@@ -476,26 +476,26 @@ msgstr "%H∶%M"
 msgid "Yesterday at %H:%M"
 msgstr "Wczoraj o %H∶%M"
 
-#: gtkfilechooserdefault.c:7306
+#: gtkfilechooserdefault.c:7305
 msgid "Cannot change to folder because it is not local"
 msgstr "Nie można przejść do katalogu, ponieważ nie jest on lokalny"
 
-#: gtkfilechooserdefault.c:7903 gtkfilechooserdefault.c:7924
+#: gtkfilechooserdefault.c:7902 gtkfilechooserdefault.c:7923
 #, c-format
 msgid "Shortcut %s already exists"
 msgstr "Skrót %s już istnieje"
 
-#: gtkfilechooserdefault.c:8014
+#: gtkfilechooserdefault.c:8013
 #, c-format
 msgid "Shortcut %s does not exist"
 msgstr "Skrót %s nie istnieje"
 
-#: gtkfilechooserdefault.c:8255
+#: gtkfilechooserdefault.c:8254
 #, c-format
 msgid "A file named \"%s\" already exists.  Do you want to replace it?"
 msgstr "Plik o nazwie „%s” już istnieje. Zastąpić go?"
 
-#: gtkfilechooserdefault.c:8258
+#: gtkfilechooserdefault.c:8257
 #, c-format
 msgid ""
 "The file already exists in \"%s\".  Replacing it will overwrite its contents."
@@ -503,15 +503,15 @@ msgstr ""
 "Plik już istnieje w „%s”. Zastąpienie go spowoduje nadpisanie jego "
 "zawartości."
 
-#: gtkfilechooserdefault.c:8263
+#: gtkfilechooserdefault.c:8262
 msgid "_Replace"
 msgstr "_Zastąp"
 
-#: gtkfilechooserdefault.c:9136
+#: gtkfilechooserdefault.c:9135
 msgid "Could not start the search process"
 msgstr "Nie można rozpocząć procesu wyszukiwania"
 
-#: gtkfilechooserdefault.c:9137
+#: gtkfilechooserdefault.c:9136
 msgid ""
 "The program was not able to create a connection to the indexer daemon.  "
 "Please make sure it is running."
@@ -519,11 +519,11 @@ msgstr ""
 "Nie można utworzyć połączenia z usługą indeksowania. Proszę się upewnić, że "
 "usługa jest uruchomiona."
 
-#: gtkfilechooserdefault.c:9151
+#: gtkfilechooserdefault.c:9150
 msgid "Could not send the search request"
 msgstr "Nie można wysłać żądania wyszukiwania"
 
-#: gtkfilechooserdefault.c:9752
+#: gtkfilechooserdefault.c:9751
 #, c-format
 msgid "Could not mount %s"
 msgstr "Nie można zamontować %s"
@@ -578,7 +578,7 @@ msgstr "Wybór czcionki"
 msgid "Error loading icon: %s"
 msgstr "Błąd podczas wczytywania ikony: %s"
 
-#: gtkicontheme.c:1374
+#: gtkicontheme.c:1375
 #, c-format
 msgid ""
 "Could not find the icon '%s'. The '%s' theme\n"
@@ -591,12 +591,12 @@ msgstr ""
 "należy je zainstalować. Ich kopię można pobrać z:\n"
 "\t%s"
 
-#: gtkicontheme.c:1555
+#: gtkicontheme.c:1556
 #, c-format
 msgid "Icon '%s' not present in theme"
 msgstr "Brak ikony „%s” w motywie"
 
-#: gtkicontheme.c:3101
+#: gtkicontheme.c:3100
 msgid "Failed to load icon"
 msgstr "Wczytanie ikony się nie powiodło"
 
@@ -644,20 +644,20 @@ msgstr "ZNACZNIKI"
 msgid "GTK+ debugging flags to unset"
 msgstr "Wyczyszczone znaczniki debugowania biblioteki GTK+"
 
-#: gtkmain.c:698
+#: gtkmain.c:706
 msgid "default:LTR"
 msgstr "default:LTR"
 
-#: gtkmain.c:763
+#: gtkmain.c:768
 #, c-format
 msgid "Cannot open display: %s"
 msgstr "Nie można otworzyć ekranu: %s"
 
-#: gtkmain.c:800
+#: gtkmain.c:805
 msgid "GTK+ Options"
 msgstr "Opcje biblioteki GTK+"
 
-#: gtkmain.c:800
+#: gtkmain.c:805
 msgid "Show GTK+ Options"
 msgstr "Wyświetla opcje biblioteki GTK+"
 
