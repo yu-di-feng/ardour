@@ -1,29 +1,29 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Ardour 6.3\n"
-"POT-Creation-Date: 2020-04-02 13:17+0200\n"
+"POT-Creation-Date: 2026-12-11 22:06+0800\n"
 "PO-Revision-Date: 2020-04-02 13:53+0200\n"
+"Last-Translator: Enara Larraitz & Porrumentzio <porrumentzio@riseup.net>\n"
 "Language-Team: Euskara <porrumentzio@riseup.net>\n"
+"Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 2.2.1\n"
-"Last-Translator: Enara Larraitz & Porrumentzio <porrumentzio@riseup.net>\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Language: eu\n"
 
 #. (itstool) path: component/name
-#: /home/piper/Mahaigaina/Git/ardour/gtk2_ardour/ardour.appdata.xml.in.in:6
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:6
 msgid "Ardour"
 msgstr "Ardour"
 
 #. (itstool) path: component/summary
-#: /home/piper/Mahaigaina/Git/ardour/gtk2_ardour/ardour.appdata.xml.in.in:10
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:10
 msgid "Digital Audio Workstation"
 msgstr "Audio lan-estazio digitala"
 
 #. (itstool) path: description/p
-#: /home/piper/Mahaigaina/Git/ardour/gtk2_ardour/ardour.appdata.xml.in.in:12
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:12
 msgid ""
 "Ardour is a multi-channel digital audio workstation, allowing you to record, "
 "edit, mix and master audio and MIDI projects."
@@ -32,7 +32,7 @@ msgstr ""
 "masterizatzeko aukera ematen dizun kanal anitzeko lan-estazioa da."
 
 #. (itstool) path: description/p
-#: /home/piper/Mahaigaina/Git/ardour/gtk2_ardour/ardour.appdata.xml.in.in:16
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:16
 msgid ""
 "It is targeted at audio engineers, musicians, soundtrack editors and "
 "composers."
@@ -41,13 +41,13 @@ msgstr ""
 "dago."
 
 #. (itstool) path: screenshot/caption
-#: /home/piper/Mahaigaina/Git/ardour/gtk2_ardour/ardour.appdata.xml.in.in:25
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:27
 msgid ""
 "The Editor window where you can arrange audio and MIDI data along a timeline"
 msgstr ""
 "Edizio-leihoan audio eta MIDI datuak antolatu ditzakezu denbora-lerroan zehar"
 
 #. (itstool) path: screenshot/caption
-#: /home/piper/Mahaigaina/Git/ardour/gtk2_ardour/ardour.appdata.xml.in.in:29
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:31
 msgid "The Mixer window which includes channel strips for each track and bus"
 msgstr "Nahasgailu leihoan pista eta bus bakoitzeko kanal-bandak daude"

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2021-03-17 15:41+0200\n"
+"POT-Creation-Date: 2026-12-11 22:06+0800\n"
 "PO-Revision-Date: 2023-03-20 13:03+0100\n"
 "Last-Translator: Olivier Humbert <trebmuh@librazik.org>\n"
 "Language-Team: \n"
@@ -18,26 +18,26 @@ msgstr ""
 
 # Intentionally left untranslated.
 #. (itstool) path: component/name
-#: gtk2_ardour/ardour.appdata.xml.in.in:6
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:6
 msgid "Ardour"
 msgstr "Ardour"
 
 #. (itstool) path: component/summary
-#: gtk2_ardour/ardour.appdata.xml.in.in:10
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:10
 msgid "Digital Audio Workstation"
 msgstr "Estació de treball d'àudio digital"
 
 #. (itstool) path: description/p
-#: gtk2_ardour/ardour.appdata.xml.in.in:12
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:12
 msgid ""
-"Ardour is a multi-channel digital audio workstation, allowing you to "
-"record, edit, mix and master audio and MIDI projects."
+"Ardour is a multi-channel digital audio workstation, allowing you to record, "
+"edit, mix and master audio and MIDI projects."
 msgstr ""
 "Ardour és una estació de treball d'àudio digital multicanal que us permet "
 "enregistrar, editar, mesclar i barrejar projectes d'àudio i MIDI."
 
 #. (itstool) path: description/p
-#: gtk2_ardour/ardour.appdata.xml.in.in:16
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:16
 msgid ""
 "It is targeted at audio engineers, musicians, soundtrack editors and "
 "composers."
@@ -46,7 +46,7 @@ msgstr ""
 "compositors."
 
 #. (itstool) path: screenshot/caption
-#: gtk2_ardour/ardour.appdata.xml.in.in:25
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:27
 msgid ""
 "The Editor window where you can arrange audio and MIDI data along a timeline"
 msgstr ""
@@ -54,7 +54,7 @@ msgstr ""
 "d'una línia de temps"
 
 #. (itstool) path: screenshot/caption
-#: gtk2_ardour/ardour.appdata.xml.in.in:29
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:31
 msgid "The Mixer window which includes channel strips for each track and bus"
 msgstr ""
 "La finestra del mesclador que inclou bandes de canals per a cada pista i bus"

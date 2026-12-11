@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ardour 8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 16:21+0100\n"
+"POT-Creation-Date: 2026-12-08 06:26+0800\n"
 "PO-Revision-Date: 2026-11-08 02:59+0100\n"
 "Last-Translator: Alexandre Prokoudine <alexandre.prokoudine@gmail.com>\n"
 "Language-Team: Russian <gnome-cyr@lists.gnome.org>\n"
@@ -867,7 +867,7 @@ msgstr ""
 
 #: add_route_dialog.cc:175 add_route_dialog.cc:1143
 #: duplicate_routes_dialog.cc:58 duplicate_routes_dialog.cc:223
-#: rc_option_editor.cc:3991 trigger_ui.cc:763
+#: rc_option_editor.cc:4001 trigger_ui.cc:763
 msgid "First"
 msgstr "В начало"
 
@@ -882,7 +882,7 @@ msgid "After Selection"
 msgstr "После выделенного"
 
 #: add_route_dialog.cc:178 duplicate_routes_dialog.cc:61
-#: rc_option_editor.cc:3992 trigger_ui.cc:765
+#: rc_option_editor.cc:4002 trigger_ui.cc:765
 msgid "Last"
 msgstr "В конец"
 
@@ -902,7 +902,7 @@ msgstr "Шаблон/Тип"
 msgid "Modified With"
 msgstr "Изменено в"
 
-#: add_route_dialog.cc:306 rc_option_editor.cc:4874 recorder_ui.cc:1283
+#: add_route_dialog.cc:306 rc_option_editor.cc:4883 recorder_ui.cc:1283
 msgid ""
 "With strict-i/o enabled, Effect Processors will not modify the number of "
 "channels on a track. The number of output channels will always match the "
@@ -926,15 +926,15 @@ msgid "Normal"
 msgstr "Обычный"
 
 #: add_route_dialog.cc:529 add_route_dialog.cc:816 editor_actions.cc:126
-#: engine_dialog.cc:270 missing_file_dialog.cc:65 mixer_ui.cc:2569
-#: plugin_pin_dialog.cc:76 rc_option_editor.cc:3715 rc_option_editor.cc:3717
-#: rc_option_editor.cc:3726 rc_option_editor.cc:3756 rc_option_editor.cc:3757
-#: rc_option_editor.cc:3765 rc_option_editor.cc:3773 rc_option_editor.cc:3774
-#: rc_option_editor.cc:3782 rc_option_editor.cc:3783 rc_option_editor.cc:3791
-#: rc_option_editor.cc:3793 rc_option_editor.cc:3801 rc_option_editor.cc:3818
-#: rc_option_editor.cc:3820 rc_option_editor.cc:3826 rc_option_editor.cc:3832
-#: rc_option_editor.cc:3838 rc_option_editor.cc:3841 rc_option_editor.cc:3843
-#: rc_option_editor.cc:3854 session_option_editor.cc:365
+#: engine_dialog.cc:276 missing_file_dialog.cc:65 mixer_ui.cc:2569
+#: plugin_pin_dialog.cc:76 rc_option_editor.cc:3726 rc_option_editor.cc:3728
+#: rc_option_editor.cc:3737 rc_option_editor.cc:3767 rc_option_editor.cc:3768
+#: rc_option_editor.cc:3776 rc_option_editor.cc:3784 rc_option_editor.cc:3785
+#: rc_option_editor.cc:3793 rc_option_editor.cc:3794 rc_option_editor.cc:3802
+#: rc_option_editor.cc:3804 rc_option_editor.cc:3812 rc_option_editor.cc:3829
+#: rc_option_editor.cc:3831 rc_option_editor.cc:3837 rc_option_editor.cc:3843
+#: rc_option_editor.cc:3849 rc_option_editor.cc:3852 rc_option_editor.cc:3854
+#: rc_option_editor.cc:3865 session_option_editor.cc:365
 #: session_option_editor.cc:367 session_option_editor.cc:374
 #: session_option_editor.cc:395
 msgid "MIDI"
@@ -945,7 +945,7 @@ msgid "Manual Configuration"
 msgstr "Настройка вручную"
 
 #: add_route_dialog.cc:636 add_route_dialog.cc:815 ardour_ui.cc:1202
-#: ardour_ui_ed.cc:922 engine_dialog.cc:268 plugin_pin_dialog.cc:75
+#: ardour_ui_ed.cc:945 engine_dialog.cc:274 plugin_pin_dialog.cc:75
 msgid "Audio"
 msgstr "Аудио"
 
@@ -1071,11 +1071,11 @@ msgid "Spectral Analysis"
 msgstr "Спектральный анализ"
 
 #: analysis_window.cc:64 editor_actions.cc:171 pianoroll.cc:129
-#: rc_option_editor.cc:3754 session_metadata_dialog.cc:729
+#: rc_option_editor.cc:3765 session_metadata_dialog.cc:729
 msgid "Track"
 msgstr "Дорожка"
 
-#: analysis_window.cc:65 ardour_ui_ed.cc:778 mixer_strip.cc:869 mixer_ui.cc:216
+#: analysis_window.cc:65 ardour_ui_ed.cc:801 mixer_strip.cc:869 mixer_ui.cc:216
 #: mixer_ui.cc:2998
 msgid "Show"
 msgstr "Показать"
@@ -1096,15 +1096,15 @@ msgstr "Без слоёв"
 msgid "Snd on Snd"
 msgstr "Наложением"
 
-#: application_bar.cc:120 editor_actions.cc:653 rc_option_editor.cc:3791
+#: application_bar.cc:120 editor_actions.cc:653 rc_option_editor.cc:3802
 #: region_editor.cc:77
 msgid "Audition"
 msgstr "Прослушивание"
 
 #: application_bar.cc:121 editor_actions.cc:156 mixer_strip.cc:1752
-#: monitor_section.cc:328 rc_option_editor.cc:4646 route_time_axis.cc:268
+#: monitor_section.cc:328 rc_option_editor.cc:4655 route_time_axis.cc:268
 #: route_time_axis.cc:2468 trigger_strip.cc:419 vca_master_strip.cc:244
-#: vca_time_axis.cc:283
+#: vca_time_axis.cc:284
 msgid "Solo"
 msgstr "Соло"
 
@@ -1132,11 +1132,11 @@ msgstr "Врезка:"
 msgid "Rec:"
 msgstr "Запись:"
 
-#: application_bar.cc:170 ardour_ui_ed.cc:495
+#: application_bar.cc:170 ardour_ui_ed.cc:518
 msgid "Punch|In"
 msgstr "Начало"
 
-#: application_bar.cc:171 ardour_ui_ed.cc:499
+#: application_bar.cc:171 ardour_ui_ed.cc:522
 msgid "Punch|Out"
 msgstr "Конец"
 
@@ -1144,7 +1144,7 @@ msgstr "Конец"
 msgid "Disable PDC"
 msgstr "Отключить PDC"
 
-#: application_bar.cc:180 ardour_ui_ed.cc:518
+#: application_bar.cc:180 ardour_ui_ed.cc:541
 msgid "Auto Return"
 msgstr "Автовозврат"
 
@@ -1368,7 +1368,7 @@ msgstr "Загрузка процессора плагинами"
 msgid "Performance Meters"
 msgstr "Замер производительности"
 
-#: ardour_ui.cc:323 rc_option_editor.cc:4090 transport_masters_dialog.cc:674
+#: ardour_ui.cc:323 rc_option_editor.cc:4099 transport_masters_dialog.cc:674
 msgid "Transport Masters"
 msgstr "Ведущие транспорта"
 
@@ -1392,7 +1392,7 @@ msgstr "Большой счётчик"
 msgid "Transport Controls"
 msgstr "Управление транспортом"
 
-#: ardour_ui.cc:329 rc_option_editor.cc:3801
+#: ardour_ui.cc:329 rc_option_editor.cc:3812
 msgid "Virtual Keyboard"
 msgstr "Виртуальная MIDI-клавиатура"
 
@@ -1625,7 +1625,7 @@ msgstr "16-int"
 msgid "Path"
 msgstr "Расположение"
 
-#: ardour_ui.cc:1311 ardour_ui_ed.cc:924
+#: ardour_ui.cc:1311 ardour_ui_ed.cc:947
 msgid "DSP"
 msgstr "DSP"
 
@@ -1775,7 +1775,7 @@ msgid "No files were ready for clean-up"
 msgstr "Нет готовых к удалению звуковых файлов"
 
 #: ardour_ui.cc:2484 ardour_ui.cc:2494 ardour_ui.cc:2627 ardour_ui.cc:2634
-#: ardour_ui_ed.cc:172
+#: ardour_ui_ed.cc:195
 msgid "Clean-up"
 msgstr "Очистить"
 
@@ -2011,35 +2011,34 @@ msgstr ""
 #: rc_option_editor.cc:2713 rc_option_editor.cc:2717 rc_option_editor.cc:2719
 #: rc_option_editor.cc:2727 rc_option_editor.cc:2735 rc_option_editor.cc:2752
 #: rc_option_editor.cc:2754 rc_option_editor.cc:2762 rc_option_editor.cc:2778
-#: rc_option_editor.cc:3287 rc_option_editor.cc:3300 rc_option_editor.cc:3312
-#: rc_option_editor.cc:3325
+#: rc_option_editor.cc:2790
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#: ardour_ui2.cc:350 rc_option_editor.cc:4727 rc_option_editor.cc:4728
-#: rc_option_editor.cc:4767 rc_option_editor.cc:4769 rc_option_editor.cc:4771
-#: rc_option_editor.cc:4779 rc_option_editor.cc:4787 rc_option_editor.cc:4795
-#: rc_option_editor.cc:4804 rc_option_editor.cc:4805 rc_option_editor.cc:4813
-#: rc_option_editor.cc:4815 rc_option_editor.cc:4824 rc_option_editor.cc:4832
-#: rc_option_editor.cc:4848 rc_option_editor.cc:4863 rc_option_editor.cc:4872
-#: rc_option_editor.cc:4878 rc_option_editor.cc:4887
+#: ardour_ui2.cc:350 rc_option_editor.cc:4736 rc_option_editor.cc:4737
+#: rc_option_editor.cc:4776 rc_option_editor.cc:4778 rc_option_editor.cc:4780
+#: rc_option_editor.cc:4788 rc_option_editor.cc:4796 rc_option_editor.cc:4804
+#: rc_option_editor.cc:4813 rc_option_editor.cc:4814 rc_option_editor.cc:4822
+#: rc_option_editor.cc:4824 rc_option_editor.cc:4833 rc_option_editor.cc:4841
+#: rc_option_editor.cc:4857 rc_option_editor.cc:4872 rc_option_editor.cc:4881
+#: rc_option_editor.cc:4887 rc_option_editor.cc:4896
 msgid "Signal Flow"
 msgstr "Поток сигнала"
 
-#: ardour_ui2.cc:359 ardour_ui_ed.cc:189 mixer_ui.cc:370
-#: rc_option_editor.cc:4211 rc_option_editor.cc:4226 rc_option_editor.cc:4227
-#: rc_option_editor.cc:4231 rc_option_editor.cc:4234 rc_option_editor.cc:4244
-#: rc_option_editor.cc:4254 rc_option_editor.cc:4264 rc_option_editor.cc:4275
-#: rc_option_editor.cc:4285 rc_option_editor.cc:4295 rc_option_editor.cc:4560
-#: rc_option_editor.cc:4561 rc_option_editor.cc:4568 rc_option_editor.cc:4576
-#: rc_option_editor.cc:4584 rc_option_editor.cc:4588 rc_option_editor.cc:4590
-#: rc_option_editor.cc:4594 rc_option_editor.cc:4603 rc_option_editor.cc:4612
+#: ardour_ui2.cc:359 ardour_ui_ed.cc:212 mixer_ui.cc:370
+#: rc_option_editor.cc:4220 rc_option_editor.cc:4235 rc_option_editor.cc:4236
+#: rc_option_editor.cc:4240 rc_option_editor.cc:4243 rc_option_editor.cc:4253
+#: rc_option_editor.cc:4263 rc_option_editor.cc:4273 rc_option_editor.cc:4284
+#: rc_option_editor.cc:4294 rc_option_editor.cc:4304 rc_option_editor.cc:4569
+#: rc_option_editor.cc:4570 rc_option_editor.cc:4577 rc_option_editor.cc:4585
+#: rc_option_editor.cc:4593 rc_option_editor.cc:4597 rc_option_editor.cc:4599
+#: rc_option_editor.cc:4603 rc_option_editor.cc:4612 rc_option_editor.cc:4621
 msgid "Plugins"
 msgstr "Плагины"
 
-#: ardour_ui2.cc:372 rc_option_editor.cc:4894 rc_option_editor.cc:4895
-#: rc_option_editor.cc:4897 rc_option_editor.cc:4909 rc_option_editor.cc:4920
-#: rc_option_editor.cc:4921 session_option_editor.cc:447
+#: ardour_ui2.cc:372 rc_option_editor.cc:4903 rc_option_editor.cc:4904
+#: rc_option_editor.cc:4906 rc_option_editor.cc:4918 rc_option_editor.cc:4929
+#: rc_option_editor.cc:4930 session_option_editor.cc:447
 msgid "Metronome"
 msgstr "Метроном"
 
@@ -2175,7 +2174,7 @@ msgstr "Просто закрыть"
 msgid "Save and close"
 msgstr "Сохранить и закрыть"
 
-#: ardour_ui_dialogs.cc:1119 ardour_ui_ed.cc:465 ardour_ui_ed.cc:476
+#: ardour_ui_dialogs.cc:1121 ardour_ui_ed.cc:488 ardour_ui_ed.cc:499
 #: audio_clock.cc:2240 editing_context.cc:101 editing_context.cc:126
 #: editor.cc:413 editor_actions.cc:577 editor_actions.cc:607
 #: export_timespan_selector.cc:102 session_option_editor.cc:50
@@ -2186,812 +2185,817 @@ msgstr "Сохранить и закрыть"
 msgid "Timecode"
 msgstr "Тайм-код"
 
-#: ardour_ui_dialogs.cc:1132 session_option_editor.cc:180
+#: ardour_ui_dialogs.cc:1134 session_option_editor.cc:180
 #: session_option_editor.cc:188 session_option_editor.cc:212
 msgid "Media"
 msgstr "Данные"
 
-#: ardour_ui_ed.cc:162
+#: ardour_ui_ed.cc:178
+msgid "Setup Session from Control Surface"
+msgstr ""
+
+#: ardour_ui_ed.cc:185
 msgid "Escape (deselect all)"
 msgstr "Escape (снять выделение)"
 
-#: ardour_ui_ed.cc:167
+#: ardour_ui_ed.cc:190
 msgid "Close Current Dialog"
 msgstr "Закрыть этот диалог"
 
-#: ardour_ui_ed.cc:171 rc_option_editor.cc:3715 session_option_editor.cc:398
+#: ardour_ui_ed.cc:194 rc_option_editor.cc:3726 session_option_editor.cc:398
 msgid "Session"
 msgstr "Сессия"
 
-#: ardour_ui_ed.cc:174 editor_actions.cc:158 editor_regions.cc:99
+#: ardour_ui_ed.cc:197 editor_actions.cc:158 editor_regions.cc:99
 #: port_group.cc:494 port_group.cc:554 session_option_editor.cc:129
 #: session_option_editor.cc:130 session_option_editor.cc:137
 #: session_option_editor.cc:144
 msgid "Sync"
 msgstr "Синхронизация"
 
-#: ardour_ui_ed.cc:175 rc_option_editor.cc:4897
+#: ardour_ui_ed.cc:198 rc_option_editor.cc:4906
 msgid "Options"
 msgstr "Параметры"
 
-#: ardour_ui_ed.cc:176
+#: ardour_ui_ed.cc:199
 msgid "Window"
 msgstr "Окна"
 
-#: ardour_ui_ed.cc:177 mixer_ui.cc:137 mixer_ui.cc:522
+#: ardour_ui_ed.cc:200 mixer_ui.cc:137 mixer_ui.cc:522
 msgid "Mixer"
 msgstr "Микшер"
 
-#: ardour_ui_ed.cc:178 editor.cc:5543 editor.cc:5693 public_editor.cc:36
-#: rc_option_editor.cc:3378 rc_option_editor.cc:3382 rc_option_editor.cc:3391
-#: rc_option_editor.cc:3399 rc_option_editor.cc:3407 rc_option_editor.cc:3415
-#: rc_option_editor.cc:3434 rc_option_editor.cc:3449 rc_option_editor.cc:3451
-#: rc_option_editor.cc:3453 rc_option_editor.cc:3461 rc_option_editor.cc:3476
-#: rc_option_editor.cc:3486 rc_option_editor.cc:3509 rc_option_editor.cc:3524
-#: rc_option_editor.cc:3536 rc_option_editor.cc:3538 rc_option_editor.cc:3549
-#: rc_option_editor.cc:3570 rc_option_editor.cc:3595 rc_option_editor.cc:3610
+#: ardour_ui_ed.cc:201 editor.cc:5543 editor.cc:5693 public_editor.cc:36
+#: rc_option_editor.cc:3389 rc_option_editor.cc:3393 rc_option_editor.cc:3402
+#: rc_option_editor.cc:3410 rc_option_editor.cc:3418 rc_option_editor.cc:3426
+#: rc_option_editor.cc:3445 rc_option_editor.cc:3460 rc_option_editor.cc:3462
+#: rc_option_editor.cc:3464 rc_option_editor.cc:3472 rc_option_editor.cc:3487
+#: rc_option_editor.cc:3497 rc_option_editor.cc:3520 rc_option_editor.cc:3535
+#: rc_option_editor.cc:3547 rc_option_editor.cc:3549 rc_option_editor.cc:3560
+#: rc_option_editor.cc:3581 rc_option_editor.cc:3606 rc_option_editor.cc:3621
 msgid "Editor"
 msgstr "Редактор"
 
-#: ardour_ui_ed.cc:179 ardour_ui_ed.cc:756 plugin_manager_ui.cc:173
-#: rc_option_editor.cc:2500 rc_option_editor.cc:5546
+#: ardour_ui_ed.cc:202 ardour_ui_ed.cc:779 plugin_manager_ui.cc:173
+#: rc_option_editor.cc:2501 rc_option_editor.cc:5551
 msgid "Preferences"
 msgstr "Параметры"
 
-#: ardour_ui_ed.cc:180 recorder_ui.cc:81 recorder_ui.cc:339
+#: ardour_ui_ed.cc:203 recorder_ui.cc:81 recorder_ui.cc:339
 msgid "Recorder"
 msgstr "Рекордер"
 
-#: ardour_ui_ed.cc:181
+#: ardour_ui_ed.cc:204
 msgid "Cue Grid"
 msgstr "Сетка очереди"
 
-#: ardour_ui_ed.cc:182 ardour_ui_ed.cc:770 ardour_ui_ed.cc:771
-#: ardour_ui_ed.cc:772 ardour_ui_ed.cc:773 ardour_ui_ed.cc:774
+#: ardour_ui_ed.cc:205 ardour_ui_ed.cc:793 ardour_ui_ed.cc:794
+#: ardour_ui_ed.cc:795 ardour_ui_ed.cc:796 ardour_ui_ed.cc:797
 msgid "Detach"
 msgstr "Открепить"
 
-#: ardour_ui_ed.cc:183
+#: ardour_ui_ed.cc:206
 msgid "Help"
 msgstr "Справка"
 
-#: ardour_ui_ed.cc:184
+#: ardour_ui_ed.cc:207
 msgid "Misc. Shortcuts"
 msgstr "Прочие действия"
 
-#: ardour_ui_ed.cc:185 session_option_editor.cc:180
+#: ardour_ui_ed.cc:208 session_option_editor.cc:180
 msgid "Audio File Format"
 msgstr "Формат звуковых файлов"
 
-#: ardour_ui_ed.cc:186
+#: ardour_ui_ed.cc:209
 msgid "File Type"
 msgstr "Тип файла"
 
-#: ardour_ui_ed.cc:187 export_format_dialog.cc:97
+#: ardour_ui_ed.cc:210 export_format_dialog.cc:97
 msgid "Sample Format"
 msgstr "Формат сэмпла"
 
-#: ardour_ui_ed.cc:188 rc_option_editor.cc:1498 rc_option_editor.cc:4925
+#: ardour_ui_ed.cc:211 rc_option_editor.cc:1498 rc_option_editor.cc:4934
+#: rc_option_editor.cc:4935
 msgid "Control Surfaces"
 msgstr "Устройства управления"
 
-#: ardour_ui_ed.cc:190 rc_option_editor.cc:4933
+#: ardour_ui_ed.cc:213 rc_option_editor.cc:4943
 msgid "Metering"
 msgstr "Индикаторы"
 
-#: ardour_ui_ed.cc:191
+#: ardour_ui_ed.cc:214
 msgid "Fall Off Rate"
 msgstr "Частота спада"
 
-#: ardour_ui_ed.cc:192
+#: ardour_ui_ed.cc:215
 msgid "Hold Time"
 msgstr "Время задержки"
 
-#: ardour_ui_ed.cc:193
+#: ardour_ui_ed.cc:216
 msgid "Denormal Handling"
 msgstr "Обработка отклонений"
 
-#: ardour_ui_ed.cc:197
+#: ardour_ui_ed.cc:220
 msgid "New..."
 msgstr "Создать..."
 
-#: ardour_ui_ed.cc:199
+#: ardour_ui_ed.cc:222
 msgid "Open..."
 msgstr "Открыть..."
 
-#: ardour_ui_ed.cc:200
+#: ardour_ui_ed.cc:223
 msgid "Recent..."
 msgstr "Недавние сессии..."
 
-#: ardour_ui_ed.cc:201 panner_editor.cc:29
+#: ardour_ui_ed.cc:224 panner_editor.cc:29
 msgid "Close"
 msgstr "Закрыть"
 
-#: ardour_ui_ed.cc:204
+#: ardour_ui_ed.cc:227
 msgid "Add New Track, Bus, VCA or Foldback..."
 msgstr "Добавить дорожку, шину или VCA…"
 
-#: ardour_ui_ed.cc:209
+#: ardour_ui_ed.cc:232
 msgid "Duplicate Tracks/Busses..."
 msgstr "Создать копии дорожек и шин..."
 
-#: ardour_ui_ed.cc:215
+#: ardour_ui_ed.cc:238
 msgid "Cancel Solo"
 msgstr "Отменить соло"
 
-#: ardour_ui_ed.cc:219
+#: ardour_ui_ed.cc:242
 msgid "Session|Scripting"
 msgstr "Скрипты"
 
-#: ardour_ui_ed.cc:222
+#: ardour_ui_ed.cc:245
 msgid "Open Video..."
 msgstr "Открыть видео..."
 
-#: ardour_ui_ed.cc:225
+#: ardour_ui_ed.cc:248
 msgid "Remove Video"
 msgstr "Удалить видео"
 
-#: ardour_ui_ed.cc:228
+#: ardour_ui_ed.cc:251
 msgid "Export to Video File..."
 msgstr "Экспортировать видеофайл..."
 
-#: ardour_ui_ed.cc:232
+#: ardour_ui_ed.cc:255
 msgid "Snapshot (& keep working on current version) ..."
 msgstr "Сделать снимок и работать с текущей версией..."
 
-#: ardour_ui_ed.cc:235
+#: ardour_ui_ed.cc:258
 msgid "Snapshot (& switch to new version) ..."
 msgstr "Сделать снимок и перейти к новой версии..."
 
-#: ardour_ui_ed.cc:238
+#: ardour_ui_ed.cc:261
 msgid "Quick Snapshot (& keep working on current version) ..."
 msgstr "Сделать снимок (и остаться на текущей версии)..."
 
-#: ardour_ui_ed.cc:241
+#: ardour_ui_ed.cc:264
 msgid "Quick Snapshot (& switch to new version) ..."
 msgstr "Сделать снимок (и переключиться на новую версию)..."
 
-#: ardour_ui_ed.cc:245
+#: ardour_ui_ed.cc:268
 msgid "Save Session Copy As..."
 msgstr "Сохранить копию сессии как…"
 
-#: ardour_ui_ed.cc:248
+#: ardour_ui_ed.cc:271
 msgid "Archive..."
 msgstr "Заархивировать..."
 
-#: ardour_ui_ed.cc:252 editor_actions.cc:1323 editor_markers.cc:1157
+#: ardour_ui_ed.cc:275 editor_actions.cc:1323 editor_markers.cc:1157
 #: editor_snapshots.cc:159 foldback_strip.cc:801 mixer_strip.cc:1117
 #: route_ui.cc:2685 surround_strip.cc:366 track_record_axis.cc:508
 #: trigger_strip.cc:319
 msgid "Rename..."
 msgstr "Переименовать..."
 
-#: ardour_ui_ed.cc:257
+#: ardour_ui_ed.cc:280
 msgid "Create Session Template..."
 msgstr "Создать шаблон сессии…"
 
-#: ardour_ui_ed.cc:260
+#: ardour_ui_ed.cc:283
 msgid "Templates"
 msgstr "Шаблоны"
 
-#: ardour_ui_ed.cc:263
+#: ardour_ui_ed.cc:286
 msgid "Save Mixer Strips..."
 msgstr "Сохранить обработку в каналах микшера…"
 
-#: ardour_ui_ed.cc:268
+#: ardour_ui_ed.cc:291
 msgid "Import Mixer Strips..."
 msgstr "Импортировать обработку из каналов микшера…"
 
-#: ardour_ui_ed.cc:273 export_format_dialog.cc:324
+#: ardour_ui_ed.cc:296 export_format_dialog.cc:324
 msgid "Metadata"
 msgstr "Метаданные"
 
-#: ardour_ui_ed.cc:276
+#: ardour_ui_ed.cc:299
 msgid "Edit Metadata..."
 msgstr "Изменить метаданные..."
 
-#: ardour_ui_ed.cc:279
+#: ardour_ui_ed.cc:302
 msgid "Import Metadata..."
 msgstr "Импортировать метаданные..."
 
-#: ardour_ui_ed.cc:282 editor_export_audio.cc:79 export_channel_selector.cc:205
+#: ardour_ui_ed.cc:305 editor_export_audio.cc:79 export_channel_selector.cc:205
 #: export_channel_selector.cc:623 export_dialog.cc:159 rc_option_editor.cc:2603
 #: simple_export_dialog.cc:349 export_video_dialog.cc:76
 msgid "Export"
 msgstr "Экспортировать"
 
-#: ardour_ui_ed.cc:285
+#: ardour_ui_ed.cc:308
 msgid "Flush Wastebasket"
 msgstr "Очистить корзину"
 
-#: ardour_ui_ed.cc:287
+#: ardour_ui_ed.cc:310
 msgid "Print Keyboard Shortcuts"
 msgstr "Напечатать клавиатурные комбинации"
 
-#: ardour_ui_ed.cc:295
+#: ardour_ui_ed.cc:318
 msgid "Quit"
 msgstr "Выход"
 
-#: ardour_ui_ed.cc:296 ardour_ui_ed.cc:758 ardour_ui_ed.cc:759
-#: ardour_ui_ed.cc:760 ardour_ui_ed.cc:761 ardour_ui_ed.cc:762
+#: ardour_ui_ed.cc:319 ardour_ui_ed.cc:781 ardour_ui_ed.cc:782
+#: ardour_ui_ed.cc:783 ardour_ui_ed.cc:784 ardour_ui_ed.cc:785
 #: automation_time_axis.cc:669 location_ui.cc:69 plugin_manager_ui.cc:115
 #: route_time_axis.cc:943
 msgid "Hide"
 msgstr "Скрыть"
 
-#: ardour_ui_ed.cc:299
+#: ardour_ui_ed.cc:322
 msgid "Show more UI preferences"
 msgstr "Показать больше предустановок UI"
 
-#: ardour_ui_ed.cc:302 meterbridge.cc:225 meterbridge.cc:231
+#: ardour_ui_ed.cc:325 meterbridge.cc:225 meterbridge.cc:231
 msgid "Window|Meterbridge"
 msgstr "Панель индикаторов"
 
-#: ardour_ui_ed.cc:304 midi_tracer.cc:50
+#: ardour_ui_ed.cc:327 midi_tracer.cc:50
 msgid "MIDI Tracer"
 msgstr "Журнал MIDI-событий"
 
-#: ardour_ui_ed.cc:307
+#: ardour_ui_ed.cc:330
 msgid "Chat"
 msgstr "Пообщаться"
 
-#: ardour_ui_ed.cc:308
+#: ardour_ui_ed.cc:331
 msgid "Help|Tutorial"
 msgstr "Вводный урок"
 
-#: ardour_ui_ed.cc:309
+#: ardour_ui_ed.cc:332
 msgid "Manual|Reference"
 msgstr "Указатель"
 
-#: ardour_ui_ed.cc:310
+#: ardour_ui_ed.cc:333
 msgid "Report a Bug"
 msgstr "Сообщить об ошибке"
 
-#: ardour_ui_ed.cc:311
+#: ardour_ui_ed.cc:334
 msgid "Website"
 msgstr "Веб-сайт"
 
-#: ardour_ui_ed.cc:312
+#: ardour_ui_ed.cc:335
 msgid "Development"
 msgstr "Разработка"
 
-#: ardour_ui_ed.cc:313
+#: ardour_ui_ed.cc:336
 msgid "User Forums"
 msgstr "Форумы для пользователей"
 
-#: ardour_ui_ed.cc:314
+#: ardour_ui_ed.cc:337
 msgid "How to Report a Bug"
 msgstr "Как сообщить об ошибке"
 
-#: ardour_ui_ed.cc:316 loudness_dialog.cc:70 loudness_dialog.cc:526
+#: ardour_ui_ed.cc:339 loudness_dialog.cc:70 loudness_dialog.cc:526
 #: luawindow.cc:99 luawindow.cc:667 plugin_ui.cc:530 template_dialog.cc:353
 msgid "Save"
 msgstr "Сохранить"
 
-#: ardour_ui_ed.cc:331 rc_option_editor.cc:3858 rc_option_editor.cc:3866
-#: rc_option_editor.cc:3881 rc_option_editor.cc:3890 rc_option_editor.cc:3900
-#: rc_option_editor.cc:3911 rc_option_editor.cc:3922 rc_option_editor.cc:3934
-#: rc_option_editor.cc:3947 rc_option_editor.cc:3968 rc_option_editor.cc:3976
-#: rc_option_editor.cc:3983 rc_option_editor.cc:3994 rc_option_editor.cc:4002
-#: rc_option_editor.cc:4004 rc_option_editor.cc:4017 rc_option_editor.cc:4029
-#: rc_option_editor.cc:4032 rc_option_editor.cc:4042 rc_option_editor.cc:4050
-#: rc_option_editor.cc:4058 rc_option_editor.cc:4211 rc_option_editor.cc:4219
+#: ardour_ui_ed.cc:354 rc_option_editor.cc:3869 rc_option_editor.cc:3877
+#: rc_option_editor.cc:3892 rc_option_editor.cc:3901 rc_option_editor.cc:3911
+#: rc_option_editor.cc:3922 rc_option_editor.cc:3933 rc_option_editor.cc:3945
+#: rc_option_editor.cc:3958 rc_option_editor.cc:3979 rc_option_editor.cc:3986
+#: rc_option_editor.cc:3993 rc_option_editor.cc:4004 rc_option_editor.cc:4012
+#: rc_option_editor.cc:4014 rc_option_editor.cc:4026 rc_option_editor.cc:4038
+#: rc_option_editor.cc:4041 rc_option_editor.cc:4051 rc_option_editor.cc:4059
+#: rc_option_editor.cc:4067 rc_option_editor.cc:4220 rc_option_editor.cc:4228
 msgid "Transport"
 msgstr "Транспорт"
 
-#: ardour_ui_ed.cc:337 engine_dialog.cc:108 shuttle_control.cc:709
+#: ardour_ui_ed.cc:360 engine_dialog.cc:108 shuttle_control.cc:709
 #: trigger_ui.cc:755
 msgid "Stop"
 msgstr "Стоп"
 
-#: ardour_ui_ed.cc:340
+#: ardour_ui_ed.cc:363
 msgid "Roll"
 msgstr "Перевернуть"
 
-#: ardour_ui_ed.cc:344 ardour_ui_ed.cc:347
+#: ardour_ui_ed.cc:367 ardour_ui_ed.cc:370
 msgid "Start/Stop"
 msgstr "Старт/Стоп"
 
-#: ardour_ui_ed.cc:350
+#: ardour_ui_ed.cc:373
 msgid "Start/Continue/Stop"
 msgstr "Старт/Продолжить/Стоп"
 
-#: ardour_ui_ed.cc:353
+#: ardour_ui_ed.cc:376
 msgid "Stop and Forget Capture"
 msgstr "Остановиться и забыть захват"
 
-#: ardour_ui_ed.cc:357
+#: ardour_ui_ed.cc:380
 msgid "Play Loop Range"
 msgstr "Воспроизвести петлю"
 
-#: ardour_ui_ed.cc:360
+#: ardour_ui_ed.cc:383
 msgid "Play Selection"
 msgstr "Воспроизводить выделение"
 
-#: ardour_ui_ed.cc:363
+#: ardour_ui_ed.cc:386
 msgid "Play w/Preroll"
 msgstr "Воспроизводить с предпуском"
 
-#: ardour_ui_ed.cc:368
+#: ardour_ui_ed.cc:391
 msgid "Record w/Preroll"
 msgstr "Записывать с предпуском"
 
-#: ardour_ui_ed.cc:372
+#: ardour_ui_ed.cc:395
 msgid "Record w/Count-In"
 msgstr "Записывать с отсчетом"
 
-#: ardour_ui_ed.cc:376
+#: ardour_ui_ed.cc:399
 msgid "Enable Record"
 msgstr "Разрешить запись"
 
-#: ardour_ui_ed.cc:379 ardour_ui_ed.cc:383
+#: ardour_ui_ed.cc:402 ardour_ui_ed.cc:406
 msgid "Start Recording"
 msgstr "Начать запись"
 
-#: ardour_ui_ed.cc:387 ardour_ui_ed.cc:433
+#: ardour_ui_ed.cc:410 ardour_ui_ed.cc:456
 msgid "Rewind"
 msgstr "Перемотать назад"
 
-#: ardour_ui_ed.cc:390
+#: ardour_ui_ed.cc:413
 msgid "Rewind (Slow)"
 msgstr "Перемотать назад (медленно)"
 
-#: ardour_ui_ed.cc:393
+#: ardour_ui_ed.cc:416
 msgid "Rewind (Fast)"
 msgstr "Перемотать назад (быстро)"
 
-#: ardour_ui_ed.cc:396 trigger_ui.cc:759
+#: ardour_ui_ed.cc:419 trigger_ui.cc:759
 msgid "Forward"
 msgstr "Перемотка вперёд"
 
-#: ardour_ui_ed.cc:399
+#: ardour_ui_ed.cc:422
 msgid "Forward (Slow)"
 msgstr "Перемотать вперёд (медленно)"
 
-#: ardour_ui_ed.cc:402
+#: ardour_ui_ed.cc:425
 msgid "Forward (Fast)"
 msgstr "Перемотать вперёд (быстро)"
 
-#: ardour_ui_ed.cc:405
+#: ardour_ui_ed.cc:428
 msgid "Go to Zero"
 msgstr "К нулевой отметке"
 
-#: ardour_ui_ed.cc:408 ardour_ui_ed.cc:411
+#: ardour_ui_ed.cc:431 ardour_ui_ed.cc:434
 msgid "Go to Start"
 msgstr "К началу"
 
-#: ardour_ui_ed.cc:414
+#: ardour_ui_ed.cc:437
 msgid "Go to End"
 msgstr "В конец"
 
-#: ardour_ui_ed.cc:417
+#: ardour_ui_ed.cc:440
 msgid "Go to Wall Clock"
 msgstr "К  текущему времени"
 
-#: ardour_ui_ed.cc:424 ardour_ui_ed.cc:427
+#: ardour_ui_ed.cc:447 ardour_ui_ed.cc:450
 msgid "Begin/End Numpad Marker Jump"
 msgstr ""
 
-#: ardour_ui_ed.cc:430
+#: ardour_ui_ed.cc:453
 msgid "Toggle Roll"
 msgstr ""
 
-#: ardour_ui_ed.cc:436
+#: ardour_ui_ed.cc:459
 msgid "Fast Forward"
 msgstr ""
 
-#: ardour_ui_ed.cc:439
+#: ardour_ui_ed.cc:462
 msgid "Record Enable"
 msgstr ""
 
-#: ardour_ui_ed.cc:442
+#: ardour_ui_ed.cc:465
 msgid "Toggle Auto Loop"
 msgstr ""
 
-#: ardour_ui_ed.cc:445
+#: ardour_ui_ed.cc:468
 msgid "Stop Recording & Loop"
 msgstr ""
 
-#: ardour_ui_ed.cc:448
+#: ardour_ui_ed.cc:471
 msgid "Toggle Punch"
 msgstr ""
 
-#: ardour_ui_ed.cc:451
+#: ardour_ui_ed.cc:474
 msgid "Toggle Metronome"
 msgstr ""
 
-#: ardour_ui_ed.cc:454
+#: ardour_ui_ed.cc:477
 msgid "Toggle Auto Return"
 msgstr ""
 
-#: ardour_ui_ed.cc:457
+#: ardour_ui_ed.cc:480
 msgid "Toggle Follow Edits"
 msgstr ""
 
-#: ardour_ui_ed.cc:461
+#: ardour_ui_ed.cc:484
 msgid "Focus On Clock"
 msgstr "Изменить время вручную"
 
-#: ardour_ui_ed.cc:467 ardour_ui_ed.cc:478
+#: ardour_ui_ed.cc:490 ardour_ui_ed.cc:501
 msgid "Bars & Beats"
 msgstr "Такты и доли"
 
-#: ardour_ui_ed.cc:469 ardour_ui_ed.cc:480
+#: ardour_ui_ed.cc:492 ardour_ui_ed.cc:503
 msgid "Minutes & Seconds"
 msgstr "Минуты и секунды"
 
-#: ardour_ui_ed.cc:471 ardour_ui_ed.cc:482 audio_clock.cc:2243
+#: ardour_ui_ed.cc:494 ardour_ui_ed.cc:505 audio_clock.cc:2243
 msgid "Seconds"
 msgstr "Секунды"
 
-#: ardour_ui_ed.cc:473 ardour_ui_ed.cc:484 audio_clock.cc:2244 editor.cc:415
+#: ardour_ui_ed.cc:496 ardour_ui_ed.cc:507 audio_clock.cc:2244 editor.cc:415
 #: editor_actions.cc:578
 msgid "Samples"
 msgstr "Сэмплы"
 
-#: ardour_ui_ed.cc:487
+#: ardour_ui_ed.cc:510
 msgid "All Input"
 msgstr "Все входы"
 
-#: ardour_ui_ed.cc:488 recorder_ui.cc:87
+#: ardour_ui_ed.cc:511 recorder_ui.cc:87
 msgid "All In"
 msgstr "Все со входа"
 
-#: ardour_ui_ed.cc:490 ardour_ui_ed.cc:491 recorder_ui.cc:88
+#: ardour_ui_ed.cc:513 ardour_ui_ed.cc:514 recorder_ui.cc:88
 msgid "All Disk"
 msgstr "Все с диска"
 
-#: ardour_ui_ed.cc:494
+#: ardour_ui_ed.cc:517
 msgid "Punch In"
 msgstr "Начало врезки"
 
-#: ardour_ui_ed.cc:498
+#: ardour_ui_ed.cc:521
 msgid "Punch Out"
 msgstr "Конец врезки"
 
-#: ardour_ui_ed.cc:502
+#: ardour_ui_ed.cc:525
 msgid "Punch In/Out"
 msgstr "Врезка"
 
-#: ardour_ui_ed.cc:503
+#: ardour_ui_ed.cc:526
 msgid "In/Out"
 msgstr "Вх/Вых"
 
-#: ardour_ui_ed.cc:506
+#: ardour_ui_ed.cc:529
 msgid "Click"
 msgstr "Метроном"
 
-#: ardour_ui_ed.cc:509
+#: ardour_ui_ed.cc:532
 msgid "Click when Recording"
 msgstr "Щелчок при записи"
 
-#: ardour_ui_ed.cc:512
+#: ardour_ui_ed.cc:535
 msgid "Auto Input"
 msgstr "Автовход"
 
-#: ardour_ui_ed.cc:515
+#: ardour_ui_ed.cc:538
 msgid "Auto Play"
 msgstr "Автовоспр."
 
-#: ardour_ui_ed.cc:521 editing_context.cc:167
+#: ardour_ui_ed.cc:544 editing_context.cc:167
 msgid "Follow Range"
 msgstr "За диапазоном"
 
-#: ardour_ui_ed.cc:525
+#: ardour_ui_ed.cc:548
 msgid "Disable Latency Compensation"
 msgstr "Отключить компенсацию задержки"
 
-#: ardour_ui_ed.cc:528
+#: ardour_ui_ed.cc:551
 msgid "Reset Mixer Meter Peaks"
 msgstr "Сбросить пики счётчика в микшере"
 
-#: ardour_ui_ed.cc:531
+#: ardour_ui_ed.cc:554
 msgid "Reset All Meter Peak Hold"
 msgstr ""
 
-#: ardour_ui_ed.cc:534
+#: ardour_ui_ed.cc:557
 msgid "Monitor Section"
 msgstr "Секция монитора"
 
-#: ardour_ui_ed.cc:537
+#: ardour_ui_ed.cc:560
 msgid "Sync Startup to Video"
 msgstr "Синхронизировать начало с видео"
 
-#: ardour_ui_ed.cc:539
+#: ardour_ui_ed.cc:562
 msgid "Time Master"
 msgstr "Ведущий времени"
 
-#: ardour_ui_ed.cc:541
+#: ardour_ui_ed.cc:564
 msgid "Use External Positional Sync Source"
 msgstr "Использовать внешний источник позиционной синхронизации"
 
-#: ardour_ui_ed.cc:546
+#: ardour_ui_ed.cc:569
 msgid "Toggle Record Enable Track %1"
 msgstr "Переключить записываемость дорожки %1"
 
-#: ardour_ui_ed.cc:553
+#: ardour_ui_ed.cc:576
 msgid "Percentage"
 msgstr "Проценты"
 
-#: ardour_ui_ed.cc:554 shuttle_control.cc:141
+#: ardour_ui_ed.cc:577 shuttle_control.cc:141
 msgid "Semitones"
 msgstr "Полутона"
 
-#: ardour_ui_ed.cc:558
+#: ardour_ui_ed.cc:581
 msgid "Send MTC"
 msgstr "Передавать MTC"
 
-#: ardour_ui_ed.cc:560
+#: ardour_ui_ed.cc:583
 msgid "Send MMC"
 msgstr "Передавать MMC"
 
-#: ardour_ui_ed.cc:562
+#: ardour_ui_ed.cc:585
 msgid "Use MMC"
 msgstr "Использовать MMC"
 
-#: ardour_ui_ed.cc:564
+#: ardour_ui_ed.cc:587
 msgid "Send MIDI Clock"
 msgstr "Отправлять MIDI Clock"
 
-#: ardour_ui_ed.cc:570
+#: ardour_ui_ed.cc:593
 msgid "Panic (Send MIDI all-notes-off)"
 msgstr "Паника (послать MIDI-событие all-notes-off)"
 
-#: ardour_ui_ed.cc:596
+#: ardour_ui_ed.cc:619
 msgid "Transition to Roll"
 msgstr "Перейти к прокрутке"
 
-#: ardour_ui_ed.cc:600
+#: ardour_ui_ed.cc:623
 msgid "Transition to Reverse"
 msgstr "Перейти к реверсу"
 
-#: ardour_ui_ed.cc:604 ardour_ui_ed.cc:680
+#: ardour_ui_ed.cc:627 ardour_ui_ed.cc:703
 msgid "Jump to Previous Mark"
 msgstr "К предыдущему маркеру"
 
-#: ardour_ui_ed.cc:607 ardour_ui_ed.cc:678
+#: ardour_ui_ed.cc:630 ardour_ui_ed.cc:701
 msgid "Jump to Next Mark"
 msgstr "К следующему маркеру"
 
-#: ardour_ui_ed.cc:610
+#: ardour_ui_ed.cc:633
 msgid "Jump to Previous Location Mark"
 msgstr "Перейти к предыдущему маркеру позиции"
 
-#: ardour_ui_ed.cc:614
+#: ardour_ui_ed.cc:637
 msgid "Jump to Next Location Mark"
 msgstr "Перейти к следующему маркеру позиции"
 
-#: ardour_ui_ed.cc:618
+#: ardour_ui_ed.cc:641
 msgid "Jump to Previous Range"
 msgstr "Перейти к предыдущему диапазону"
 
-#: ardour_ui_ed.cc:622
+#: ardour_ui_ed.cc:645
 msgid "Jump to Next Range"
 msgstr "Перейти к следующему диапазону"
 
-#: ardour_ui_ed.cc:626
+#: ardour_ui_ed.cc:649
 msgid "Jump to Previous Arrangement Mark"
 msgstr "Перейти к предыдущему маркеру аранжировки"
 
-#: ardour_ui_ed.cc:630
+#: ardour_ui_ed.cc:653
 msgid "Jump to Next Arrangement Mark"
 msgstr "Перейти к следующему маркеру аранжировки"
 
-#: ardour_ui_ed.cc:636
+#: ardour_ui_ed.cc:659
 msgid "Locate to Mark %1"
 msgstr "Перейти к маркеру %1"
 
-#: ardour_ui_ed.cc:641
+#: ardour_ui_ed.cc:664
 msgid "Jump to Loop Start"
 msgstr "Перейти к началу лупа"
 
-#: ardour_ui_ed.cc:643
+#: ardour_ui_ed.cc:666
 msgid "Jump to Loop End"
 msgstr "Перейти к концу лупа"
 
-#: ardour_ui_ed.cc:646
+#: ardour_ui_ed.cc:669
 msgid "Import Audio/MIDI files..."
 msgstr "Импортировать аудио- и MIDI-файлы…"
 
-#: ardour_ui_ed.cc:650
+#: ardour_ui_ed.cc:673
 msgid "Stem export..."
 msgstr "Каждую дорожку в свой файл..."
 
-#: ardour_ui_ed.cc:653
+#: ardour_ui_ed.cc:676
 msgid "Quick Audio Export..."
 msgstr "Быстрый экспорт аудио…"
 
-#: ardour_ui_ed.cc:656
+#: ardour_ui_ed.cc:679
 msgid "Export Surround Master..."
 msgstr ""
 
-#: ardour_ui_ed.cc:659
+#: ardour_ui_ed.cc:682
 msgid "Export to Audio File(s)..."
 msgstr "Экспортировать в звуковые файлы…"
 
-#: ardour_ui_ed.cc:662
+#: ardour_ui_ed.cc:685
 msgid "Clean-up Unused Sources..."
 msgstr "Очистить неиспользуемые источники…"
 
-#: ardour_ui_ed.cc:666
+#: ardour_ui_ed.cc:689
 msgid "Clean-up Unused Regions..."
 msgstr "Очистить неиспользуемые области…"
 
-#: ardour_ui_ed.cc:670
+#: ardour_ui_ed.cc:693
 msgid "Rebuild Peak Files"
 msgstr "Перестроить файлы пиков"
 
-#: ardour_ui_ed.cc:683
+#: ardour_ui_ed.cc:706
 msgid "Set Session Start from Playhead"
 msgstr "Начало сессии по указателю воспроизведения"
 
-#: ardour_ui_ed.cc:685
+#: ardour_ui_ed.cc:708
 msgid "Set Session End from Playhead"
 msgstr "Конец сессии по указателю воспроизведения"
 
-#: ardour_ui_ed.cc:688
+#: ardour_ui_ed.cc:711
 msgid "Toggle Mark at Playhead"
 msgstr "Переключить маркер по указателю воспроизведения"
 
-#: ardour_ui_ed.cc:690 ardour_ui_ed.cc:692
+#: ardour_ui_ed.cc:713 ardour_ui_ed.cc:715
 msgid "Add Mark from Playhead"
 msgstr "Добавить маркер по указателю"
 
-#: ardour_ui_ed.cc:695 ardour_ui_ed.cc:697
+#: ardour_ui_ed.cc:718 ardour_ui_ed.cc:720
 msgid "Remove Mark at Playhead"
 msgstr "Удалить маркер по указателю воспроизведения"
 
-#: ardour_ui_ed.cc:700
+#: ardour_ui_ed.cc:723
 msgid "Add Arrangement Mark at Playhead"
 msgstr "Добавить маркер аранжировки по указателю воспроизведения"
 
-#: ardour_ui_ed.cc:703
+#: ardour_ui_ed.cc:726
 msgid "Add BBT Marker from Playhead"
 msgstr "Добавить маркер BBT по указателю воспроизведения"
 
-#: ardour_ui_ed.cc:706
+#: ardour_ui_ed.cc:729
 msgid "Nudge Next Later"
 msgstr "Сдвиг следующего позже"
 
-#: ardour_ui_ed.cc:708
+#: ardour_ui_ed.cc:731
 msgid "Nudge Next Earlier"
 msgstr "Сдвиг следующего раньше"
 
-#: ardour_ui_ed.cc:711
+#: ardour_ui_ed.cc:734
 msgid "Nudge Playhead Forward"
 msgstr "Толкнуть указатель вперёд"
 
-#: ardour_ui_ed.cc:713
+#: ardour_ui_ed.cc:736
 msgid "Nudge Playhead Backward"
 msgstr "Толкнуть указатель назад"
 
-#: ardour_ui_ed.cc:715
+#: ardour_ui_ed.cc:738
 msgid "Playhead to Next Grid"
 msgstr "Указатель к следующей сетке"
 
-#: ardour_ui_ed.cc:717
+#: ardour_ui_ed.cc:740
 msgid "Playhead to Previous Grid"
 msgstr "Указатель к предыдущей сетке"
 
-#: ardour_ui_ed.cc:720
+#: ardour_ui_ed.cc:743
 msgid "Start Range from Playhead"
 msgstr "Начать диапазон от указателя"
 
-#: ardour_ui_ed.cc:722
+#: ardour_ui_ed.cc:745
 msgid "Finish Range from Playhead"
 msgstr "Закончить диапазон по указателю"
 
-#: ardour_ui_ed.cc:724 ardour_ui_ed.cc:736
+#: ardour_ui_ed.cc:747 ardour_ui_ed.cc:759
 msgid "Start Range"
 msgstr "Начать выделение"
 
-#: ardour_ui_ed.cc:726 ardour_ui_ed.cc:738
+#: ardour_ui_ed.cc:749 ardour_ui_ed.cc:761
 msgid "Finish Range"
 msgstr "Закончить выделение"
 
-#: ardour_ui_ed.cc:728
+#: ardour_ui_ed.cc:751
 msgid "Start Punch Range"
 msgstr "Начать врезку"
 
-#: ardour_ui_ed.cc:730
+#: ardour_ui_ed.cc:753
 msgid "Finish Punch Range"
 msgstr "Закрыть врезку"
 
-#: ardour_ui_ed.cc:732
+#: ardour_ui_ed.cc:755
 msgid "Start Loop Range"
 msgstr "Начать петлю"
 
-#: ardour_ui_ed.cc:734
+#: ardour_ui_ed.cc:757
 msgid "Finish Loop Range"
 msgstr "Закрыть петлю"
 
-#: ardour_ui_ed.cc:741
+#: ardour_ui_ed.cc:764
 msgid "Select All Visible Lanes"
 msgstr "Выбрать все видимые полосы"
 
-#: ardour_ui_ed.cc:743
+#: ardour_ui_ed.cc:766
 msgid "Select All Tracks"
 msgstr "Выбрать все дорожки"
 
-#: ardour_ui_ed.cc:745 export_timespan_selector.cc:68 processor_box.cc:4257
+#: ardour_ui_ed.cc:768 export_timespan_selector.cc:68 processor_box.cc:4257
 msgid "Deselect All"
 msgstr "Снять все выделения"
 
-#: ardour_ui_ed.cc:747 editor.cc:2019 editor.cc:2100
+#: ardour_ui_ed.cc:770 editor.cc:2019 editor.cc:2100
 msgid "Invert Selection"
 msgstr "Перевернуть выделение"
 
-#: ardour_ui_ed.cc:750
+#: ardour_ui_ed.cc:773
 msgid "Solo Selection"
 msgstr "Сделать выделение солирующим"
 
-#: ardour_ui_ed.cc:764 ardour_ui_ed.cc:765 ardour_ui_ed.cc:766
-#: ardour_ui_ed.cc:767 ardour_ui_ed.cc:768
+#: ardour_ui_ed.cc:787 ardour_ui_ed.cc:788 ardour_ui_ed.cc:789
+#: ardour_ui_ed.cc:790 ardour_ui_ed.cc:791
 msgid "Attach"
 msgstr "Прикрепить"
 
-#: ardour_ui_ed.cc:776
+#: ardour_ui_ed.cc:799
 msgid "Show Editor"
 msgstr "Показать редактор"
 
-#: ardour_ui_ed.cc:777
+#: ardour_ui_ed.cc:800
 msgid "Show Mixer"
 msgstr "Показать микшер"
 
-#: ardour_ui_ed.cc:779
+#: ardour_ui_ed.cc:802
 msgid "Show Recorder"
 msgstr "Показать рекордер"
 
-#: ardour_ui_ed.cc:780
+#: ardour_ui_ed.cc:803
 msgid "Show Cues"
 msgstr "Показывать очереди"
 
-#: ardour_ui_ed.cc:786 ardour_ui_ed.cc:787 ardour_ui_ed.cc:788
-#: ardour_ui_ed.cc:789 ardour_ui_ed.cc:790 ardour_ui_ed.cc:796
-#: ardour_ui_ed.cc:797 ardour_ui_ed.cc:798 ardour_ui_ed.cc:799
-#: ardour_ui_ed.cc:800
+#: ardour_ui_ed.cc:809 ardour_ui_ed.cc:810 ardour_ui_ed.cc:811
+#: ardour_ui_ed.cc:812 ardour_ui_ed.cc:813 ardour_ui_ed.cc:819
+#: ardour_ui_ed.cc:820 ardour_ui_ed.cc:821 ardour_ui_ed.cc:822
+#: ardour_ui_ed.cc:823
 msgid "Change"
 msgstr "Изменить"
 
-#: ardour_ui_ed.cc:802
+#: ardour_ui_ed.cc:825
 msgid "Previous Tab"
 msgstr "Предыдущая вкладка"
 
-#: ardour_ui_ed.cc:803
+#: ardour_ui_ed.cc:826
 msgid "Next Tab"
 msgstr "Следующая вкладка"
 
-#: ardour_ui_ed.cc:805
+#: ardour_ui_ed.cc:828
 msgid "Toggle Editor & Mixer"
 msgstr "Переключиться между редактором и микшером"
 
-#: ardour_ui_ed.cc:809
+#: ardour_ui_ed.cc:832
 msgid "Maximise Editor Space"
 msgstr "Редактор на полный экран"
 
-#: ardour_ui_ed.cc:810
+#: ardour_ui_ed.cc:833
 msgid "Maximise Mixer Space"
 msgstr "Развернуть окно микшера"
 
-#: ardour_ui_ed.cc:816
+#: ardour_ui_ed.cc:839
 msgid "Start recording at auto-punch start"
 msgstr "Начать запись с начала автоврезки"
 
-#: ardour_ui_ed.cc:817
+#: ardour_ui_ed.cc:840
 msgid "Stop recording at auto-punch end"
 msgstr "Остановить запись в конце автоврезки"
 
-#: ardour_ui_ed.cc:818
+#: ardour_ui_ed.cc:841
 msgid "Return to last playback start when stopped"
 msgstr "Вернуться к точке начала воспроизведения"
 
-#: ardour_ui_ed.cc:819 editing_context.cc:255
+#: ardour_ui_ed.cc:842 editing_context.cc:255
 msgid "Playhead follows Range tool clicks, and Range selections"
 msgstr ""
 "Указатель воспроизведения следует за щелчками инструмента диапазона и "
 "выделениями диапазонов"
 
-#: ardour_ui_ed.cc:821 monitor_section.cc:134
+#: ardour_ui_ed.cc:844 monitor_section.cc:134
 msgid ""
 "When active, something is soloed.\n"
 "Click to de-solo everything"
@@ -2999,67 +3003,67 @@ msgstr ""
 "Включено, если какие-то дорожки солируют.\n"
 "Щёлкните, чтобы снять солирование везде."
 
-#: ardour_ui_ed.cc:822
+#: ardour_ui_ed.cc:845
 msgid "Monitor section dim output"
 msgstr ""
 
-#: ardour_ui_ed.cc:823
+#: ardour_ui_ed.cc:846
 msgid "Monitor section mono output"
 msgstr ""
 
-#: ardour_ui_ed.cc:824
+#: ardour_ui_ed.cc:847
 msgid "Monitor section mute output"
 msgstr ""
 
-#: ardour_ui_ed.cc:915
+#: ardour_ui_ed.cc:938
 msgid "Path to Session"
 msgstr "Расположение сессии"
 
-#: ardour_ui_ed.cc:916
+#: ardour_ui_ed.cc:939
 msgid "Snapshot Name and Modified Indicator"
 msgstr "Название снимка и индикатор изменений"
 
-#: ardour_ui_ed.cc:917
+#: ardour_ui_ed.cc:940
 msgid "Active Peak-file Work"
 msgstr ""
 
-#: ardour_ui_ed.cc:918 export_format_dialog.cc:78
+#: ardour_ui_ed.cc:941 export_format_dialog.cc:78
 msgid "File Format"
 msgstr "Формат файлов"
 
-#: ardour_ui_ed.cc:919
+#: ardour_ui_ed.cc:942
 msgid "Total I/O Latency"
 msgstr "Общая задержка I/O"
 
-#: ardour_ui_ed.cc:920
+#: ardour_ui_ed.cc:943
 msgid "Plugin Latency"
 msgstr "Задержка плагина"
 
-#: ardour_ui_ed.cc:921
+#: ardour_ui_ed.cc:944
 msgid "Timecode Format"
 msgstr "Формат тайм-кода"
 
-#: ardour_ui_ed.cc:923
+#: ardour_ui_ed.cc:946
 msgid "Disk Space"
 msgstr "Диск. пространство"
 
-#: ardour_ui_ed.cc:927
+#: ardour_ui_ed.cc:950
 msgid "Wall Clock"
 msgstr "Текущее время"
 
-#: ardour_ui_ed.cc:940
+#: ardour_ui_ed.cc:963
 msgid "Double click to open session folder."
 msgstr "Двойной щелчок открывает папку с сессией"
 
-#: ardour_ui_ed.cc:941
+#: ardour_ui_ed.cc:964
 msgid "Double click to edit audio file format."
 msgstr "Двойной щелчок открывает параметры звуковых файлов"
 
-#: ardour_ui_ed.cc:942
+#: ardour_ui_ed.cc:965
 msgid "Double click to change timecode settings."
 msgstr "Двойной щелчок открывает параметры тайм-кода"
 
-#: ardour_ui_ed.cc:943
+#: ardour_ui_ed.cc:966
 msgid "Double click to show audio/midi setup."
 msgstr "Двойной щелчок открывает параметры звука и MIDI"
 
@@ -3560,7 +3564,7 @@ msgstr ""
 msgid "Continuing Startup..."
 msgstr "Продолжение запуска…"
 
-#: ardour_ui_startup.cc:696 new_user_wizard.cc:344
+#: ardour_ui_startup.cc:696 new_user_wizard.cc:333
 msgid "%1 is ready for use"
 msgstr "%1 готов к работе"
 
@@ -3791,7 +3795,7 @@ msgstr "Выполняется анализ"
 msgid "Gain Envelope"
 msgstr "Огибающая усиления"
 
-#: audio_region_view.cc:1537
+#: audio_region_view.cc:1541
 msgid "add gain control point"
 msgstr "добавление точки управления усилением"
 
@@ -3966,9 +3970,9 @@ msgid "Line"
 msgstr "Линия"
 
 #: automation_time_axis.cc:674 midi_tracer.cc:64 mixer_ui.cc:4424
-#: pianoroll.cc:2138 rc_option_editor.cc:4444 rc_option_editor.cc:4449
-#: rc_option_editor.cc:4495 rc_option_editor.cc:4500 rc_option_editor.cc:4550
-#: rc_option_editor.cc:4555 rta_window.cc:49 trigger_ui.cc:412
+#: pianoroll.cc:2138 rc_option_editor.cc:4453 rc_option_editor.cc:4458
+#: rc_option_editor.cc:4504 rc_option_editor.cc:4509 rc_option_editor.cc:4559
+#: rc_option_editor.cc:4564 rta_window.cc:49 trigger_ui.cc:412
 msgid "Clear"
 msgstr "Очистить"
 
@@ -4052,7 +4056,7 @@ msgstr "Источник"
 
 #: bundle_manager.cc:276 editor.cc:2050 editor_actions.cc:108
 #: editor_actions.cc:121 editor_markers.cc:1867 lua_script_manager.cc:44
-#: rc_option_editor.cc:4456 rc_option_editor.cc:4475 rc_option_editor.cc:4505
+#: rc_option_editor.cc:4465 rc_option_editor.cc:4484 rc_option_editor.cc:4514
 msgid "Edit"
 msgstr "Правка"
 
@@ -4239,7 +4243,7 @@ msgstr "Применить к выделенным точкам"
 msgid "on"
 msgstr "Вкл"
 
-#: control_point_dialog.cc:51 rc_option_editor.cc:4943 rc_option_editor.cc:4957
+#: control_point_dialog.cc:51 rc_option_editor.cc:4953 rc_option_editor.cc:4967
 msgid "off"
 msgstr "Выкл"
 
@@ -4309,7 +4313,7 @@ msgstr "Запись:"
 
 #: cue_editor.cc:57 editor_route_groups.cc:99 mixer_strip.cc:1786
 #: meter_strip.cc:396 route_list_base.cc:209 route_time_axis.cc:2467
-#: vca_master_strip.cc:243 vca_time_axis.cc:282
+#: vca_master_strip.cc:243 vca_time_axis.cc:283
 msgid "Solo|S"
 msgstr "С"
 
@@ -4473,17 +4477,17 @@ msgid "Set selected notes to this length"
 msgstr "Назначить эту длительность всем выбранным нотам"
 
 #: edit_note_dialog.cc:64 editor_markers.cc:1903 midi_list_editor.cc:106
-#: pianoroll.cc:128 patch_change_dialog.cc:92 rc_option_editor.cc:3753
+#: pianoroll.cc:128 patch_change_dialog.cc:92 rc_option_editor.cc:3764
 #: step_entry.cc:309 virtual_keyboard_window.cc:134
 msgid "Channel"
 msgstr "Канал"
 
-#: edit_note_dialog.cc:74 pianoroll.cc:130 rc_option_editor.cc:3752
+#: edit_note_dialog.cc:74 pianoroll.cc:130 rc_option_editor.cc:3763
 msgid "Pitch"
 msgstr "Высота тона"
 
 #: edit_note_dialog.cc:84 midi_time_axis.cc:828 pianoroll.cc:127
-#: rc_option_editor.cc:3751 step_entry.cc:323 virtual_keyboard_window.cc:180
+#: rc_option_editor.cc:3762 step_entry.cc:323 virtual_keyboard_window.cc:180
 msgid "Velocity"
 msgstr "Сила нажатия"
 
@@ -4637,7 +4641,7 @@ msgid "Center"
 msgstr "По центру"
 
 #: editing_context.cc:137 editor.cc:187 editor_actions.cc:139
-#: editor_actions.cc:555 rc_option_editor.cc:3679
+#: editor_actions.cc:555 rc_option_editor.cc:3690
 msgid "Playhead"
 msgstr "Указатель воспр."
 
@@ -4817,7 +4821,7 @@ msgstr "Следующий вариант фокуса"
 msgid "Snap & Grid"
 msgstr "Прилипание и сетка"
 
-#: editing_context.cc:537 rc_option_editor.cc:3661
+#: editing_context.cc:537 rc_option_editor.cc:3672
 msgid "Grid"
 msgstr "По сетке"
 
@@ -5195,7 +5199,7 @@ msgstr ""
 msgid "Add note interval of %1 semitones"
 msgstr ""
 
-#: editing_context.cc:2369 editing_context.cc:2408 editor_mouse.cc:1939
+#: editing_context.cc:2369 editing_context.cc:2408 editor_mouse.cc:1938
 msgid ""
 "programming error: control point canvas item has no control point object "
 "pointer!"
@@ -5239,12 +5243,12 @@ msgstr "Растягивание (аудио и MIDI во времени с со
 msgid "Internal Edit Mode (edit notes and automation points)"
 msgstr "Правка содержимого (правка нот и точек автоматизации)"
 
-#: editing_context.cc:2813 rc_option_editor.cc:3573 rc_option_editor.cc:3575
-#: rc_option_editor.cc:3585 rc_option_editor.cc:3612 rc_option_editor.cc:3620
-#: rc_option_editor.cc:3628 rc_option_editor.cc:3636 rc_option_editor.cc:3645
-#: rc_option_editor.cc:3653 rc_option_editor.cc:3664 rc_option_editor.cc:3666
-#: rc_option_editor.cc:3668 rc_option_editor.cc:3676 rc_option_editor.cc:3684
-#: rc_option_editor.cc:3692 rc_option_editor.cc:3700
+#: editing_context.cc:2813 rc_option_editor.cc:3584 rc_option_editor.cc:3586
+#: rc_option_editor.cc:3596 rc_option_editor.cc:3623 rc_option_editor.cc:3631
+#: rc_option_editor.cc:3639 rc_option_editor.cc:3647 rc_option_editor.cc:3656
+#: rc_option_editor.cc:3664 rc_option_editor.cc:3675 rc_option_editor.cc:3677
+#: rc_option_editor.cc:3679 rc_option_editor.cc:3687 rc_option_editor.cc:3695
+#: rc_option_editor.cc:3703 rc_option_editor.cc:3711
 msgid "Editor/Snap"
 msgstr "Редактор/Прилипание"
 
@@ -5436,25 +5440,25 @@ msgstr "Петля"
 msgid "Punch"
 msgstr "Врезка"
 
-#: editor.cc:1439 rc_option_editor.cc:3503
+#: editor.cc:1439 rc_option_editor.cc:3514
 msgid "Linear (for highly correlated material)"
 msgstr "Линейно (для схожего материала)"
 
-#: editor.cc:1449 rc_option_editor.cc:3504
+#: editor.cc:1449 rc_option_editor.cc:3515
 msgid "Constant power"
 msgstr "С постоянной силой"
 
-#: editor.cc:1458 rc_option_editor.cc:3505
+#: editor.cc:1458 rc_option_editor.cc:3516
 msgid "Symmetric"
 msgstr "Симметрично"
 
-#: editor.cc:1468 rc_option_editor.cc:3506 rta_window.cc:80
+#: editor.cc:1468 rc_option_editor.cc:3517 rta_window.cc:80
 msgid "Slow"
 msgstr "Медленно"
 
-#: editor.cc:1477 rc_option_editor.cc:3507 rta_window.cc:78
+#: editor.cc:1477 rc_option_editor.cc:3518 rta_window.cc:78
 #: session_archive_dialog.cc:50 session_archive_dialog.cc:205
-#: session_archive_dialog.cc:218 sfdb_ui.cc:2002 sfdb_ui.cc:2125
+#: session_archive_dialog.cc:218 sfdb_ui.cc:2004 sfdb_ui.cc:2124
 msgid "Fast"
 msgstr "Быстро"
 
@@ -5926,7 +5930,7 @@ msgid "Keep Remaining"
 msgstr "Сохранить оставшееся"
 
 #: editor.cc:3538 editor_audio_import.cc:694 editor_ops.cc:7247
-#: engine_dialog.cc:3132 sfdb_freesound_mootcher.cc:86 keyeditor.cc:86
+#: engine_dialog.cc:3138 sfdb_freesound_mootcher.cc:86 keyeditor.cc:86
 #: library_download_dialog.cc:331 processor_box.cc:3965 processor_box.cc:3990
 #: pt_import_selector.cc:45 template_dialog.cc:549
 #: transport_masters_dialog.cc:739 utils.cc:125
@@ -5989,9 +5993,9 @@ msgstr "Дождитесь загрузки визуальных данных в
 msgid "Autoconnect"
 msgstr "Автосоединение"
 
-#: editor_actions.cc:106 pianoroll.cc:1420 rc_option_editor.cc:5298
-#: route_time_axis.cc:282 route_time_axis.cc:871 vca_time_axis.cc:77
-#: vca_time_axis.cc:461
+#: editor_actions.cc:106 pianoroll.cc:1420 rc_option_editor.cc:5307
+#: route_time_axis.cc:282 route_time_axis.cc:871 vca_time_axis.cc:78
+#: vca_time_axis.cc:471
 msgid "Automation"
 msgstr "Автоматизация"
 
@@ -6031,7 +6035,7 @@ msgstr "Слои"
 msgid "Position"
 msgstr "Положение"
 
-#: editor_actions.cc:120 editor_actions.cc:131 rc_option_editor.cc:3671
+#: editor_actions.cc:120 editor_actions.cc:131 rc_option_editor.cc:3682
 msgid "Markers"
 msgstr "Маркеры"
 
@@ -6081,11 +6085,11 @@ msgstr "Параметры MIDI"
 msgid "Misc Options"
 msgstr "Прочие параметры"
 
-#: editor_actions.cc:137 rc_option_editor.cc:4616 rc_option_editor.cc:4633
-#: rc_option_editor.cc:4641 rc_option_editor.cc:4646 rc_option_editor.cc:4655
-#: rc_option_editor.cc:4657 rc_option_editor.cc:4665 rc_option_editor.cc:4673
-#: rc_option_editor.cc:4681 rc_option_editor.cc:4699 rc_option_editor.cc:4711
-#: rc_option_editor.cc:4723 route_group_dialog.cc:59
+#: editor_actions.cc:137 rc_option_editor.cc:4625 rc_option_editor.cc:4642
+#: rc_option_editor.cc:4650 rc_option_editor.cc:4655 rc_option_editor.cc:4664
+#: rc_option_editor.cc:4666 rc_option_editor.cc:4674 rc_option_editor.cc:4682
+#: rc_option_editor.cc:4690 rc_option_editor.cc:4708 rc_option_editor.cc:4720
+#: rc_option_editor.cc:4732 route_group_dialog.cc:59
 #: session_option_editor.cc:268 session_option_editor.cc:269
 #: session_option_editor.cc:276 session_option_editor.cc:283
 #: session_option_editor.cc:289
@@ -6144,7 +6148,7 @@ msgstr "Скорость (FPS) тайм-кода"
 msgid "Region Layers"
 msgstr "Слои областей"
 
-#: editor_actions.cc:168 route_time_axis.cc:685 vca_time_axis.cc:457
+#: editor_actions.cc:168 route_time_axis.cc:685 vca_time_axis.cc:467
 msgid "Height"
 msgstr "Высота"
 
@@ -6361,12 +6365,10 @@ msgid "Show Playlist Selector"
 msgstr "Показать окно выбора плейлистов"
 
 #: editor_actions.cc:280 editor_actions.cc:281 editor_actions.cc:1468
-#: editor_actions.cc:1469
 msgid "Nudge Later"
 msgstr "Толкнуть вперёд"
 
 #: editor_actions.cc:282 editor_actions.cc:283 editor_actions.cc:1470
-#: editor_actions.cc:1471
 msgid "Nudge Earlier"
 msgstr "Толкнуть назад"
 
@@ -6618,7 +6620,7 @@ msgstr "Объединить диапазон"
 msgid "Loudness Assistant"
 msgstr "Анализатор и нормализатор громкости"
 
-#: editor_actions.cc:435 rc_option_editor.cc:3538
+#: editor_actions.cc:435 rc_option_editor.cc:3549
 msgid "Split/Separate"
 msgstr "Разбить"
 
@@ -6706,17 +6708,17 @@ msgstr "Уместить выделение по вертикали"
 msgid "Largest"
 msgstr "Огромная"
 
-#: editor_actions.cc:519 rc_option_editor.cc:3145 time_axis_view.cc:1417
+#: editor_actions.cc:519 rc_option_editor.cc:3155 time_axis_view.cc:1417
 msgid "Larger"
 msgstr "Больше"
 
-#: editor_actions.cc:522 editor_rulers.cc:274 rc_option_editor.cc:2883
+#: editor_actions.cc:522 editor_rulers.cc:274 rc_option_editor.cc:2895
 #: time_axis_view.cc:1418
 msgid "Large"
 msgstr "Большая"
 
-#: editor_actions.cc:528 editor_rulers.cc:278 rc_option_editor.cc:2882
-#: rc_option_editor.cc:3144 time_axis_view.cc:1420
+#: editor_actions.cc:528 editor_rulers.cc:278 rc_option_editor.cc:2894
+#: rc_option_editor.cc:3154 time_axis_view.cc:1420
 msgid "Small"
 msgstr "Маленькая"
 
@@ -6892,7 +6894,7 @@ msgstr "Ошибка в программе: %1: %2"
 #: foldback_strip.cc:828 loudness_dialog.cc:71 lua_script_manager.cc:43
 #: lua_script_manager.cc:47 lua_script_manager.cc:49 mixer_strip.cc:1230
 #: route_time_axis.cc:954 template_dialog.cc:254 transport_masters_dialog.cc:88
-#: trigger_strip.cc:407 vca_master_strip.cc:498 vca_time_axis.cc:466
+#: trigger_strip.cc:407 vca_master_strip.cc:498 vca_time_axis.cc:476
 msgid "Remove"
 msgstr "Удалить"
 
@@ -6936,7 +6938,7 @@ msgstr "Удалить синхронизатор"
 #: monitor_section.cc:260 monitor_section.cc:320 monitor_section.cc:953
 #: route_time_axis.cc:269 route_time_axis.cc:602 surround_strip.cc:441
 #: track_record_axis.cc:172 track_record_axis.cc:174 trigger_strip.cc:414
-#: vca_time_axis.cc:508
+#: vca_time_axis.cc:518
 msgid "Mute"
 msgstr "Молча"
 
@@ -7091,6 +7093,14 @@ msgstr "Вырезать тишину..."
 #: editor_actions.cc:1466
 msgid "Set Range Selection"
 msgstr "Создать выделение из области"
+
+#: editor_actions.cc:1469
+msgid "Nudge Later (alternate)"
+msgstr ""
+
+#: editor_actions.cc:1471
+msgid "Nudge Earlier (alternate)"
+msgstr ""
 
 #: editor_actions.cc:1473
 msgid "Sequence Regions"
@@ -7514,7 +7524,7 @@ msgstr "Относительны ли изменения в усилении"
 
 #: editor_route_groups.cc:98 editor_regions.cc:88 mixer_strip.cc:1772
 #: meter_strip.cc:388 route_list_base.cc:199 route_time_axis.cc:2470
-#: time_axis_view.cc:1219 track_record_axis.cc:258 vca_time_axis.cc:64
+#: time_axis_view.cc:1219 track_record_axis.cc:258 vca_time_axis.cc:65
 msgid "Mute|M"
 msgstr "М"
 
@@ -7562,7 +7572,7 @@ msgstr "Разделяется ли активный статус"
 #: editor_markers.cc:1496 editor_markers.cc:1526 editor_markers.cc:1560
 #: editor_markers.cc:1591 editor_markers.cc:1616 editor_markers.cc:1666
 #: editor_markers.cc:1784 editor_markers.cc:1810 editor_markers.cc:1832
-#: editor_mouse.cc:2083
+#: editor_mouse.cc:2082
 msgid "programming error: marker canvas item has no marker object pointer!"
 msgstr "Ошибка в программе: marker canvas item has no marker object pointer!"
 
@@ -7756,7 +7766,7 @@ msgstr ""
 msgid "set tempo to ramp to next"
 msgstr ""
 
-#: editor_markers.cc:1869 editor_mouse.cc:2100 io_plugin_window.cc:342
+#: editor_markers.cc:1869 editor_mouse.cc:2099 io_plugin_window.cc:342
 #: io_plugin_window.cc:384 mixer_ui.cc:4390 mixer_ui.cc:4425
 #: processor_box.cc:3666 processor_box.cc:4253 route_ui.cc:1783
 #: route_ui.cc:2860 template_dialog.cc:255 vca_master_strip.cc:490
@@ -7807,37 +7817,37 @@ msgstr "Переименование пометки"
 msgid "This screen is not tall enough to display the editor mixer"
 msgstr "Экран недостаточно высок, чтобы показать окно редактора"
 
-#: editor_mouse.cc:1554 editor_mouse.cc:1589 editor_tempodisplay.cc:556
+#: editor_mouse.cc:1553 editor_mouse.cc:1588 editor_tempodisplay.cc:556
 msgid ""
 "programming error: tempo marker canvas item has no marker object pointer!"
 msgstr ""
 "Ошибка в программе: tempo marker canvas item has no marker object pointer!"
 
-#: editor_mouse.cc:1559 editor_tempodisplay.cc:561
+#: editor_mouse.cc:1558 editor_tempodisplay.cc:561
 msgid "programming error: marker for tempo is not a tempo marker!"
 msgstr "Ошибка в программе: marker for tempo is not a tempo marker!"
 
-#: editor_mouse.cc:1571 editor_tempodisplay.cc:537
+#: editor_mouse.cc:1570 editor_tempodisplay.cc:537
 msgid "programming error: bbt marker canvas item has no marker object pointer!"
 msgstr ""
 
-#: editor_mouse.cc:1576 editor_tempodisplay.cc:542
+#: editor_mouse.cc:1575 editor_tempodisplay.cc:542
 msgid "programming error: marker for bbt is not a bbt marker!"
 msgstr ""
 
-#: editor_mouse.cc:1594 editor_tempodisplay.cc:788
+#: editor_mouse.cc:1593 editor_tempodisplay.cc:788
 msgid "programming error: marker for meter is not a meter marker!"
 msgstr "Ошибка в программе: пометка размера таковым не является!"
 
-#: editor_mouse.cc:2098
+#: editor_mouse.cc:2097
 msgid "Name for region:"
 msgstr "Название области: "
 
-#: editor_mouse.cc:2534
+#: editor_mouse.cc:2533
 msgid "tempo mapping: end-stretch"
 msgstr ""
 
-#: editor_mouse.cc:2540 editor_mouse.cc:2544
+#: editor_mouse.cc:2539 editor_mouse.cc:2543
 msgid "tempo mapping: mid-twist"
 msgstr ""
 
@@ -8217,7 +8227,7 @@ msgid "Tag:"
 msgstr "Метка:"
 
 #: editor_ops.cc:5460 session_archive_dialog.cc:51 session_archive_dialog.cc:52
-#: session_archive_dialog.cc:224 sfdb_ui.cc:2000 sfdb_ui.cc:2121
+#: session_archive_dialog.cc:224 sfdb_ui.cc:2002 sfdb_ui.cc:2120
 msgid "Good"
 msgstr "Хорошее"
 
@@ -9122,7 +9132,7 @@ msgstr "Использовать буферизированный ввод-вы�
 msgid "Autostart"
 msgstr "Автозапуск"
 
-#: engine_dialog.cc:112 engine_dialog.cc:3146
+#: engine_dialog.cc:112 engine_dialog.cc:3152
 msgid "Measure"
 msgstr "Измерить"
 
@@ -9142,7 +9152,7 @@ msgstr "Калибровка аудио"
 msgid "Back to Settings"
 msgstr "Назад к настройкам"
 
-#: engine_dialog.cc:144
+#: engine_dialog.cc:150
 msgid ""
 "No audio/MIDI backends detected. %1 cannot run\n"
 "\n"
@@ -9152,19 +9162,19 @@ msgstr ""
 "\n"
 "(Это ошибка сборки/упаковки/системы, она никогда не должна происходить.)"
 
-#: engine_dialog.cc:160 rc_option_editor.cc:4631
+#: engine_dialog.cc:166 rc_option_editor.cc:4640
 msgid "Audio Hardware"
 msgstr "Звуковое оборудование"
 
-#: engine_dialog.cc:165 rc_option_editor.cc:4626
+#: engine_dialog.cc:171 rc_option_editor.cc:4635
 msgid "Audio Driver"
 msgstr "Звуковой движок"
 
-#: engine_dialog.cc:207
+#: engine_dialog.cc:213
 msgid "Latency Measurement Tool"
 msgstr "Измерение задержки отклика"
 
-#: engine_dialog.cc:212
+#: engine_dialog.cc:218
 msgid ""
 "<span weight=\"bold\">Turn down the volume on your audio equipment to a very "
 "low level.</span>"
@@ -9172,19 +9182,19 @@ msgstr ""
 "<span weight=\"bold\">Уберите громкость выхода вашей звуковой карты до "
 "минимума </span>"
 
-#: engine_dialog.cc:220
+#: engine_dialog.cc:226
 msgid "Select two channels below and connect them using a cable."
 msgstr "Выберите два канала ниже и соединить их с помощью кабеля"
 
-#: engine_dialog.cc:225
+#: engine_dialog.cc:231
 msgid "Playback channel:"
 msgstr "Канал воспроизведения:"
 
-#: engine_dialog.cc:235
+#: engine_dialog.cc:241
 msgid "Capture channel:"
 msgstr "Канал захвата:"
 
-#: engine_dialog.cc:254
+#: engine_dialog.cc:260
 msgid ""
 "Once the channels are connected, click the \"Measure\" button.\n"
 "When satisfied with the results, click the \"Use results\" button."
@@ -9192,32 +9202,32 @@ msgstr ""
 "После соединения каналов нажмите кнопку «Измерить».\n"
 "Как только результат вас устраивает, нажмите кнопку «Использовать»."
 
-#: engine_dialog.cc:259 engine_dialog.cc:3346 engine_dialog.cc:3356
+#: engine_dialog.cc:265 engine_dialog.cc:3352 engine_dialog.cc:3362
 msgid "No measurement results yet"
 msgstr "Пока нет результатов измерения"
 
-#: engine_dialog.cc:269
+#: engine_dialog.cc:275
 msgid "Latency"
 msgstr "Задержка отклика"
 
-#: engine_dialog.cc:320
+#: engine_dialog.cc:326
 msgid ""
 "Always try these settings when starting %1, if the same device is available"
 msgstr ""
 "Всегда использовать эти параметры при запуске %1, если доступно то же "
 "устройство"
 
-#: engine_dialog.cc:509
+#: engine_dialog.cc:515
 msgid "Could not configure Audio/MIDI engine with given settings."
 msgstr "Не удалось настроить движок звука и MIDI с заданными параметрами."
 
-#: engine_dialog.cc:677
+#: engine_dialog.cc:683
 msgid ""
 "%1 is already running. %2 will connect to it and use the existing settings."
 msgstr ""
 "%1 уже запущен. %2 будет подключен к нему, используя существующие настройки."
 
-#: engine_dialog.cc:723
+#: engine_dialog.cc:729
 msgid ""
 "Failed to start or connect to audio-engine.\n"
 "\n"
@@ -9227,7 +9237,7 @@ msgstr ""
 "\n"
 "Калибровка задержки требует рабочий аудиоинтерфейс."
 
-#: engine_dialog.cc:728
+#: engine_dialog.cc:734
 msgid ""
 "Your selected audio configuration is playback- or capture-only.\n"
 "\n"
@@ -9237,162 +9247,162 @@ msgstr ""
 "\n"
 "Калибровка задержки требует воспроизведение и захват"
 
-#: engine_dialog.cc:864
+#: engine_dialog.cc:870
 msgid "Engine|Stop"
 msgstr "Остановить"
 
-#: engine_dialog.cc:868
+#: engine_dialog.cc:874
 msgid "Engine|Start"
 msgstr "Запустить"
 
-#: engine_dialog.cc:951
+#: engine_dialog.cc:957
 msgid "MIDI Devices"
 msgstr "MIDI-устройства"
 
-#: engine_dialog.cc:957
+#: engine_dialog.cc:963
 msgid "Device"
 msgstr "Устройство"
 
-#: engine_dialog.cc:961
+#: engine_dialog.cc:967
 msgid "Systemic Latency [samples]"
 msgstr "Системная задержка в сэмплах"
 
-#: engine_dialog.cc:966 gain_meter.cc:860 io_button.cc:443 io_button.cc:728
+#: engine_dialog.cc:972 gain_meter.cc:860 io_button.cc:443 io_button.cc:728
 #: io_plugin_window.cc:412 mixer_strip.cc:408 mixer_strip.cc:2044
-#: plugin_eq_gui.cc:133 rc_option_editor.cc:3002 export_video_dialog.cc:121
+#: plugin_eq_gui.cc:133 rc_option_editor.cc:3014 export_video_dialog.cc:121
 msgid "Input"
 msgstr "Вход"
 
-#: engine_dialog.cc:970 foldback_strip.cc:475 gain_meter.cc:866
+#: engine_dialog.cc:976 foldback_strip.cc:475 gain_meter.cc:866
 #: io_button.cc:443 io_button.cc:728 io_plugin_window.cc:412 mixer_strip.cc:412
 #: mixer_strip.cc:2047 monitor_section.cc:304 plugin_eq_gui.cc:134
-#: rc_option_editor.cc:3006 surround_strip.cc:181 vca_master_strip.cc:253
+#: rc_option_editor.cc:3018 surround_strip.cc:181 vca_master_strip.cc:253
 msgid "Output"
 msgstr "Выход"
 
-#: engine_dialog.cc:1016
+#: engine_dialog.cc:1022
 msgid "Calibrate"
 msgstr "Калибровка"
 
-#: engine_dialog.cc:1631
+#: engine_dialog.cc:1637
 msgid "%1 sample"
 msgid_plural "%1 samples"
 msgstr[0] "%1 сэмпл"
 msgstr[1] "%1 сэмпла"
 msgstr[2] "%1 сэмплов"
 
-#: engine_dialog.cc:1690
+#: engine_dialog.cc:1696
 #, c-format
 msgid "(%.1f ms)"
 msgstr "(%.1f мс)"
 
-#: engine_dialog.cc:2441
+#: engine_dialog.cc:2447
 msgid "Could not start backend engine %1"
 msgstr "Не удалось запустить движок бекенда %1"
 
-#: engine_dialog.cc:2472
+#: engine_dialog.cc:2478
 msgid "Cannot set driver to %1"
 msgstr "Невозможно использовать %1 в качестве драйвера."
 
-#: engine_dialog.cc:2477
+#: engine_dialog.cc:2483
 msgid "Cannot set input device name to %1"
 msgstr "Не удается поменять имя устройства входа на %1"
 
-#: engine_dialog.cc:2481
+#: engine_dialog.cc:2487
 msgid "Cannot set output device name to %1"
 msgstr "Не удается поменять имя устройства выхода на %1"
 
-#: engine_dialog.cc:2486
+#: engine_dialog.cc:2492
 msgid "Cannot set device name to %1"
 msgstr "Невозможно %1 в имени устройства."
 
-#: engine_dialog.cc:2491
+#: engine_dialog.cc:2497
 msgid "Cannot set sample rate to %1"
 msgstr "Невозможно использовать %1 в частоты сэмплирования."
 
-#: engine_dialog.cc:2495
+#: engine_dialog.cc:2501
 msgid "Cannot set buffer size to %1"
 msgstr "Невозможно использовать %1 в размера буфера."
 
-#: engine_dialog.cc:2499
+#: engine_dialog.cc:2505
 msgid "Cannot set periods to %1"
 msgstr "Не удается установить период равным %1"
 
-#: engine_dialog.cc:2505
+#: engine_dialog.cc:2511
 msgid "Cannot set input latency to %1"
 msgstr "Не удается установить задержку входа в %1"
 
-#: engine_dialog.cc:2509
+#: engine_dialog.cc:2515
 msgid "Cannot set output latency to %1"
 msgstr "Не удается установить задержку выхода в %1"
 
-#: engine_dialog.cc:2995 engine_dialog.cc:3063
+#: engine_dialog.cc:3001 engine_dialog.cc:3069
 msgid "No signal detected "
 msgstr "Сигнал не обнаружен"
 
-#: engine_dialog.cc:3002
+#: engine_dialog.cc:3008
 msgid ""
 "Input signal is > -3dBFS. Lower the signal level (output gain, input gain) "
 "on the audio-interface."
 msgstr ""
 
-#: engine_dialog.cc:3015 engine_dialog.cc:3071 port_insert_ui.cc:215
+#: engine_dialog.cc:3021 engine_dialog.cc:3077 port_insert_ui.cc:215
 msgid "Disconnected from audio engine"
 msgstr "Выполнено отсоединение от звукового движка"
 
-#: engine_dialog.cc:3024 engine_dialog.cc:3079
+#: engine_dialog.cc:3030 engine_dialog.cc:3085
 msgid "Detected roundtrip latency: "
 msgstr "Определены следующие задержки:"
 
-#: engine_dialog.cc:3026 engine_dialog.cc:3081
+#: engine_dialog.cc:3032 engine_dialog.cc:3087
 msgid "Systemic latency: "
 msgstr "Системная задержка: "
 
-#: engine_dialog.cc:3033
+#: engine_dialog.cc:3039
 msgid "Large measurement deviation. Invalid result."
 msgstr ""
 
-#: engine_dialog.cc:3042
+#: engine_dialog.cc:3048
 msgid "Signal polarity inverted (bad wiring)."
 msgstr "Полярность сигнала инвертирована."
 
-#: engine_dialog.cc:3088
+#: engine_dialog.cc:3094
 msgid "(averaging)"
 msgstr "(усреднение)"
 
-#: engine_dialog.cc:3094
+#: engine_dialog.cc:3100
 msgid "(too large jitter)"
 msgstr "(слишком большое дрожание)"
 
-#: engine_dialog.cc:3098
+#: engine_dialog.cc:3104
 msgid "(large jitter)"
 msgstr "(большое дрожание)"
 
-#: engine_dialog.cc:3110
+#: engine_dialog.cc:3116
 msgid "Timeout - large MIDI jitter."
 msgstr "Тайм-аут - большой MIDI джиттер."
 
-#: engine_dialog.cc:3126 port_insert_ui.cc:320
+#: engine_dialog.cc:3132 port_insert_ui.cc:320
 msgid "Detecting ..."
 msgstr "Выполняется определение..."
 
-#: engine_dialog.cc:3270
+#: engine_dialog.cc:3276
 msgid "Disconnect from %1"
 msgstr "Отсоединить от %1"
 
-#: engine_dialog.cc:3275
+#: engine_dialog.cc:3281
 msgid "Running"
 msgstr "Работает"
 
-#: engine_dialog.cc:3277
+#: engine_dialog.cc:3283
 msgid "Connected"
 msgstr "Соединено"
 
-#: engine_dialog.cc:3288
+#: engine_dialog.cc:3294
 msgid "Connect to %1"
 msgstr "Соединить с %1"
 
-#: engine_dialog.cc:3292
+#: engine_dialog.cc:3298
 msgid "Stopped"
 msgstr "Остановлено"
 
@@ -10207,7 +10217,7 @@ msgstr "Удалить этот посыл"
 
 #: foldback_strip.cc:383 foldback_strip.cc:763 foldback_strip.cc:774
 #: mixer_strip.cc:130 mixer_strip.cc:167 mixer_strip.cc:413 mixer_strip.cc:993
-#: mixer_strip.cc:1004 rc_option_editor.cc:3007 surround_strip.cc:61
+#: mixer_strip.cc:1004 rc_option_editor.cc:3019 surround_strip.cc:61
 #: surround_strip.cc:331 surround_strip.cc:342 vca_master_strip.cc:254
 msgid "Comments"
 msgstr "Комментарии"
@@ -10234,7 +10244,7 @@ msgstr "Щёлкните, чтобы добавить или изменить к
 
 #: foldback_strip.cc:792 mixer_strip.cc:1093 route_time_axis.cc:674
 #: surround_strip.cc:359 track_record_axis.cc:501 trigger_strip.cc:309
-#: trigger_ui.cc:411 vca_master_strip.cc:491 vca_time_axis.cc:454
+#: trigger_ui.cc:411 vca_master_strip.cc:491 vca_time_axis.cc:464
 msgid "Color..."
 msgstr "Цвет..."
 
@@ -10310,7 +10320,7 @@ msgstr ""
 msgid "programming error: %1\n"
 msgstr ""
 
-#: sfdb_freesound_mootcher.cc:588 rc_option_editor.cc:4630
+#: sfdb_freesound_mootcher.cc:588 rc_option_editor.cc:4639
 msgid "%1"
 msgstr "%1"
 
@@ -11090,7 +11100,7 @@ msgstr "Скрипты сессии"
 msgid "Action %1"
 msgstr "Действие %1"
 
-#: lua_script_manager.cc:225 lua_script_manager.cc:307 rc_option_editor.cc:5174
+#: lua_script_manager.cc:225 lua_script_manager.cc:307 rc_option_editor.cc:5183
 msgid "Unset"
 msgstr "Снять"
 
@@ -11379,7 +11389,7 @@ msgid "draw automation"
 msgstr "рисование автоматизации"
 
 #: midi_channel_selector.cc:164 midi_channel_selector.cc:396
-#: midi_channel_selector.cc:435 rc_option_editor.cc:2881 recorder_ui.cc:84
+#: midi_channel_selector.cc:435 rc_option_editor.cc:2893 recorder_ui.cc:84
 #: session_archive_dialog.cc:44 session_archive_dialog.cc:49
 #: session_archive_dialog.cc:196 session_archive_dialog.cc:207
 #: session_archive_dialog.cc:221 sfdb_ui.cc:792 trigger_ui.cc:720
@@ -11710,7 +11720,7 @@ msgstr ""
 "Вы уверены., что хотите показать\n"
 "все полосы автоматизации MIDI?"
 
-#: midi_time_axis.cc:1247 route_time_axis.cc:560 vca_time_axis.cc:482
+#: midi_time_axis.cc:1247 route_time_axis.cc:560 vca_time_axis.cc:492
 msgid "Show All Automation"
 msgstr "Показать всю автоматизацию"
 
@@ -12083,7 +12093,7 @@ msgid "AudioUnit and VST"
 msgstr "AudioUnit и VST"
 
 #: missing_plugin_dialog.cc:62 plugin_selector.cc:1252 plugin_selector.cc:1260
-#: rc_option_editor.cc:4389
+#: rc_option_editor.cc:4398
 msgid "VST"
 msgstr "VST"
 
@@ -12152,19 +12162,19 @@ msgstr ""
 msgid "Enable/Disable MIDI input"
 msgstr "Включить или выключить MIDI-вход"
 
-#: mixer_strip.cc:409 rc_option_editor.cc:3003
+#: mixer_strip.cc:409 rc_option_editor.cc:3015
 msgid "Phase Invert"
 msgstr "Инверсия фазы"
 
-#: mixer_strip.cc:410 rc_option_editor.cc:3004
+#: mixer_strip.cc:410 rc_option_editor.cc:3016
 msgid "Record & Monitor"
 msgstr "Запись и монитор"
 
-#: mixer_strip.cc:411 rc_option_editor.cc:3005
+#: mixer_strip.cc:411 rc_option_editor.cc:3017
 msgid "Solo Iso / Lock"
 msgstr "Изоляция и блокировка солирования"
 
-#: mixer_strip.cc:414 rc_option_editor.cc:3008
+#: mixer_strip.cc:414 rc_option_editor.cc:3020
 msgid "VCA Assigns"
 msgstr "Привязка к VCA"
 
@@ -12312,7 +12322,7 @@ msgid "MonitorDisk|D"
 msgstr "Д"
 
 #: mixer_strip.cc:1790 meter_strip.cc:400 route_time_axis.cc:2458
-#: vca_master_strip.cc:234 vca_time_axis.cc:273
+#: vca_master_strip.cc:234 vca_time_axis.cc:274
 msgid "AfterFader|A"
 msgstr "П"
 
@@ -12712,7 +12722,7 @@ msgid "Reset Peak"
 msgstr "Сброс пик"
 
 #: meter_strip.cc:403 route_time_axis.cc:2462 vca_master_strip.cc:238
-#: vca_time_axis.cc:277
+#: vca_time_axis.cc:278
 msgid "PreFader|P"
 msgstr "Д"
 
@@ -13089,7 +13099,7 @@ msgstr "Название нового профиля"
 msgid "New Favorite Only"
 msgstr "Только новые избранные"
 
-#: new_user_wizard.cc:141
+#: new_user_wizard.cc:130
 msgid ""
 "<span size=\"larger\">%1 is a digital audio workstation. \n"
 "\n"
@@ -13110,11 +13120,11 @@ msgstr ""
 "Давайте кое-что настроим перед тем, как начать пользоваться программой.</"
 "span> "
 
-#: new_user_wizard.cc:159
+#: new_user_wizard.cc:148
 msgid "<span size=\"larger\">GUI and Font scaling:</span>"
 msgstr "<span size=\"larger\">Интерфейс и масштаб шрифта:</span>"
 
-#: new_user_wizard.cc:162
+#: new_user_wizard.cc:151
 msgid ""
 "<small><i>This can later be changed in Preferences &gt; Appearance.</i></"
 "small>"
@@ -13122,32 +13132,32 @@ msgstr ""
 "<small><i>Это впоследствии можно поменять в диалоге «Параметры» на странице "
 "«Внешний вид».</i></small>"
 
-#: new_user_wizard.cc:164 new_user_wizard.cc:168 rc_option_editor.cc:1121
-#: rc_option_editor.cc:3433
+#: new_user_wizard.cc:153 new_user_wizard.cc:157 rc_option_editor.cc:1121
+#: rc_option_editor.cc:3444
 msgid "100%"
 msgstr "100%"
 
-#: new_user_wizard.cc:165
+#: new_user_wizard.cc:154
 msgid "150%"
 msgstr "150%"
 
-#: new_user_wizard.cc:166 rc_option_editor.cc:1122
+#: new_user_wizard.cc:155 rc_option_editor.cc:1122
 msgid "200%"
 msgstr "200%"
 
-#: new_user_wizard.cc:167
+#: new_user_wizard.cc:156
 msgid "250%"
 msgstr "250%"
 
-#: new_user_wizard.cc:206
+#: new_user_wizard.cc:195
 msgid "Welcome to %1"
 msgstr "Приветствуем вас в %1"
 
-#: new_user_wizard.cc:244
+#: new_user_wizard.cc:233
 msgid "Default folder for %1 sessions"
 msgstr "Папка для сессий %1 по умолчанию"
 
-#: new_user_wizard.cc:252
+#: new_user_wizard.cc:241
 msgid ""
 "<span size=\"larger\">Each project that you work on with %1 has its own "
 "folder.\n"
@@ -13167,19 +13177,19 @@ msgstr ""
 "<i>(Вы можете указать другую папку, здесь вы просто указываете папку по "
 "умолчанию.)</i></span>"
 
-#: new_user_wizard.cc:273
+#: new_user_wizard.cc:262
 msgid "Default Session Location"
 msgstr "Размещение сессии по умолчанию"
 
-#: new_user_wizard.cc:281
+#: new_user_wizard.cc:270
 msgid "Default folder for new sessions"
 msgstr "Папка для новых сессий по умолчанию"
 
-#: new_user_wizard.cc:293
+#: new_user_wizard.cc:282
 msgid "Default folder where %1 should look for samples"
 msgstr ""
 
-#: new_user_wizard.cc:301
+#: new_user_wizard.cc:290
 msgid ""
 "<span size=\"larger\">If you have an existing collection of samples, telling "
 "%1\n"
@@ -13192,11 +13202,11 @@ msgid ""
 "default)</i></span>"
 msgstr ""
 
-#: new_user_wizard.cc:324
+#: new_user_wizard.cc:313
 msgid "Default sample library location"
 msgstr "Расположение библиотеки сэмплов"
 
-#: new_user_wizard.cc:332
+#: new_user_wizard.cc:321
 msgid "Default Sample Library Location"
 msgstr "Расположение библиотеки сэмплов"
 
@@ -13439,19 +13449,19 @@ msgstr "Первая нота:"
 msgid "End Note:"
 msgstr "Последняя нота:"
 
-#: patch_change_widget.cc:831 patch_change_widget.cc:850
+#: patch_change_widget.cc:836 patch_change_widget.cc:855
 msgid "Trigger Patch Select"
 msgstr "Выбор патча для триггера"
 
-#: patch_change_widget.cc:835
+#: patch_change_widget.cc:840
 msgid "Chn %1"
 msgstr "Канал %1"
 
-#: patch_change_widget.cc:865
+#: patch_change_widget.cc:870
 msgid "Select Patch for \"%1\" - \"%2\""
 msgstr ""
 
-#: patch_change_widget.cc:910 patch_change_widget.cc:923
+#: patch_change_widget.cc:915 patch_change_widget.cc:928
 msgid "Select Patch for \"%1\""
 msgstr "Выбрать патч для \"%1\""
 
@@ -14105,19 +14115,19 @@ msgstr "Ошб"
 msgid "Mis"
 msgstr "Отс"
 
-#: plugin_manager_ui.cc:746 rc_option_editor.cc:5527
+#: plugin_manager_ui.cc:746 rc_option_editor.cc:5532
 msgid "Re-scan Plugins now?"
 msgstr "Просканировать плагины заново прямо сейчас?"
 
-#: plugin_manager_ui.cc:763 rc_option_editor.cc:4477
+#: plugin_manager_ui.cc:763 rc_option_editor.cc:4486
 msgid "Set Windows VST2 Search Path"
 msgstr ""
 
-#: plugin_manager_ui.cc:772 rc_option_editor.cc:4458
+#: plugin_manager_ui.cc:772 rc_option_editor.cc:4467
 msgid "Set Linux VST2 Search Path"
 msgstr ""
 
-#: plugin_manager_ui.cc:781 rc_option_editor.cc:4507
+#: plugin_manager_ui.cc:781 rc_option_editor.cc:4516
 msgid "Set Additional VST3 Search Path"
 msgstr ""
 
@@ -14208,7 +14218,7 @@ msgstr "Вручную"
 
 #: plugin_pin_dialog.cc:506 plugin_pin_dialog.cc:510 plugin_pin_dialog.cc:514
 #: plugin_setup_dialog.cc:122 plugin_setup_dialog.cc:230
-#: rc_option_editor.cc:2789
+#: rc_option_editor.cc:2801
 msgid "Automatic"
 msgstr "Автоматически"
 
@@ -14386,6 +14396,10 @@ msgstr "Настроить плагин '%1'"
 #: plugin_setup_dialog.cc:94
 msgid "Output Configuration"
 msgstr "Настройка выхода"
+
+#: plugin_setup_dialog.cc:142
+msgid "Current (%1)"
+msgstr ""
 
 #: plugin_setup_dialog.cc:147
 msgid "All (%1)"
@@ -15686,8 +15700,8 @@ msgstr ""
 #: rc_option_editor.cc:2562 rc_option_editor.cc:2571 rc_option_editor.cc:2582
 #: rc_option_editor.cc:2584 rc_option_editor.cc:2586 rc_option_editor.cc:2595
 #: rc_option_editor.cc:2603 rc_option_editor.cc:2605 rc_option_editor.cc:2613
-#: rc_option_editor.cc:2622 rc_option_editor.cc:2630 rc_option_editor.cc:2796
-#: rc_option_editor.cc:3858 rc_option_editor.cc:4234 rc_option_editor.cc:5388
+#: rc_option_editor.cc:2622 rc_option_editor.cc:2630 rc_option_editor.cc:2808
+#: rc_option_editor.cc:3869 rc_option_editor.cc:4243 rc_option_editor.cc:5393
 msgid "General"
 msgstr "Общие"
 
@@ -15884,77 +15898,97 @@ msgid ""
 "most blinking."
 msgstr ""
 
-#: rc_option_editor.cc:2780 rc_option_editor.cc:2793
+#: rc_option_editor.cc:2782
+msgid "Default location of new windows"
+msgstr "Расположение новых окон по умолчанию"
+
+#: rc_option_editor.cc:2786
+msgid "Center of screen"
+msgstr "Центр экрана"
+
+#: rc_option_editor.cc:2787
+msgid "Mouse position"
+msgstr "Под курсором"
+
+#: rc_option_editor.cc:2788
+msgid "Center of screen, really"
+msgstr "Центр экрана, честно-честно"
+
+#: rc_option_editor.cc:2789
+msgid "Center of parent window"
+msgstr "Центр родительского окна"
+
+#: rc_option_editor.cc:2792 rc_option_editor.cc:2805
 msgid "Appearance/Recorder"
 msgstr "Внешний вид/Рекордер"
 
-#: rc_option_editor.cc:2780 rc_option_editor.cc:2784
+#: rc_option_editor.cc:2792 rc_option_editor.cc:2796
 msgid "Input Meter Layout"
 msgstr "Расположение индикаторов входного сигнала"
 
-#: rc_option_editor.cc:2790
+#: rc_option_editor.cc:2802
 msgid "Horizontal"
 msgstr "Горизонтальное"
 
-#: rc_option_editor.cc:2791
+#: rc_option_editor.cc:2803
 msgid "Vertical"
 msgstr "Вертикальное"
 
-#: rc_option_editor.cc:2796 rc_option_editor.cc:2797 rc_option_editor.cc:2805
-#: rc_option_editor.cc:2813 rc_option_editor.cc:2821 rc_option_editor.cc:2829
-#: rc_option_editor.cc:2849 rc_option_editor.cc:2860 rc_option_editor.cc:2873
-#: rc_option_editor.cc:2884 rc_option_editor.cc:2886 rc_option_editor.cc:2888
-#: rc_option_editor.cc:2896 rc_option_editor.cc:2904 rc_option_editor.cc:2906
-#: rc_option_editor.cc:2914 rc_option_editor.cc:2932 rc_option_editor.cc:2934
-#: rc_option_editor.cc:3728 rc_option_editor.cc:3736
+#: rc_option_editor.cc:2808 rc_option_editor.cc:2809 rc_option_editor.cc:2817
+#: rc_option_editor.cc:2825 rc_option_editor.cc:2833 rc_option_editor.cc:2841
+#: rc_option_editor.cc:2861 rc_option_editor.cc:2872 rc_option_editor.cc:2885
+#: rc_option_editor.cc:2896 rc_option_editor.cc:2898 rc_option_editor.cc:2900
+#: rc_option_editor.cc:2908 rc_option_editor.cc:2916 rc_option_editor.cc:2918
+#: rc_option_editor.cc:2926 rc_option_editor.cc:2944 rc_option_editor.cc:2946
+#: rc_option_editor.cc:3739 rc_option_editor.cc:3747
 msgid "Appearance/Editor"
 msgstr "Внешний вид/Редактор"
 
-#: rc_option_editor.cc:2800
+#: rc_option_editor.cc:2812
 msgid "Use name highlight bars in region displays (requires a restart)"
 msgstr "Подсвечивать названия областей (требует перезапуска)"
 
-#: rc_option_editor.cc:2808
+#: rc_option_editor.cc:2820
 msgid "Region color follows track color"
 msgstr "Использовать цвет дорожки для цвета области"
 
-#: rc_option_editor.cc:2816
+#: rc_option_editor.cc:2828
 msgid "Use track colors in the vertical summary"
 msgstr ""
 
-#: rc_option_editor.cc:2824
+#: rc_option_editor.cc:2836
 msgid "Show Region Names"
 msgstr "Показывать названия областей"
 
-#: rc_option_editor.cc:2832
+#: rc_option_editor.cc:2844
 msgid "Show Selection Marker"
 msgstr "Показывать маркер выделения"
 
-#: rc_option_editor.cc:2843
+#: rc_option_editor.cc:2855
 msgid "Waveforms color gradient depth"
 msgstr "Глубина градиента волновой формы сигнала"
 
-#: rc_option_editor.cc:2854
+#: rc_option_editor.cc:2866
 msgid "Timeline item gradient depth"
 msgstr "Глубина градиента объектов на таймлайне"
 
-#: rc_option_editor.cc:2864
+#: rc_option_editor.cc:2876
 msgid "Track name ellipsize mode"
 msgstr "Режим пропуска букв в названиях дорожек"
 
-#: rc_option_editor.cc:2868
+#: rc_option_editor.cc:2880
 msgid "Ellipsize start of name"
 msgstr "Сокращать начало названия"
 
-#: rc_option_editor.cc:2869
+#: rc_option_editor.cc:2881
 msgid "Ellipsize middle of name"
 msgstr "Сокращать середину названия"
 
-#: rc_option_editor.cc:2870
+#: rc_option_editor.cc:2882
 msgid "Ellipsize end of name"
 msgstr "Сокращать конец названия"
 
-#: rc_option_editor.cc:2872
+#: rc_option_editor.cc:2884
 msgid ""
 "Choose which part of long track names are hidden in the editor's track "
 "headers"
@@ -15967,209 +16001,209 @@ msgstr ""
 #
 # Пути:
 # rc_option_editor.cc:3972
-#: rc_option_editor.cc:2877
+#: rc_option_editor.cc:2889
 msgid "Add a visual gap below Audio Regions"
 msgstr "Величина интервала под звуковыми областями"
 
-#: rc_option_editor.cc:2886
+#: rc_option_editor.cc:2898
 msgid "Editor Meters"
 msgstr "Индикаторы в редакторе"
 
-#: rc_option_editor.cc:2891
+#: rc_option_editor.cc:2903
 msgid "Show meters in track headers"
 msgstr "Показывать индикаторы уровня в заголовках дорожек"
 
-#: rc_option_editor.cc:2899
+#: rc_option_editor.cc:2911
 msgid "Limit track header meters to stereo"
 msgstr "Ограничить количество индикаторов в дорожках двумя"
 
-#: rc_option_editor.cc:2904
+#: rc_option_editor.cc:2916
 msgid "MIDI Editing"
 msgstr "Редактирование MIDI"
 
-#: rc_option_editor.cc:2909
+#: rc_option_editor.cc:2921
 msgid "Display first MIDI bank/program as 0"
 msgstr "Показывать первый банк/программу MIDI как 0"
 
-#: rc_option_editor.cc:2917
+#: rc_option_editor.cc:2929
 msgid "Don't display periodic (MTC, MMC) SysEx messages in MIDI Regions"
 msgstr "Не показывать периодические (MTC, MMC) сообщения SysEx в MIDI-областях"
 
-#: rc_option_editor.cc:2924
+#: rc_option_editor.cc:2936
 msgid "Display note names in MIDI track headers"
 msgstr "Показывать имена нот в заголовке MIDI-дорожки"
 
-#: rc_option_editor.cc:2928
+#: rc_option_editor.cc:2940
 msgid "Always"
 msgstr "Всегда"
 
-#: rc_option_editor.cc:2929
+#: rc_option_editor.cc:2941
 msgid "When Available"
 msgstr "Когда доступно"
 
-#: rc_option_editor.cc:2930
+#: rc_option_editor.cc:2942
 msgid "Never"
 msgstr "Никогда"
 
-#: rc_option_editor.cc:2936 rc_option_editor.cc:2939 rc_option_editor.cc:2948
-#: rc_option_editor.cc:2956 rc_option_editor.cc:2964 rc_option_editor.cc:2976
-#: rc_option_editor.cc:2988 rc_option_editor.cc:2989 rc_option_editor.cc:2991
+#: rc_option_editor.cc:2948 rc_option_editor.cc:2951 rc_option_editor.cc:2960
+#: rc_option_editor.cc:2968 rc_option_editor.cc:2976 rc_option_editor.cc:2988
+#: rc_option_editor.cc:3000 rc_option_editor.cc:3001 rc_option_editor.cc:3003
 msgid "Appearance/Waveform"
 msgstr "Внешний вид/Волновая форма"
 
-#: rc_option_editor.cc:2936
+#: rc_option_editor.cc:2948
 msgid "Editor Waveforms"
 msgstr "Волновая форма в редакторе"
 
-#: rc_option_editor.cc:2942
+#: rc_option_editor.cc:2954
 msgid "Show waveforms in regions"
 msgstr "Показывать форму сигнала в областях"
 
-#: rc_option_editor.cc:2951
+#: rc_option_editor.cc:2963
 msgid "Show waveforms while recording"
 msgstr "Показывать форму сигнала при записи"
 
-#: rc_option_editor.cc:2959
+#: rc_option_editor.cc:2971
 msgid "Show waveform clipping"
 msgstr "Показывать клиппинг волновой формы"
 
-#: rc_option_editor.cc:2968
+#: rc_option_editor.cc:2980
 msgid "Waveform scale"
 msgstr "Масштаб сигнала"
 
-#: rc_option_editor.cc:2973
+#: rc_option_editor.cc:2985
 msgid "linear"
 msgstr "Линейный"
 
-#: rc_option_editor.cc:2974
+#: rc_option_editor.cc:2986
 msgid "logarithmic"
 msgstr "Логарифмический"
 
-#: rc_option_editor.cc:2980
+#: rc_option_editor.cc:2992
 msgid "Waveform shape"
 msgstr "Форма сигнала"
 
-#: rc_option_editor.cc:2985
+#: rc_option_editor.cc:2997
 msgid "traditional"
 msgstr "Обычная"
 
-#: rc_option_editor.cc:2986
+#: rc_option_editor.cc:2998
 msgid "rectified"
 msgstr "От низа"
 
-#: rc_option_editor.cc:2994
+#: rc_option_editor.cc:3006
 msgid "Apply region gain envelope to waveforms"
 msgstr ""
 
-#: rc_option_editor.cc:3009
+#: rc_option_editor.cc:3021
 msgid "Trigger Grid"
 msgstr "Сетка триггеров"
 
-#: rc_option_editor.cc:3010
+#: rc_option_editor.cc:3022
 msgid "Trigger Masters"
 msgstr "Отсчёт триггеров"
 
-#: rc_option_editor.cc:3013 rc_option_editor.cc:3022 rc_option_editor.cc:3026
-#: rc_option_editor.cc:3046 rc_option_editor.cc:3048
+#: rc_option_editor.cc:3025 rc_option_editor.cc:3034 rc_option_editor.cc:3038
+#: rc_option_editor.cc:3058 rc_option_editor.cc:3060
 msgid "Appearance/Mixer"
 msgstr "Внешний вид/Микшер"
 
-#: rc_option_editor.cc:3015 rc_option_editor.cc:3022
+#: rc_option_editor.cc:3027 rc_option_editor.cc:3034
 msgid "Mixer Strip"
 msgstr "Полоса микшера"
 
-#: rc_option_editor.cc:3029
+#: rc_option_editor.cc:3041
 msgid "Use narrow strips in the mixer for new strips by default"
 msgstr "Использовать узкие полоски микшера по умолчанию"
 
-#: rc_option_editor.cc:3037
+#: rc_option_editor.cc:3049
 msgid "Limit inline-mixer-strip controls per plugin"
 msgstr "Ограничить число регуляторов внутри канала микшера на плагин"
 
-#: rc_option_editor.cc:3041 rc_option_editor.cc:5326
+#: rc_option_editor.cc:3053 rc_option_editor.cc:5335
 msgid "Unlimited"
 msgstr "Без ограничений"
 
-#: rc_option_editor.cc:3042
+#: rc_option_editor.cc:3054
 msgid "16 parameters"
 msgstr "16 параметров"
 
-#: rc_option_editor.cc:3043
+#: rc_option_editor.cc:3055
 msgid "32 parameters"
 msgstr "32 параметра"
 
-#: rc_option_editor.cc:3044 rc_option_editor.cc:5327
+#: rc_option_editor.cc:3056 rc_option_editor.cc:5336
 msgid "64 parameters"
 msgstr "64 параметра"
 
-#: rc_option_editor.cc:3045 rc_option_editor.cc:5328
+#: rc_option_editor.cc:3057 rc_option_editor.cc:5337
 msgid "128 parameters"
 msgstr "128 параметров"
 
-#: rc_option_editor.cc:3050 rc_option_editor.cc:3052 rc_option_editor.cc:3060
-#: rc_option_editor.cc:3069 rc_option_editor.cc:3078 rc_option_editor.cc:3086
-#: rc_option_editor.cc:3094 rc_option_editor.cc:3102 rc_option_editor.cc:3110
-#: rc_option_editor.cc:3118 rc_option_editor.cc:3125
+#: rc_option_editor.cc:3062 rc_option_editor.cc:3064 rc_option_editor.cc:3072
+#: rc_option_editor.cc:3081 rc_option_editor.cc:3090 rc_option_editor.cc:3098
+#: rc_option_editor.cc:3106 rc_option_editor.cc:3114 rc_option_editor.cc:3122
+#: rc_option_editor.cc:3130 rc_option_editor.cc:3137
 msgid "Appearance/Application Bar"
 msgstr "Внешний вид/Панель приложения"
 
-#: rc_option_editor.cc:3050
+#: rc_option_editor.cc:3062
 msgid "Main Application Toolbar Items"
 msgstr "Основные элементы панели приложения"
 
-#: rc_option_editor.cc:3055
+#: rc_option_editor.cc:3067
 msgid "Display Record/Punch Options"
 msgstr "Параметры записи и врезки"
 
-#: rc_option_editor.cc:3063
+#: rc_option_editor.cc:3075
 msgid "Display Plugin Delay Compensation Control and Info"
 msgstr "Показывать информацию и регулятор задержки плагинов"
 
-#: rc_option_editor.cc:3072
+#: rc_option_editor.cc:3084
 msgid "Display Secondary Clock"
 msgstr "Вспомогательный счётчик"
 
-#: rc_option_editor.cc:3081
+#: rc_option_editor.cc:3093
 msgid "Display Cue Rec/Play Controls"
 msgstr "Кнопки записи и воспроизведения очередей"
 
-#: rc_option_editor.cc:3089
+#: rc_option_editor.cc:3101
 msgid "Display Selection Clock"
 msgstr "Время выделения"
 
-#: rc_option_editor.cc:3097
+#: rc_option_editor.cc:3109
 msgid "Display Navigation Timeline"
 msgstr "Навигация по проекту"
 
-#: rc_option_editor.cc:3105
+#: rc_option_editor.cc:3117
 msgid "Display Master Level Meter"
 msgstr "Индикатор уровня в мастер-шине"
 
-#: rc_option_editor.cc:3113
+#: rc_option_editor.cc:3125
 msgid "Display Monitor Section Info"
 msgstr "Данные секции мониторинга"
 
-#: rc_option_editor.cc:3120
+#: rc_option_editor.cc:3132
 msgid "Display Action-Buttons"
 msgstr "Кнопки действий"
 
-#: rc_option_editor.cc:3130 rc_option_editor.cc:3135 rc_option_editor.cc:3147
+#: rc_option_editor.cc:3141 rc_option_editor.cc:3145 rc_option_editor.cc:3157
 msgid "Appearance/Size and Scale"
 msgstr "Внешний вид/Размер и масштаб"
 
-#: rc_option_editor.cc:3130
+#: rc_option_editor.cc:3141
 msgid "User Interface Size and Scale"
 msgstr "Размер и масштаб пользовтельского интерфейса"
 
-#: rc_option_editor.cc:3138
+#: rc_option_editor.cc:3148
 msgid "Drag Deadzone"
 msgstr "Мертвая зона перетаскивания"
 
-#: rc_option_editor.cc:3146
+#: rc_option_editor.cc:3156
 msgid "Huge"
 msgstr "Огромная"
 
-#: rc_option_editor.cc:3149
+#: rc_option_editor.cc:3159
 msgid ""
 "This controls how far you need to move the mouse/pad before a drag operation "
 "begins.\n"
@@ -16177,20 +16211,20 @@ msgid ""
 "make them begin after much less movement"
 msgstr ""
 
-#: rc_option_editor.cc:3153 rc_option_editor.cc:3154 rc_option_editor.cc:3155
-#: rc_option_editor.cc:3167 rc_option_editor.cc:3179 rc_option_editor.cc:3192
+#: rc_option_editor.cc:3163 rc_option_editor.cc:3164 rc_option_editor.cc:3165
+#: rc_option_editor.cc:3177 rc_option_editor.cc:3189 rc_option_editor.cc:3202
 msgid "Appearance/Colors"
 msgstr "Внешний вид/Цвета"
 
-#: rc_option_editor.cc:3153
+#: rc_option_editor.cc:3163
 msgid "Colors"
 msgstr "Цвета"
 
-#: rc_option_editor.cc:3159
+#: rc_option_editor.cc:3169
 msgid "Use color-palette to assign color for new Tracks"
 msgstr "Использовать палитру для назначения цвета новым дорожкам"
 
-#: rc_option_editor.cc:3164
+#: rc_option_editor.cc:3174
 msgid ""
 "<b>When enabled</b> new Tracks are assigned a color from the stripable-color-"
 "palette in round-robin fashion.\n"
@@ -16198,11 +16232,11 @@ msgid ""
 "stripable-color-palette."
 msgstr ""
 
-#: rc_option_editor.cc:3171
+#: rc_option_editor.cc:3181
 msgid "Use color-palette to assign color for new Busses"
 msgstr "Использовать палитру для назначения цвета новым шинам"
 
-#: rc_option_editor.cc:3176
+#: rc_option_editor.cc:3186
 msgid ""
 "<b>When enabled</b> new Buses are assigned a color from the stripable-color-"
 "palette in round-robin fashion.\n"
@@ -16210,22 +16244,22 @@ msgid ""
 "stripable-color-palette."
 msgstr ""
 
-#: rc_option_editor.cc:3184
+#: rc_option_editor.cc:3194
 msgid "Use color-palette to assign color for new VCA"
 msgstr "Использовать палитру для назначения цвета новым VCA"
 
-#: rc_option_editor.cc:3189
+#: rc_option_editor.cc:3199
 msgid ""
 "<b>When enabled</b> newly created VCAs are assigned a color from the "
 "stripable-color-palette in round-robin fashion.\n"
 "<b>When disabled</b> all new VCAs will have a neutral color from the theme."
 msgstr ""
 
-#: rc_option_editor.cc:3196
+#: rc_option_editor.cc:3206
 msgid "Various Workarounds for Windowing Systems"
 msgstr "Обходные маневры для разных оконных систем"
 
-#: rc_option_editor.cc:3198
+#: rc_option_editor.cc:3208
 msgid ""
 "Rules for closing, minimizing, maximizing, and stay-on-top can vary with "
 "each version of your OS, and the preferences that you've set in your OS.\n"
@@ -16245,89 +16279,107 @@ msgstr ""
 "\n"
 "Эти настройки вступят в силу только после перезапуска %1."
 
-#: rc_option_editor.cc:3204 rc_option_editor.cc:3214 rc_option_editor.cc:3225
-#: rc_option_editor.cc:3236 rc_option_editor.cc:3246 rc_option_editor.cc:3258
-#: rc_option_editor.cc:3270 rc_option_editor.cc:3282 rc_option_editor.cc:3285
+#: rc_option_editor.cc:3214 rc_option_editor.cc:3224 rc_option_editor.cc:3235
+#: rc_option_editor.cc:3246 rc_option_editor.cc:3256 rc_option_editor.cc:3268
+#: rc_option_editor.cc:3280 rc_option_editor.cc:3283 rc_option_editor.cc:3294
+#: rc_option_editor.cc:3295 rc_option_editor.cc:3311 rc_option_editor.cc:3323
+#: rc_option_editor.cc:3335
 msgid "Appearance/Quirks"
 msgstr "Внешний вид/Костыли"
 
-#: rc_option_editor.cc:3208
+#: rc_option_editor.cc:3218
 msgid "Use visibility information provided by your Window Manager/Desktop"
 msgstr "Использовать данные о видимости, передаваемые оконным менеджером"
 
-#: rc_option_editor.cc:3213
+#: rc_option_editor.cc:3223
 msgid ""
 "If you have trouble toggling between hidden Editor and Mixer windows, try "
 "changing this setting."
 msgstr ""
 
-#: rc_option_editor.cc:3221
+#: rc_option_editor.cc:3231
 msgid "Show/Hide splash screen instead of setting z-axis stack order"
 msgstr ""
 "Показать или скрыть заставку при старте вместо установки порядка по оси Z"
 
-#: rc_option_editor.cc:3230
+#: rc_option_editor.cc:3240
 msgid "All floating windows are dialogs"
 msgstr "Все плавающие окна являются диалогами"
 
-#: rc_option_editor.cc:3235
+#: rc_option_editor.cc:3245
 msgid ""
 "Mark all floating windows to be type \"Dialog\" rather than using "
 "\"Utility\" for some.\n"
 "This may help with some window managers."
 msgstr ""
 
-#: rc_option_editor.cc:3240
+#: rc_option_editor.cc:3250
 msgid "Transient windows follow front window."
 msgstr "Временные окна следуют за получающим фокус основным окном"
 
-#: rc_option_editor.cc:3245
+#: rc_option_editor.cc:3255
 msgid ""
 "Make transient windows follow the front window when toggling between the "
 "editor and mixer."
 msgstr ""
 
-#: rc_option_editor.cc:3252
+#: rc_option_editor.cc:3262
 msgid "Float detached monitor-section window"
 msgstr "Делать плавающим открепленное окно секции мониторинга"
 
-#: rc_option_editor.cc:3257
+#: rc_option_editor.cc:3267
 msgid ""
 "When detaching the monitoring section, mark it as \"Utility\" window to stay "
 "in front."
 msgstr ""
 
-#: rc_option_editor.cc:3264
+#: rc_option_editor.cc:3274
 msgid "Allow resizing of the engine dialogs"
 msgstr "Разрешить менять размер диалога движка"
 
-#: rc_option_editor.cc:3269
+#: rc_option_editor.cc:3279
 msgid ""
 "On some XWayland systems the engine-dialog is blank when shown a second time "
 "(from the main menu). Allowing to resize the window works around this oddity."
 msgstr ""
 
-#: rc_option_editor.cc:3276
+#: rc_option_editor.cc:3283
+msgid "Graphics Acceleration"
+msgstr "Ускорение графики"
+
+#: rc_option_editor.cc:3288
 msgid "Use macOS to determine GUI redraw areas"
 msgstr ""
 
-#: rc_option_editor.cc:3281
+#: rc_option_editor.cc:3293
 msgid ""
 "When enabled, macOS is in charge of what areas of the GUI are redrawn.\n"
 "When disabled, %1 manages this by itself"
 msgstr ""
 
-#: rc_option_editor.cc:3287
-msgid "Graphics Acceleration"
-msgstr "Ускорение графики"
-
-#: rc_option_editor.cc:3293
-msgid "Use intermediate image-surface to render canvas (requires restart)"
+#: rc_option_editor.cc:3300
+msgid "Group rendering of canvas (requires restart)"
 msgstr ""
-"Использовать промежуточное растровое представление для отрисовки холста "
-"(нужен перезапуск)"
 
-#: rc_option_editor.cc:3299
+#: rc_option_editor.cc:3307
+msgid ""
+"Redirect canvas image compositing to an intermediate surface. This can "
+"improve rendering performance at the expense of Retina resoultion.\n"
+"This requires restarting %1 before having an effect"
+msgstr ""
+
+#: rc_option_editor.cc:3309
+msgid ""
+"Redirect canvas image compositing to an intermediate surface. This can "
+"improve rendering performance.\n"
+"This requires restarting %1 before having an effect"
+msgstr ""
+
+#: rc_option_editor.cc:3316
+msgid "Use image-surface to render canvas (requires restart)"
+msgstr ""
+
+#: rc_option_editor.cc:3322
 msgid ""
 "Render large parts of the application user-interface in software, instead of "
 "using 2D-graphics acceleration.\n"
@@ -16337,50 +16389,30 @@ msgstr ""
 "\n"
 "Требует перезапуска %1 для учёта изменений."
 
-#: rc_option_editor.cc:3306
+#: rc_option_editor.cc:3329
 msgid "Possibly improve slow graphical performance (requires restart)"
 msgstr "Возможное улучшение медленной отрисовки (требует перезапуска)"
 
-#: rc_option_editor.cc:3311
+#: rc_option_editor.cc:3334
 msgid ""
 "Disables hardware gradient rendering on buggy video drivers (\"buggy "
 "gradients patch\").\n"
 "This requires restarting %1 before having an effect"
 msgstr ""
 
-#: rc_option_editor.cc:3317
-msgid "Default location of new windows"
-msgstr "Расположение новых окон по умолчанию"
-
-#: rc_option_editor.cc:3321
-msgid "Center of screen"
-msgstr "Центр экрана"
-
-#: rc_option_editor.cc:3322
-msgid "Mouse position"
-msgstr "Под курсором"
-
-#: rc_option_editor.cc:3323
-msgid "Center of screen, really"
-msgstr "Центр экрана, честно-честно"
-
-#: rc_option_editor.cc:3324
-msgid "Center of parent window"
-msgstr "Центр родительского окна"
-
-#: rc_option_editor.cc:3329 rc_option_editor.cc:3340
+#: rc_option_editor.cc:3340 rc_option_editor.cc:3351
 msgid "Appearance/Translation"
 msgstr "Внешний вид/Локализация"
 
-#: rc_option_editor.cc:3329
+#: rc_option_editor.cc:3340
 msgid "Internationalization"
 msgstr "Локализация"
 
-#: rc_option_editor.cc:3333
+#: rc_option_editor.cc:3344
 msgid "Use translations"
 msgstr "Использовать локализованный интерфейс"
 
-#: rc_option_editor.cc:3338
+#: rc_option_editor.cc:3349
 msgid ""
 "These settings will only take effect after %1 is restarted (if available for "
 "your language preferences)."
@@ -16388,135 +16420,135 @@ msgstr ""
 "Интерфейс на другом языке станет доступен лишь при следующем запуске %1 "
 "(если перевод на нужный язык существует)."
 
-#: rc_option_editor.cc:3345 rc_option_editor.cc:3347 rc_option_editor.cc:3355
-#: rc_option_editor.cc:3363
+#: rc_option_editor.cc:3356 rc_option_editor.cc:3358 rc_option_editor.cc:3366
+#: rc_option_editor.cc:3374
 msgid "Appearance/Regions"
 msgstr "Внешний вид/Области"
 
-#: rc_option_editor.cc:3345
+#: rc_option_editor.cc:3356
 msgid "Region Information"
 msgstr "Информация об области"
 
-#: rc_option_editor.cc:3350
+#: rc_option_editor.cc:3361
 msgid "Show xrun markers in regions"
 msgstr "Показывать маркеры xrun в областях"
 
-#: rc_option_editor.cc:3358
+#: rc_option_editor.cc:3369
 msgid "Show cue markers in regions"
 msgstr "Показывать маркеры очередей в областях"
 
-#: rc_option_editor.cc:3366
+#: rc_option_editor.cc:3377
 msgid "Show gain envelopes in audio regions"
 msgstr "Показывать огибающие усиления"
 
-#: rc_option_editor.cc:3367
+#: rc_option_editor.cc:3378
 msgid "in all modes"
 msgstr "Во всех режимах"
 
-#: rc_option_editor.cc:3368
+#: rc_option_editor.cc:3379
 msgid "only in Draw and Internal Edit modes"
 msgstr "Только в режимах рисования и правки содержимого"
 
-#: rc_option_editor.cc:3378
+#: rc_option_editor.cc:3389
 msgid "Scroll and Zoom Behaviors"
 msgstr "Поведение при прокрутке и масштабировании"
 
-#: rc_option_editor.cc:3385
+#: rc_option_editor.cc:3396
 msgid "Zoom to mouse position when zooming with scroll wheel"
 msgstr "Масштабировать вокруг указателя мыши при прокручивании колеса"
 
-#: rc_option_editor.cc:3394
+#: rc_option_editor.cc:3405
 msgid "Zoom with vertical drag in rulers"
 msgstr "Масштабировать вертикальным перетаскиванием в линейках"
 
-#: rc_option_editor.cc:3402
+#: rc_option_editor.cc:3413
 msgid "Double click zooms to selection"
 msgstr "Двойной щелчок масштабирует в выделение"
 
-#: rc_option_editor.cc:3410
+#: rc_option_editor.cc:3421
 msgid "Update editor window during drags of the summary"
 msgstr "Обновлять окно редактора при изменениях в панели сводки"
 
-#: rc_option_editor.cc:3418
+#: rc_option_editor.cc:3429
 msgid "Auto-scroll editor window when dragging near its edges"
 msgstr ""
 "Автоматически прокручивать окно редактора при перетаскивании близко к краям"
 
-#: rc_option_editor.cc:3425
+#: rc_option_editor.cc:3436
 msgid "Auto-scroll speed when dragging playhead"
 msgstr "Скорость автопрокрутки при перетаскивании указателя воспроизведения"
 
-#: rc_option_editor.cc:3429
+#: rc_option_editor.cc:3440
 msgid "5%"
 msgstr "5%"
 
-#: rc_option_editor.cc:3430
+#: rc_option_editor.cc:3441
 msgid "10%"
 msgstr "10%"
 
-#: rc_option_editor.cc:3431
+#: rc_option_editor.cc:3442
 msgid "25%"
 msgstr "25%"
 
-#: rc_option_editor.cc:3432
+#: rc_option_editor.cc:3443
 msgid "50%"
 msgstr "50%"
 
-#: rc_option_editor.cc:3439
+#: rc_option_editor.cc:3450
 msgid "Limit zoom & summary view beyond session extents to"
 msgstr "Ограничить масштаб и обзор сводки за пределами сеанса"
 
-#: rc_option_editor.cc:3443
+#: rc_option_editor.cc:3454
 msgid "1 minute"
 msgstr "1 минута"
 
-#: rc_option_editor.cc:3444
+#: rc_option_editor.cc:3455
 msgid "2 minutes"
 msgstr "2 минуты"
 
-#: rc_option_editor.cc:3445
+#: rc_option_editor.cc:3456
 msgid "20 minutes"
 msgstr "20 минут"
 
-#: rc_option_editor.cc:3446
+#: rc_option_editor.cc:3457
 msgid "1 hour"
 msgstr "1 час"
 
-#: rc_option_editor.cc:3447
+#: rc_option_editor.cc:3458
 msgid "2 hours"
 msgstr "2 часа"
 
-#: rc_option_editor.cc:3448
+#: rc_option_editor.cc:3459
 msgid "24 hours"
 msgstr "24 часа"
 
-#: rc_option_editor.cc:3451
+#: rc_option_editor.cc:3462
 msgid "Editor Behavior"
 msgstr "Поведение редактора"
 
-#: rc_option_editor.cc:3456
+#: rc_option_editor.cc:3467
 msgid "Move relevant automation when audio regions are moved"
 msgstr "Перемещать автоматизацию вместе с областями"
 
-#: rc_option_editor.cc:3464
+#: rc_option_editor.cc:3475
 msgid "Move region automation and envelope when audio content is shifted"
 msgstr ""
 
-#: rc_option_editor.cc:3472
+#: rc_option_editor.cc:3483
 msgid "Ignore Y-axis when adding new automation-points"
 msgstr "Игнорировать ось Y при добавлении новых точек автоматизации"
 
-#: rc_option_editor.cc:3478
+#: rc_option_editor.cc:3489
 msgid ""
 "<b>When enabled</b> new points drawn in any automation lane will be placed "
 "on the existing line, regardless of mouse y-axis position."
 msgstr ""
 
-#: rc_option_editor.cc:3482
+#: rc_option_editor.cc:3493
 msgid "Automation edit cancels auto hide"
 msgstr "Правка автоматизации отменяет автоскрытие"
 
-#: rc_option_editor.cc:3488
+#: rc_option_editor.cc:3499
 msgid ""
 "<b>When enabled</b> automatically displayed automation lanes remain visible "
 "if events are added to the lane.\n"
@@ -16531,310 +16563,310 @@ msgstr ""
 "Этот параметр действует только в том случае, если используется опция "
 "«Показывать полосу автоматизации при касании»."
 
-#: rc_option_editor.cc:3495
+#: rc_option_editor.cc:3506
 msgid "Default fade shape"
 msgstr "Форма фейда по умолчанию"
 
-#: rc_option_editor.cc:3514
+#: rc_option_editor.cc:3525
 msgid "Regions in edit groups are edited together"
 msgstr "Области в группах редактирования меняются вместе"
 
-#: rc_option_editor.cc:3519
+#: rc_option_editor.cc:3530
 msgid "whenever they overlap in time"
 msgstr "Когда пересекаются по времени"
 
-#: rc_option_editor.cc:3520
+#: rc_option_editor.cc:3531
 msgid "if either encloses the other"
 msgstr "Когда один загораживает другой"
 
-#: rc_option_editor.cc:3521
+#: rc_option_editor.cc:3532
 msgid "if they have identical length, position and origin"
 msgstr "Когда одинаковы длительность, позиция и происхождение"
 
-#: rc_option_editor.cc:3522
+#: rc_option_editor.cc:3533
 msgid "if they have identical length, position and layer"
 msgstr "Когда одинаковы длительность, позиция и слой"
 
-#: rc_option_editor.cc:3529
+#: rc_option_editor.cc:3540
 msgid "Layering model"
 msgstr "Способ наслаивания"
 
-#: rc_option_editor.cc:3534
+#: rc_option_editor.cc:3545
 msgid "later is higher"
 msgstr "Более поздние — сверху"
 
-#: rc_option_editor.cc:3535
+#: rc_option_editor.cc:3546
 msgid "manual layering"
 msgstr "Наслаивание вручную"
 
-#: rc_option_editor.cc:3542
+#: rc_option_editor.cc:3553
 msgid "After a Separate operation, in Range mode"
 msgstr "После разделения, в режиме диапазонов"
 
-#: rc_option_editor.cc:3546
+#: rc_option_editor.cc:3557
 msgid "Clear the Range Selection"
 msgstr "Очистить выделение диапазонов"
 
-#: rc_option_editor.cc:3547
+#: rc_option_editor.cc:3558
 msgid "Preserve the Range Selection"
 msgstr "Сохранить выделение диапазонов"
 
-#: rc_option_editor.cc:3548
+#: rc_option_editor.cc:3559
 msgid "Select the regions under the range."
 msgstr "Выбирать области под выделением"
 
-#: rc_option_editor.cc:3554
+#: rc_option_editor.cc:3565
 msgid "After a Split operation, in Object mode"
 msgstr "После разделения, в режиме объектов"
 
-#: rc_option_editor.cc:3559
+#: rc_option_editor.cc:3570
 msgid "Clear the Region Selection"
 msgstr "Очистить выделение областей"
 
-#: rc_option_editor.cc:3560
+#: rc_option_editor.cc:3571
 msgid "Select the newly-created regions BEFORE the split point"
 msgstr ""
 
-#: rc_option_editor.cc:3561
+#: rc_option_editor.cc:3572
 msgid "Select only the newly-created regions AFTER the split point"
 msgstr "Выбрать только новые области ПОСЛЕ точки разделения"
 
-#: rc_option_editor.cc:3562
+#: rc_option_editor.cc:3573
 msgid "Select the newly-created regions"
 msgstr "Выбрать новые области"
 
-#: rc_option_editor.cc:3564
+#: rc_option_editor.cc:3575
 msgid "unmodified regions in the existing selection"
 msgstr ""
 
-#: rc_option_editor.cc:3565
+#: rc_option_editor.cc:3576
 msgid "existing selection and newly-created regions before the split"
 msgstr ""
 
-#: rc_option_editor.cc:3566
+#: rc_option_editor.cc:3577
 msgid "existing selection and newly-created regions after the split"
 msgstr ""
 
-#: rc_option_editor.cc:3568
+#: rc_option_editor.cc:3579
 msgid "Preserve existing selection, and select newly-created regions"
 msgstr "Сохранять существующее выделение, выбирать свежесозданные области"
 
-#: rc_option_editor.cc:3573
+#: rc_option_editor.cc:3584
 msgid "General Snap options:"
 msgstr "Общие параметры прилипания:"
 
-#: rc_option_editor.cc:3578
+#: rc_option_editor.cc:3589
 msgid "Snap Threshold (pixels)"
 msgstr "Порог прилипания в пикселях"
 
-#: rc_option_editor.cc:3588
+#: rc_option_editor.cc:3599
 msgid "Approximate Grid/Ruler granularity (pixels)"
 msgstr "Примерная детализация сетки/линейки в пикселях"
 
-#: rc_option_editor.cc:3595
+#: rc_option_editor.cc:3606
 msgid "Region Editing"
 msgstr "Редактирование областей"
 
-#: rc_option_editor.cc:3598
+#: rc_option_editor.cc:3609
 msgid "Region Editing Preference"
 msgstr "Как редактировать области"
 
-#: rc_option_editor.cc:3605
+#: rc_option_editor.cc:3616
 msgid "Only ever use the bottom pane"
 msgstr "Только в нижней панели"
 
-#: rc_option_editor.cc:3606
+#: rc_option_editor.cc:3617
 msgid "Open bottom pane, if necessary"
 msgstr "При необходимости открывать нижнюю панель"
 
-#: rc_option_editor.cc:3607
+#: rc_option_editor.cc:3618
 msgid "Use bottom pane if visible, or own window"
 msgstr "В нижней панели если открыта, либо в окне"
 
-#: rc_option_editor.cc:3608
+#: rc_option_editor.cc:3619
 msgid "Always use a separate window"
 msgstr "Только в отдельном окне"
 
-#: rc_option_editor.cc:3615
+#: rc_option_editor.cc:3626
 msgid "Show \"snapped cursor\""
 msgstr "Показывать «липнущий» курсор"
 
-#: rc_option_editor.cc:3623
+#: rc_option_editor.cc:3634
 msgid "Snap rubberband selection to grid"
 msgstr "Прилипать к сетке при прямоугольном выделении"
 
-#: rc_option_editor.cc:3631
+#: rc_option_editor.cc:3642
 msgid "Grid switches to alternate selection for Internal Edit tools"
 msgstr ""
 "Сетка переключается в другой режим при выборе инструментов правки содержимого"
 
-#: rc_option_editor.cc:3639
+#: rc_option_editor.cc:3650
 msgid "Grid mode selection may change ruler visibility"
 msgstr "Смена типа сетки может изменить состав видимых линеек"
 
-#: rc_option_editor.cc:3648
+#: rc_option_editor.cc:3659
 msgid "Rulers automatically change to follow the Grid mode selection"
 msgstr "Линейки автоматически меняются вслед за сменой единицы прилипания"
 
-#: rc_option_editor.cc:3653
+#: rc_option_editor.cc:3664
 msgid "Snap Target Mode:"
 msgstr "Режим нацеливания прилипания:"
 
-#: rc_option_editor.cc:3657
+#: rc_option_editor.cc:3668
 msgid "When the Grid is enabled, snap to"
 msgstr "Когда инструмент правки сетки включен, прилипать"
 
-#: rc_option_editor.cc:3662
+#: rc_option_editor.cc:3673
 msgid "Snap Targets"
 msgstr "По целям прилипания"
 
-#: rc_option_editor.cc:3663
+#: rc_option_editor.cc:3674
 msgid "Both the Grid and Snap Targets"
 msgstr "По сетке и по целям прилипания"
 
-#: rc_option_editor.cc:3666
+#: rc_option_editor.cc:3677
 msgid "Snap Targets:"
 msgstr "Цели прилипания:"
 
-#: rc_option_editor.cc:3687
+#: rc_option_editor.cc:3698
 msgid "Region Sync Points"
 msgstr "Точки синхронизации областей"
 
-#: rc_option_editor.cc:3695
+#: rc_option_editor.cc:3706
 msgid "Region Starts"
 msgstr "Начала областей"
 
-#: rc_option_editor.cc:3703
+#: rc_option_editor.cc:3714
 msgid "Region Ends"
 msgstr "Концы областей"
 
-#: rc_option_editor.cc:3708 rc_option_editor.cc:3709 rc_option_editor.cc:3710
+#: rc_option_editor.cc:3719 rc_option_editor.cc:3720 rc_option_editor.cc:3721
 msgid "Editor/Modifiers"
 msgstr "Редактор/Модификаторы"
 
-#: rc_option_editor.cc:3708
+#: rc_option_editor.cc:3719
 msgid "Keyboard Modifiers"
 msgstr "Клавиатурные модификаторы"
 
-#: rc_option_editor.cc:3720
+#: rc_option_editor.cc:3731
 msgid "Initial program change"
 msgstr "Исходная смена программы"
 
-#: rc_option_editor.cc:3726
+#: rc_option_editor.cc:3737
 msgid "Editing"
 msgstr "Редактирование"
 
-#: rc_option_editor.cc:3731
+#: rc_option_editor.cc:3742
 msgid "Show velocity horizontally inside notes"
 msgstr "Показывать силу нажатия горизонтальной линией внутри нот"
 
-#: rc_option_editor.cc:3739
+#: rc_option_editor.cc:3750
 msgid "Use cross-cursor when editing MIDI"
 msgstr ""
 
-#: rc_option_editor.cc:3746
+#: rc_option_editor.cc:3757
 msgid "Default MIDI note colors"
 msgstr "Раскрашивание нот по умолчанию"
 
-#: rc_option_editor.cc:3760
+#: rc_option_editor.cc:3771
 msgid "When drawing new notes, select only the last drawn note"
 msgstr "Выбирать только последнюю выбранную ноту при рисовании новых"
 
-#: rc_option_editor.cc:3768
+#: rc_option_editor.cc:3779
 msgid "Scroll wheel use when editing MIDI adjusts selected note velocity"
 msgstr ""
 "Прокрутка колесом при редактировании MIDI меняет силу нажатия выбранных нот"
 
-#: rc_option_editor.cc:3773
+#: rc_option_editor.cc:3784
 msgid "MIDI Chase"
 msgstr "MIDI Chase"
 
-#: rc_option_editor.cc:3777
+#: rc_option_editor.cc:3788
 msgid "When locating, track sustained MIDI notes and play them when rolling"
 msgstr ""
 "Отслеживать ноты, которые начались раньше и продолжаются в точке курсора, и "
 "воспроизводить их"
 
-#: rc_option_editor.cc:3782
+#: rc_option_editor.cc:3793
 msgid "Output Port Panic"
 msgstr "Прерывание в портах выхода"
 
-#: rc_option_editor.cc:3786
+#: rc_option_editor.cc:3797
 msgid ""
 "MIDI output ports should send panic message at end of a timeline (transport) "
 "loop"
 msgstr ""
 "MIDI-порты выхода должны псылать сигнал прерывания (panic) в конце петли"
 
-#: rc_option_editor.cc:3796
+#: rc_option_editor.cc:3807
 msgid "Sound MIDI notes as they are selected in the editor"
 msgstr "Воспроизводить выбираемые в редакторе ноты MIDI"
 
-#: rc_option_editor.cc:3805
+#: rc_option_editor.cc:3816
 msgid "Virtual Keyboard Layout"
 msgstr "Раскладка виртуальной клавиатуры"
 
-#: rc_option_editor.cc:3810
+#: rc_option_editor.cc:3821
 msgid "Mouse-only (no keyboard)"
 msgstr "Только мышь (без клавиатуры)"
 
-#: rc_option_editor.cc:3811
+#: rc_option_editor.cc:3822
 msgid "QWERTY"
 msgstr "QWERTY"
 
-#: rc_option_editor.cc:3812
+#: rc_option_editor.cc:3823
 msgid "QWERTZ"
 msgstr "QWERTZ"
 
-#: rc_option_editor.cc:3813
+#: rc_option_editor.cc:3824
 msgid "AZERTY"
 msgstr "AZERTY"
 
-#: rc_option_editor.cc:3814
+#: rc_option_editor.cc:3825
 msgid "DVORAK"
 msgstr "Дворак"
 
-#: rc_option_editor.cc:3815
+#: rc_option_editor.cc:3826
 msgid "QWERTY Single"
 msgstr ""
 
-#: rc_option_editor.cc:3816
+#: rc_option_editor.cc:3827
 msgid "QWERTZ Single"
 msgstr ""
 
-#: rc_option_editor.cc:3820
+#: rc_option_editor.cc:3831
 msgid "Default Visible Note Range"
 msgstr "Видимый диапазон нот по умолчанию"
 
-#: rc_option_editor.cc:3822
+#: rc_option_editor.cc:3833
 msgid "Default lower visible MIDI note"
 msgstr "Нижняя видимая нота по умолчанию"
 
-#: rc_option_editor.cc:3828
+#: rc_option_editor.cc:3839
 msgid "Default upper visible MIDI note"
 msgstr "Верхняя видимая нота по умолчанию"
 
-#: rc_option_editor.cc:3834
+#: rc_option_editor.cc:3845
 msgid "Maximum note height"
 msgstr "Максимальная высота нот"
 
-#: rc_option_editor.cc:3841
+#: rc_option_editor.cc:3852
 msgid "MIDI Port Options"
 msgstr "Параметры MIDI-портов"
 
-#: rc_option_editor.cc:3846
+#: rc_option_editor.cc:3857
 msgid "MIDI input follows MIDI track selection"
 msgstr "Вход MIDI учитывает выбор MIDI-дорожек"
 
-#: rc_option_editor.cc:3851 rc_option_editor.cc:3852
+#: rc_option_editor.cc:3862 rc_option_editor.cc:3863
 msgid "MIDI/MIDI Port Config"
 msgstr "MIDI/Настройка портов"
 
-#: rc_option_editor.cc:3862
+#: rc_option_editor.cc:3873
 msgid "Prompt for new marker names"
 msgstr "Запрашивать текст новых пометок"
 
-#: rc_option_editor.cc:3867
+#: rc_option_editor.cc:3878
 msgid ""
 "<b>When enabled</b>, popup a dialog when a new marker is created to allow "
 "its name to be set as it is created.\n"
@@ -16842,11 +16874,11 @@ msgid ""
 "You can always rename markers by right-clicking on them."
 msgstr ""
 
-#: rc_option_editor.cc:3872
+#: rc_option_editor.cc:3883
 msgid "Stop at the end of the session"
 msgstr "Останавливаться в конце сессии"
 
-#: rc_option_editor.cc:3877
+#: rc_option_editor.cc:3888
 msgid ""
 "<b>When enabled</b> if %1 is <b>not recording</b>, and <b>all trigger-slots "
 "are unused</b> the transport is stopped when it reaches the current session "
@@ -16856,11 +16888,11 @@ msgid ""
 "all times"
 msgstr ""
 
-#: rc_option_editor.cc:3886
+#: rc_option_editor.cc:3897
 msgid "Keep record-enable engaged on stop"
 msgstr "Готовность к записи сохраняется после остановки"
 
-#: rc_option_editor.cc:3892
+#: rc_option_editor.cc:3903
 msgid ""
 "<b>When enabled</b> master record will remain engaged when the transport "
 "transitions to stop.\n"
@@ -16868,11 +16900,11 @@ msgid ""
 "transitions to stop."
 msgstr ""
 
-#: rc_option_editor.cc:3896
+#: rc_option_editor.cc:3907
 msgid "Reset default speed on stop"
 msgstr "Восстанавливать скорость по умолчанию при остановке"
 
-#: rc_option_editor.cc:3902
+#: rc_option_editor.cc:3913
 msgid ""
 "<b>When enabled</b>, stopping the transport will reset the default speed to "
 "normal.\n"
@@ -16880,32 +16912,32 @@ msgid ""
 "transport stops."
 msgstr ""
 
-#: rc_option_editor.cc:3906
+#: rc_option_editor.cc:3917
 msgid "Disable per-track record disarm while rolling"
 msgstr "Сделать невозможным отключение готовности к записи при захвате"
 
-#: rc_option_editor.cc:3910
+#: rc_option_editor.cc:3921
 msgid ""
 "<b>When enabled</b> this will prevent you from accidentally stopping "
 "specific tracks recording during a take."
 msgstr ""
 
-#: rc_option_editor.cc:3915
+#: rc_option_editor.cc:3926
 msgid "12dB gain reduction during fast-forward and fast-rewind"
 msgstr "Приглушение громкости на 12Дб при перемотке"
 
-#: rc_option_editor.cc:3920
+#: rc_option_editor.cc:3931
 msgid ""
 "<b>When enabled</b> this will reduce the unpleasant increase in perceived "
 "volume that occurs when fast-forwarding or rewinding through some kinds of "
 "audio"
 msgstr ""
 
-#: rc_option_editor.cc:3927
+#: rc_option_editor.cc:3938
 msgid "Rewind/Fast-forward buttons change direction immediately"
 msgstr "Клавиши перемотки назад и вперед немедленно меняют направление"
 
-#: rc_option_editor.cc:3932
+#: rc_option_editor.cc:3943
 msgid ""
 "<b>When enabled</b> rewind/ffwd controls will immediately change playback "
 "direction when appropriate.\n"
@@ -16914,11 +16946,11 @@ msgid ""
 "playback"
 msgstr ""
 
-#: rc_option_editor.cc:3939
+#: rc_option_editor.cc:3950
 msgid "Allow auto-return after rewind/ffwd operations"
 msgstr "Разрешить автовозврат после перемотки"
 
-#: rc_option_editor.cc:3944
+#: rc_option_editor.cc:3955
 msgid ""
 "<b>When enabled</b> if auto-return is enabled, the playhead will auto-return "
 "after rewind/ffwd operations\n"
@@ -16927,11 +16959,11 @@ msgid ""
 "operations"
 msgstr ""
 
-#: rc_option_editor.cc:3952
+#: rc_option_editor.cc:3963
 msgid "Preroll"
 msgstr "Предпуск"
 
-#: rc_option_editor.cc:3957
+#: rc_option_editor.cc:3968
 msgid ""
 "The amount of preroll to apply when <b>Play with Preroll</b> or <b>Record "
 "with Preroll</b>is initiated.\n"
@@ -16940,49 +16972,49 @@ msgid ""
 "position when a region is selected or trimmed."
 msgstr ""
 
-#: rc_option_editor.cc:3959 trigger_ui.cc:724
+#: rc_option_editor.cc:3970 trigger_ui.cc:724
 msgid "4 Bars"
 msgstr "4 такта"
 
-#: rc_option_editor.cc:3960 trigger_ui.cc:726
+#: rc_option_editor.cc:3971 trigger_ui.cc:726
 msgid "2 Bars"
 msgstr "2 такта"
 
-#: rc_option_editor.cc:3961 trigger_ui.cc:728
+#: rc_option_editor.cc:3972 trigger_ui.cc:728
 msgid "1 Bar"
 msgstr "1 такт"
 
-#: rc_option_editor.cc:3962
+#: rc_option_editor.cc:3973
 msgid "0 (no pre-roll)"
 msgstr "0 (без подката)"
 
-#: rc_option_editor.cc:3963
+#: rc_option_editor.cc:3974
 msgid "0.1 second"
 msgstr "0,1 с"
 
-#: rc_option_editor.cc:3964
+#: rc_option_editor.cc:3975
 msgid "0.25 second"
 msgstr "0,25 с"
 
-#: rc_option_editor.cc:3965
+#: rc_option_editor.cc:3976
 msgid "0.5 second"
 msgstr "0,5 с"
 
-#: rc_option_editor.cc:3966
+#: rc_option_editor.cc:3977
 msgid "1.0 second"
 msgstr "1 с"
 
-#: rc_option_editor.cc:3967
+#: rc_option_editor.cc:3978
 msgid "2.0 seconds"
 msgstr "2 с"
 
-#: rc_option_editor.cc:3972
+#: rc_option_editor.cc:3982
 msgid "Create a marker when a MIDI program change is received (and RECORDING)"
 msgstr ""
 "Создавать маркеры, когда при записи принимается сообщение о смене MIDI-"
 "программы"
 
-#: rc_option_editor.cc:3979
+#: rc_option_editor.cc:3989
 msgid ""
 "Locate to the next matching scene marker when a MIDI program change is "
 "received (and NOT recording)"
@@ -16990,31 +17022,31 @@ msgstr ""
 "Переходить к следующему подходящему маркеру, когда принимается сообщение о "
 "смене MIDI-программы (БЕЗ записи)"
 
-#: rc_option_editor.cc:3987
+#: rc_option_editor.cc:3997
 msgid "Marker Locate Priority"
 msgstr ""
 
-#: rc_option_editor.cc:3993
+#: rc_option_editor.cc:4003
 msgid "Next"
 msgstr ""
 
-#: rc_option_editor.cc:3995
+#: rc_option_editor.cc:4005
 msgid "Options for locating to program change/snapshot markers"
 msgstr ""
 
-#: rc_option_editor.cc:3998
+#: rc_option_editor.cc:4008
 msgid "Stop transport using the current grid (if any)"
 msgstr "Остановить транспорт по текущей сетке (если выбрана)"
 
-#: rc_option_editor.cc:4004
+#: rc_option_editor.cc:4014
 msgid "Looping"
 msgstr "Воспроизведение в цикле"
 
-#: rc_option_editor.cc:4008
+#: rc_option_editor.cc:4018
 msgid "Play loop is a transport mode"
 msgstr "Петля воспроизведения как режим транспорта"
 
-#: rc_option_editor.cc:4013
+#: rc_option_editor.cc:4023
 msgid ""
 "<b>When enabled</b> the loop button does not start playback but forces "
 "playback to always play the loop\n"
@@ -17028,39 +17060,39 @@ msgstr ""
 "<b>Когда выключено,</b> кнопка петли запускает воспроизведение, но при "
 "остановке режим циклического воспроизведения отключается."
 
-#: rc_option_editor.cc:4021
+#: rc_option_editor.cc:4030
 msgid "Loop Fades"
 msgstr "Фейды петли"
 
-#: rc_option_editor.cc:4025
+#: rc_option_editor.cc:4034
 msgid "No fades at loop boundaries"
 msgstr "Без фейдов по краям"
 
-#: rc_option_editor.cc:4026
+#: rc_option_editor.cc:4035
 msgid "Fade out at loop end"
 msgstr "Затухание в конце петли"
 
-#: rc_option_editor.cc:4027
+#: rc_option_editor.cc:4036
 msgid "Fade in at loop start & Fade out at loop end"
 msgstr "Нарастание в начале и затухание в конце"
 
-#: rc_option_editor.cc:4028
+#: rc_option_editor.cc:4037
 msgid "Cross-fade loop end and start"
 msgstr "Кросс-фейды в конце и начале"
 
-#: rc_option_editor.cc:4030
+#: rc_option_editor.cc:4039
 msgid "Options for fades/crossfades at loop boundaries"
 msgstr "Варианты фейдов и кросс-фейдов по краям петли"
 
-#: rc_option_editor.cc:4032
+#: rc_option_editor.cc:4041
 msgid "Dropout (xrun) Handling"
 msgstr "Обработка рассинхронизации (xrun)"
 
-#: rc_option_editor.cc:4035
+#: rc_option_editor.cc:4044
 msgid "Stop recording when an xrun occurs"
 msgstr "Останавливать запись при рассинхронизации"
 
-#: rc_option_editor.cc:4040
+#: rc_option_editor.cc:4049
 msgid ""
 "<b>When enabled</b> %1 will stop recording if an over- or underrun is "
 "detected by the audio engine"
@@ -17068,57 +17100,57 @@ msgstr ""
 "<b>Когда включено,</b> %1 остановит запись, если звуковым движком обнаружено "
 "переполнение или опустошение буфера"
 
-#: rc_option_editor.cc:4046
+#: rc_option_editor.cc:4055
 msgid "Create markers where xruns occur"
 msgstr "Помечать точки рассинхронизации"
 
-#: rc_option_editor.cc:4054
+#: rc_option_editor.cc:4063
 msgid "Reset xrun counter when starting to record"
 msgstr "Сбрасывать счетчик рассинхронихзаций в начале записи"
 
-#: rc_option_editor.cc:4060 rc_option_editor.cc:4062 rc_option_editor.cc:4070
-#: rc_option_editor.cc:4088 rc_option_editor.cc:4090 rc_option_editor.cc:4092
-#: rc_option_editor.cc:4109 rc_option_editor.cc:4125 rc_option_editor.cc:4126
+#: rc_option_editor.cc:4069 rc_option_editor.cc:4071 rc_option_editor.cc:4079
+#: rc_option_editor.cc:4097 rc_option_editor.cc:4099 rc_option_editor.cc:4101
+#: rc_option_editor.cc:4118 rc_option_editor.cc:4134 rc_option_editor.cc:4135
 msgid "Transport/Chase"
 msgstr "Транспорт/Слежение"
 
-#: rc_option_editor.cc:4060 rc_option_editor.cc:4182
+#: rc_option_editor.cc:4069 rc_option_editor.cc:4191
 msgid "MIDI Machine Control (MMC)"
 msgstr "MIDI Machine Control (MMC)"
 
-#: rc_option_editor.cc:4065
+#: rc_option_editor.cc:4074
 msgid "Respond to MMC commands"
 msgstr "Отвечать на команды MMC"
 
-#: rc_option_editor.cc:4073
+#: rc_option_editor.cc:4082
 msgid "Inbound MMC device ID"
 msgstr "Идентификатор входящего устройства MMC"
 
-#: rc_option_editor.cc:4081
+#: rc_option_editor.cc:4090
 msgid "MMC Fast-wind behavior"
 msgstr "Поведение при перемотке по MMC"
 
-#: rc_option_editor.cc:4085
+#: rc_option_editor.cc:4094
 msgid "Off (MMC fast-forward+rewind are ignored)"
 msgstr "Перемотка игнорируется"
 
-#: rc_option_editor.cc:4086 varispeed_dialog.cc:33
+#: rc_option_editor.cc:4095 varispeed_dialog.cc:33
 msgid "Varispeed"
 msgstr "Varispeed"
 
-#: rc_option_editor.cc:4087
+#: rc_option_editor.cc:4096
 msgid "Marker Locate (MMC ffwd/rewd jumps to next/prior marker)"
 msgstr "Перемещение к маркеру "
 
-#: rc_option_editor.cc:4093
+#: rc_option_editor.cc:4102
 msgid "Show Transport Masters Window"
 msgstr "Показать окно «Ведущие транспорта»"
 
-#: rc_option_editor.cc:4098
+#: rc_option_editor.cc:4107
 msgid "Match session video frame rate to external timecode"
 msgstr "Адаптировать частоту кадров видео в сессии к внешнему тайм-коду"
 
-#: rc_option_editor.cc:4104
+#: rc_option_editor.cc:4113
 msgid ""
 "This option controls the value of the video frame rate <i>while chasing</i> "
 "an external timecode source.\n"
@@ -17141,15 +17173,15 @@ msgstr ""
 "этого индикатор частоты кадров в основном счётчике будет мерцать красным, а "
 "%1 будет конвертировать внешний тайм-код в тайм-код сессии."
 
-#: rc_option_editor.cc:4113
+#: rc_option_editor.cc:4122
 msgid "BPM Resolution for incoming MIDI Clock"
 msgstr "Разрешение в BPM для входящего MIDI Clock"
 
-#: rc_option_editor.cc:4116
+#: rc_option_editor.cc:4125
 msgid "quarters"
 msgstr ""
 
-#: rc_option_editor.cc:4120
+#: rc_option_editor.cc:4129
 msgid ""
 "This option can be used to quantize incoming MIDI clock to whole (or "
 "fractions of a) quarter note.\n"
@@ -17164,30 +17196,30 @@ msgid ""
 "quarter note then adjust this setting to reflect that."
 msgstr ""
 
-#: rc_option_editor.cc:4125
+#: rc_option_editor.cc:4134
 msgid "MIDI Clock"
 msgstr "MIDI Clock"
 
-#: rc_option_editor.cc:4128 rc_option_editor.cc:4130 rc_option_editor.cc:4147
-#: rc_option_editor.cc:4159 rc_option_editor.cc:4161 rc_option_editor.cc:4163
-#: rc_option_editor.cc:4180 rc_option_editor.cc:4182 rc_option_editor.cc:4184
-#: rc_option_editor.cc:4192 rc_option_editor.cc:4201 rc_option_editor.cc:4203
+#: rc_option_editor.cc:4137 rc_option_editor.cc:4139 rc_option_editor.cc:4156
+#: rc_option_editor.cc:4168 rc_option_editor.cc:4170 rc_option_editor.cc:4172
+#: rc_option_editor.cc:4189 rc_option_editor.cc:4191 rc_option_editor.cc:4193
+#: rc_option_editor.cc:4201 rc_option_editor.cc:4210 rc_option_editor.cc:4212
 msgid "Transport/Generate"
 msgstr "Транспорт/Генераторы"
 
-#: rc_option_editor.cc:4128
+#: rc_option_editor.cc:4137
 msgid "Linear Timecode (LTC) Generator"
 msgstr "Генератор линейного таймкода (LTC)"
 
-#: rc_option_editor.cc:4133
+#: rc_option_editor.cc:4142
 msgid "Enable LTC generator"
 msgstr "Включить генератор LTC"
 
-#: rc_option_editor.cc:4140
+#: rc_option_editor.cc:4149
 msgid "Send LTC while stopped"
 msgstr "Отправлять LTC в остановленном состоянии"
 
-#: rc_option_editor.cc:4146
+#: rc_option_editor.cc:4155
 msgid ""
 "<b>When enabled</b> %1 will continue to send LTC information even when the "
 "transport (playhead) is not moving"
@@ -17195,11 +17227,11 @@ msgstr ""
 "<b>Когда включено,</b> %1 продолжит передавать LTC даже когда транспорт "
 "(воспроизведение) не движется"
 
-#: rc_option_editor.cc:4149
+#: rc_option_editor.cc:4158
 msgid "LTC generator level [dBFS]"
 msgstr "Уровень генератора LYTC (dBFS)"
 
-#: rc_option_editor.cc:4157
+#: rc_option_editor.cc:4166
 msgid ""
 "Specify the Peak Volume of the generated LTC signal in dBFS. A good value "
 "is  0dBu ^= -18dBFS in an EBU calibrated system"
@@ -17207,43 +17239,43 @@ msgstr ""
 "Укажите пиковую громкость генерируемого сигнала LTC в dbFS. Хорошее значение "
 "— это 0dBu ^ =-18dbFS в калиброванной системе EBU"
 
-#: rc_option_editor.cc:4161
+#: rc_option_editor.cc:4170
 msgid "MIDI Time Code (MTC) Generator"
 msgstr "Генератор MIDI-таймкода (MTC)"
 
-#: rc_option_editor.cc:4166
+#: rc_option_editor.cc:4175
 msgid "Enable MTC Generator"
 msgstr "Включить генератор MTC"
 
-#: rc_option_editor.cc:4174
+#: rc_option_editor.cc:4183
 msgid "Max MTC varispeed (%)"
 msgstr "Максимальная вариативность скорости MTC (%)"
 
-#: rc_option_editor.cc:4179
+#: rc_option_editor.cc:4188
 msgid "Percentage either side of normal transport speed to transmit MTC."
 msgstr ""
 
-#: rc_option_editor.cc:4187
+#: rc_option_editor.cc:4196
 msgid "Send MMC commands"
 msgstr "Передавать команды MMC"
 
-#: rc_option_editor.cc:4195
+#: rc_option_editor.cc:4204
 msgid "Outbound MMC device ID"
 msgstr "Идентификатор выходящего устройства MMC"
 
-#: rc_option_editor.cc:4201
+#: rc_option_editor.cc:4210
 msgid "MIDI Beat Clock (Mclk) Generator"
 msgstr "Генератор MIDI Beat Clock (Mclk)"
 
-#: rc_option_editor.cc:4206
+#: rc_option_editor.cc:4215
 msgid "Enable Mclk generator"
 msgstr "Включить генератор Mclk"
 
-#: rc_option_editor.cc:4215
+#: rc_option_editor.cc:4224
 msgid "Silence plugins when the transport is stopped"
 msgstr "Приглушать плагины при остановке транспорта"
 
-#: rc_option_editor.cc:4221
+#: rc_option_editor.cc:4230
 msgid ""
 "<b>When enabled</b> plugins will be reset at transport stop. When disabled "
 "plugins will be left unchanged at transport stop.\n"
@@ -17256,30 +17288,30 @@ msgstr ""
 "\n"
 "По большей части это влияет на эффекты с «хвостом» вроде ревербераторов."
 
-#: rc_option_editor.cc:4226
+#: rc_option_editor.cc:4235
 msgid "Scan/Discover"
 msgstr "Сканирование и обнаружение"
 
-#: rc_option_editor.cc:4228 rc_option_editor.cc:4392 rc_option_editor.cc:4537
+#: rc_option_editor.cc:4237 rc_option_editor.cc:4401 rc_option_editor.cc:4546
 msgid "Scan for Plugins"
 msgstr "Просканировать плагины"
 
-#: rc_option_editor.cc:4240
+#: rc_option_editor.cc:4249
 msgid "Scan for [New] Plugins on Application Start"
 msgstr "Сканировать новые плагины при запуске программы"
 
-#: rc_option_editor.cc:4246
+#: rc_option_editor.cc:4255
 msgid ""
 "<b>When enabled</b> new plugins are searched, tested and added to the cache "
 "index on application start. When disabled new plugins will only be available "
 "after triggering a 'Scan' manually"
 msgstr ""
 
-#: rc_option_editor.cc:4250
+#: rc_option_editor.cc:4259
 msgid "Always Display Plugin Scan Progress"
 msgstr "Всегда показывать прогресс сканирования плагинов"
 
-#: rc_option_editor.cc:4256
+#: rc_option_editor.cc:4265
 msgid ""
 "<b>When enabled</b> a popup window showing plugin scan progress is displayed "
 "for indexing (cache load) and discovery (detect new plugins)"
@@ -17287,33 +17319,33 @@ msgstr ""
 "<b>Когда включено,</b> всплывающее окно показывает прогресс поиска и "
 "индексации звуковых плагинов в системе"
 
-#: rc_option_editor.cc:4260
+#: rc_option_editor.cc:4269
 msgid "Verbose Plugin Scan"
 msgstr "Подробное сканирование плагинов"
 
-#: rc_option_editor.cc:4266
+#: rc_option_editor.cc:4275
 msgid ""
 "<b>When enabled</b> additional information for every plugin is shown to the "
 "Plugin Manager Log."
 msgstr ""
 
-#: rc_option_editor.cc:4271
+#: rc_option_editor.cc:4280
 msgid "Open Plugin Manager window when missing plugins are found"
 msgstr ""
 "Открывать окно управления плагинами, когда обнаружено отсутствие плагина"
 
-#: rc_option_editor.cc:4277
+#: rc_option_editor.cc:4286
 msgid ""
 "<b>When enabled</b> the Plugin Manager is display at session load if the "
 "session contains any plugins that are missing, or plugins have been updated "
 "and require a rescan."
 msgstr ""
 
-#: rc_option_editor.cc:4281
+#: rc_option_editor.cc:4290
 msgid "Make new plugins active"
 msgstr "Делать новые плагины активными"
 
-#: rc_option_editor.cc:4287
+#: rc_option_editor.cc:4296
 msgid ""
 "<b>When enabled</b> plugins will be activated when they are added to tracks/"
 "busses.\n"
@@ -17321,11 +17353,11 @@ msgid ""
 "tracks/busses"
 msgstr ""
 
-#: rc_option_editor.cc:4291
+#: rc_option_editor.cc:4300
 msgid "Setup Sidechain ports when loading plugin with aux inputs"
 msgstr "Настраивать порты боковых цепей при загрузке плагинjd с Aux-входами"
 
-#: rc_option_editor.cc:4297
+#: rc_option_editor.cc:4306
 msgid ""
 "<b>When enabled</b> sidechain ports are created for plugins at instantiation "
 "time if a plugin has sidechain inputs. Note that the ports themselves will "
@@ -17334,56 +17366,56 @@ msgid ""
 "<b>When disabled</b> sidechain input pins will remain unconnected."
 msgstr ""
 
-#: rc_option_editor.cc:4299 rc_option_editor.cc:4300 rc_option_editor.cc:4308
-#: rc_option_editor.cc:4322 rc_option_editor.cc:4336 rc_option_editor.cc:4340
-#: rc_option_editor.cc:4341 rc_option_editor.cc:4355 rc_option_editor.cc:4359
-#: rc_option_editor.cc:4361 rc_option_editor.cc:4383
+#: rc_option_editor.cc:4308 rc_option_editor.cc:4309 rc_option_editor.cc:4317
+#: rc_option_editor.cc:4331 rc_option_editor.cc:4345 rc_option_editor.cc:4349
+#: rc_option_editor.cc:4350 rc_option_editor.cc:4364 rc_option_editor.cc:4368
+#: rc_option_editor.cc:4370 rc_option_editor.cc:4392
 msgid "Plugins/GUI"
 msgstr "Плагины/Интерфейс"
 
-#: rc_option_editor.cc:4299
+#: rc_option_editor.cc:4308
 msgid "Plugin GUI"
 msgstr "Интерфейс плагинов"
 
-#: rc_option_editor.cc:4303
+#: rc_option_editor.cc:4312
 msgid "Automatically open the plugin GUI when adding a new plugin"
 msgstr "Автоматически открывать окно плагина после его добавления"
 
-#: rc_option_editor.cc:4311
+#: rc_option_editor.cc:4320
 msgid ""
 "Automatically open instrument plugin GUI when adding a new MIDI Track/Bus"
 msgstr ""
 "Автоматически открывать интерфейс плагина-инструмента при добавлении новой "
 "MIDI-дорожки или шины"
 
-#: rc_option_editor.cc:4318
+#: rc_option_editor.cc:4327
 msgid "Show only one plugin window at a time"
 msgstr "Показывать только одно окно плагина за один раз"
 
-#: rc_option_editor.cc:4324
+#: rc_option_editor.cc:4333
 msgid ""
 "<b>When enabled</b> at most one plugin GUI window can be on-screen at a "
 "time. <b>When disabled</b>, the number of visible plugin GUI windows is "
 "unlimited"
 msgstr ""
 
-#: rc_option_editor.cc:4328
+#: rc_option_editor.cc:4337
 msgid "Closing a Plugin GUI Window"
 msgstr "При закрытии окна с интерфейсом плагина"
 
-#: rc_option_editor.cc:4332
+#: rc_option_editor.cc:4341
 msgid "only hides the window"
 msgstr "Только скрывает окно"
 
-#: rc_option_editor.cc:4333
+#: rc_option_editor.cc:4342
 msgid "destroys the GUI instance, releasing resources"
 msgstr "разрушать копию интерфейса, высвобождать ресурсы"
 
-#: rc_option_editor.cc:4334
+#: rc_option_editor.cc:4343
 msgid "only destroys VST2/3 UIs, hides others"
 msgstr "разрушать только интерфейсы VST2/3, скрывать все остальные"
 
-#: rc_option_editor.cc:4337
+#: rc_option_editor.cc:4346
 msgid ""
 "Closing a plugin window, usually only hides it. This makes is fast to open "
 "the same plugin UI again at a later time.\n"
@@ -17396,15 +17428,15 @@ msgid ""
 "issue."
 msgstr ""
 
-#: rc_option_editor.cc:4340
+#: rc_option_editor.cc:4349
 msgid "Mixer Strip Inline Display"
 msgstr "Интерфейсы, встраиваемые в каналы микшера"
 
-#: rc_option_editor.cc:4344
+#: rc_option_editor.cc:4353
 msgid "Show Plugin Inline Display on Mixer Strip by default"
 msgstr "Показывать встраиваемые интерфейсы плагинов по умолчанию"
 
-#: rc_option_editor.cc:4351
+#: rc_option_editor.cc:4360
 msgid ""
 "Don't automatically open the plugin GUI when the plugin has an inline "
 "display mode"
@@ -17412,116 +17444,116 @@ msgstr ""
 "Не открывать GUI плагина автоматически, если у плагина есть встраиваемый "
 "интерфейс"
 
-#: rc_option_editor.cc:4359
+#: rc_option_editor.cc:4368
 msgid "VST3 UI"
 msgstr "VST3 UI"
 
-#: rc_option_editor.cc:4364
+#: rc_option_editor.cc:4373
 msgid "Automatically show 'Micro Edit' tagged controls on the mixer-strip"
 msgstr ""
 "Автоматически показывать элементы управления с тегом \"Micro Edit\" в микшере"
 
-#: rc_option_editor.cc:4371
+#: rc_option_editor.cc:4380
 msgid "VST3 Knob Mode"
 msgstr "Режим энкодера VST3"
 
-#: rc_option_editor.cc:4376
+#: rc_option_editor.cc:4385
 msgid "Plugin Default"
 msgstr "Как в плагине"
 
-#: rc_option_editor.cc:4377
+#: rc_option_editor.cc:4386
 msgid "Circular with jump to clicked position (discouraged)"
 msgstr "Круговой с перескоком при щелчке (не рекомендуется)"
 
-#: rc_option_editor.cc:4378
+#: rc_option_editor.cc:4387
 msgid "Circular without jump to clicked position"
 msgstr "Круговой без перескока при щелчке"
 
-#: rc_option_editor.cc:4379
+#: rc_option_editor.cc:4388
 msgid "Linear: depending on vertical movement"
 msgstr "Линейный: зависит от вертикального движения"
 
-#: rc_option_editor.cc:4381
+#: rc_option_editor.cc:4390
 msgid ""
 "These settings apply to new VST3 plugin instances only.\n"
 "Already loaded plugins retain the previous setting."
 msgstr ""
 
-#: rc_option_editor.cc:4389 rc_option_editor.cc:4391 rc_option_editor.cc:4403
-#: rc_option_editor.cc:4415 rc_option_editor.cc:4425 rc_option_editor.cc:4435
-#: rc_option_editor.cc:4441 rc_option_editor.cc:4443 rc_option_editor.cc:4448
-#: rc_option_editor.cc:4455 rc_option_editor.cc:4465 rc_option_editor.cc:4474
-#: rc_option_editor.cc:4484 rc_option_editor.cc:4493 rc_option_editor.cc:4494
-#: rc_option_editor.cc:4499 rc_option_editor.cc:4517 rc_option_editor.cc:4520
-#: rc_option_editor.cc:4521
+#: rc_option_editor.cc:4398 rc_option_editor.cc:4400 rc_option_editor.cc:4412
+#: rc_option_editor.cc:4424 rc_option_editor.cc:4434 rc_option_editor.cc:4444
+#: rc_option_editor.cc:4450 rc_option_editor.cc:4452 rc_option_editor.cc:4457
+#: rc_option_editor.cc:4464 rc_option_editor.cc:4474 rc_option_editor.cc:4483
+#: rc_option_editor.cc:4493 rc_option_editor.cc:4502 rc_option_editor.cc:4503
+#: rc_option_editor.cc:4508 rc_option_editor.cc:4526 rc_option_editor.cc:4529
+#: rc_option_editor.cc:4530
 msgid "Plugins/VST"
 msgstr "Плагины/VST"
 
-#: rc_option_editor.cc:4399
+#: rc_option_editor.cc:4408
 msgid "Enable Mac VST2 support (requires restart or re-scan)"
 msgstr ""
 "Включить поддержку Mac VST2 (требует перезапуска программы или повторного "
 "сканирования)"
 
-#: rc_option_editor.cc:4411
+#: rc_option_editor.cc:4420
 msgid "Enable Windows VST2 support (requires restart or re-scan)"
 msgstr ""
 "Включить поддержку Windows VST2 (требует перезапуска программы или "
 "повторного сканирования)"
 
-#: rc_option_editor.cc:4421
+#: rc_option_editor.cc:4430
 msgid "Enable Linux VST2 support (requires restart or re-scan)"
 msgstr ""
 "Включить поддержку Linux VST2 (требует перезапуска программы или повторного "
 "сканирования)"
 
-#: rc_option_editor.cc:4431
+#: rc_option_editor.cc:4440
 msgid "Enable VST3 support (requires restart or re-scan)"
 msgstr ""
 "Включить поддержку VST3 (требует перезапуска программы или повторного "
 "сканирования)"
 
-#: rc_option_editor.cc:4441
+#: rc_option_editor.cc:4450
 msgid "VST 2.x"
 msgstr "VST 2.x"
 
-#: rc_option_editor.cc:4446
+#: rc_option_editor.cc:4455
 msgid "VST 2 Cache:"
 msgstr "Кэш VST 2:"
 
-#: rc_option_editor.cc:4451
+#: rc_option_editor.cc:4460
 msgid "VST 2 Ignorelist:"
 msgstr "Список игнорируемых VST2:"
 
-#: rc_option_editor.cc:4463
+#: rc_option_editor.cc:4472
 msgid "Linux VST2 Path:"
 msgstr "Путь к Linux VST2:"
 
-#: rc_option_editor.cc:4468 rc_option_editor.cc:4487
+#: rc_option_editor.cc:4477 rc_option_editor.cc:4496
 msgid "Path:"
 msgstr "Расположение:"
 
-#: rc_option_editor.cc:4482
+#: rc_option_editor.cc:4491
 msgid "Windows VST2 Path:"
 msgstr "Путь к Windows VST2:"
 
-#: rc_option_editor.cc:4493
+#: rc_option_editor.cc:4502
 msgid "VST 3"
 msgstr "VST 3"
 
-#: rc_option_editor.cc:4497
+#: rc_option_editor.cc:4506
 msgid "VST 3 Cache:"
 msgstr "Кэш VST 3:"
 
-#: rc_option_editor.cc:4502
+#: rc_option_editor.cc:4511
 msgid "VST 3 Ignorelist:"
 msgstr "Список игнорируемых VST3:"
 
-#: rc_option_editor.cc:4512
+#: rc_option_editor.cc:4521
 msgid "Additional VST3 Path:"
 msgstr "Дополнительное расположение VST3:"
 
-#: rc_option_editor.cc:4514
+#: rc_option_editor.cc:4523
 msgid ""
 "Customizing VST3 paths is discouraged. Note that default VST3 paths as per "
 "<a href=\"https://steinbergmedia.github.io/vst3_dev_portal/pages/"
@@ -17535,197 +17567,197 @@ msgstr ""
 "Locations+Format/Plugin+Locations.html\">спецификации</a>, специально "
 "указывать их не надо."
 
-#: rc_option_editor.cc:4520
+#: rc_option_editor.cc:4529
 msgid "VST2/VST3"
 msgstr "VST2/VST3"
 
-#: rc_option_editor.cc:4524
+#: rc_option_editor.cc:4533
 msgid "Conceal VST2 Plugin if matching VST3 exists"
 msgstr "Скрывать плагины VST2, когда есть аналогичные VST3"
 
-#: rc_option_editor.cc:4534 rc_option_editor.cc:4536 rc_option_editor.cc:4547
-#: rc_option_editor.cc:4549 rc_option_editor.cc:4554
+#: rc_option_editor.cc:4543 rc_option_editor.cc:4545 rc_option_editor.cc:4556
+#: rc_option_editor.cc:4558 rc_option_editor.cc:4563
 msgid "Plugins/Audio Unit"
 msgstr "Плагины/Audio Unit"
 
-#: rc_option_editor.cc:4534
+#: rc_option_editor.cc:4543
 msgid "Audio Unit"
 msgstr "Audio Unit"
 
-#: rc_option_editor.cc:4543
+#: rc_option_editor.cc:4552
 msgid "Enable Audio Unit support (requires restart or re-scan)"
 msgstr ""
 "Включить поддержку Audio Unit (нужен перезапуск или повторное сканирование)"
 
-#: rc_option_editor.cc:4552
+#: rc_option_editor.cc:4561
 msgid "AU Cache:"
 msgstr "Кэш AU:"
 
-#: rc_option_editor.cc:4557
+#: rc_option_editor.cc:4566
 msgid "AU Ignorelist:"
 msgstr "Список игнорируемых AU:"
 
-#: rc_option_editor.cc:4560
+#: rc_option_editor.cc:4569
 msgid "LV1/LV2"
 msgstr "LV1/LV2"
 
-#: rc_option_editor.cc:4564
+#: rc_option_editor.cc:4573
 msgid "Conceal LADSPA (LV1) Plugins if matching LV2 exists"
 msgstr "Скрывать плагины LADSPA (LV1), если доступны их версии в LV2"
 
-#: rc_option_editor.cc:4568
+#: rc_option_editor.cc:4577
 msgid "Instrument"
 msgstr "Виртуальные инструменты"
 
-#: rc_option_editor.cc:4572
+#: rc_option_editor.cc:4581
 msgid "Ask to replace existing instrument plugin"
 msgstr "Спрашивать о замене уже добавленного плагина виртуального инструмента"
 
-#: rc_option_editor.cc:4580
+#: rc_option_editor.cc:4589
 msgid "Interactively configure instrument plugins on insert"
 msgstr "Запрашивать параметры виртуальных инструментов на возврате"
 
-#: rc_option_editor.cc:4586
+#: rc_option_editor.cc:4595
 msgid ""
 "<b>When enabled</b> show a dialog to select instrument channel configuration "
 "before adding a multichannel plugin."
 msgstr ""
 
-#: rc_option_editor.cc:4588
+#: rc_option_editor.cc:4597
 msgid "Statistics"
 msgstr "Статистика"
 
-#: rc_option_editor.cc:4591
+#: rc_option_editor.cc:4600
 msgid "Reset Statistics"
 msgstr "Обнулить статистику"
 
-#: rc_option_editor.cc:4597
+#: rc_option_editor.cc:4606
 msgid "Plugin chart (use-count) length"
 msgstr "Позиций в чарте популярных плагинов"
 
-#: rc_option_editor.cc:4606
+#: rc_option_editor.cc:4615
 msgid "Plugin recent list length"
 msgstr "Длина списка недавних плагинов"
 
-#: rc_option_editor.cc:4620
+#: rc_option_editor.cc:4629
 msgid "Record monitoring handled by"
 msgstr "Где выполняется мониторинг записи"
 
-#: rc_option_editor.cc:4637
+#: rc_option_editor.cc:4646
 msgid "Auto Input does 'talkback'"
 msgstr "Всегда мониторить входы"
 
-#: rc_option_editor.cc:4643
+#: rc_option_editor.cc:4652
 msgid ""
 "<b>When enabled</b>, and Transport -> Auto-Input is enabled, %1 will always "
 "monitor audio inputs when transport is stopped, even if tracks aren't armed."
 msgstr ""
 
-#: rc_option_editor.cc:4650
+#: rc_option_editor.cc:4659
 msgid "Solo controls are Listen controls"
 msgstr "Управление солированием работает как управление прослушиванием"
 
-#: rc_option_editor.cc:4660
+#: rc_option_editor.cc:4669
 msgid "Exclusive solo"
 msgstr "Эксклюзивное солирование"
 
-#: rc_option_editor.cc:4668
+#: rc_option_editor.cc:4677
 msgid "Show solo muting"
 msgstr "Показывать приглушение при солировании"
 
-#: rc_option_editor.cc:4676
+#: rc_option_editor.cc:4685
 msgid "Soloing overrides muting"
 msgstr "Солирование приоритетнее приглушения"
 
-#: rc_option_editor.cc:4684
+#: rc_option_editor.cc:4693
 msgid "Solo-in-place mute cut (dB)"
 msgstr "Приглушение сигнала при солировании (dB)"
 
-#: rc_option_editor.cc:4691
+#: rc_option_editor.cc:4700
 msgid "Listen Position"
 msgstr "Положение прослушивания"
 
-#: rc_option_editor.cc:4696
+#: rc_option_editor.cc:4705
 msgid "after-fader (AFL)"
 msgstr "После фейдера (AFL)"
 
-#: rc_option_editor.cc:4697
+#: rc_option_editor.cc:4706
 msgid "pre-fader (PFL)"
 msgstr "До фейдера (PFL)"
 
-#: rc_option_editor.cc:4703
+#: rc_option_editor.cc:4712
 msgid "PFL signals come from"
 msgstr "Источник сигнала PFL"
 
-#: rc_option_editor.cc:4708
+#: rc_option_editor.cc:4717
 msgid "before pre-fader processors"
 msgstr "До послефейдерных обработчиков"
 
-#: rc_option_editor.cc:4709
+#: rc_option_editor.cc:4718
 msgid "pre-fader but after pre-fader processors"
 msgstr "До фейдера, но после предфейдерных обработчиков"
 
-#: rc_option_editor.cc:4715
+#: rc_option_editor.cc:4724
 msgid "AFL signals come from"
 msgstr "Источник сигнала AFL"
 
-#: rc_option_editor.cc:4720
+#: rc_option_editor.cc:4729
 msgid "immediately post-fader"
 msgstr "Сразу после фейдера"
 
-#: rc_option_editor.cc:4721
+#: rc_option_editor.cc:4730
 msgid "after post-fader processors (before pan)"
 msgstr "За послефейдерными обработчиками и до панорамирования"
 
-#: rc_option_editor.cc:4727
+#: rc_option_editor.cc:4736
 msgid "Master"
 msgstr "Мастер-шина"
 
-#: rc_option_editor.cc:4731
+#: rc_option_editor.cc:4740
 msgid "Enable master-bus output gain control"
 msgstr "Включить управление выходным усилением мастер-шины"
 
-#: rc_option_editor.cc:4738
+#: rc_option_editor.cc:4747
 msgid "I/O Resampler (vari-speed) quality"
 msgstr "Качество ввода-вывода ресэмплера (vari-speed)"
 
-#: rc_option_editor.cc:4743
+#: rc_option_editor.cc:4752
 msgid "Off (no vari-speed)"
 msgstr "Выключено (без vari-speed)"
 
-#: rc_option_editor.cc:4744
+#: rc_option_editor.cc:4753
 msgid "Low (16 samples latency)"
 msgstr "Низкое (задержка 16 сэмплов)"
 
-#: rc_option_editor.cc:4745
+#: rc_option_editor.cc:4754
 msgid "Moderate (32 samples latency), default"
 msgstr "Умеренное (задержка 32 сэмпла), по умолчанию"
 
-#: rc_option_editor.cc:4746
+#: rc_option_editor.cc:4755
 msgid "Medium (64 samples latency)"
 msgstr "Среднее (задержка 64 сэмпла)"
 
-#: rc_option_editor.cc:4747
+#: rc_option_editor.cc:4756
 msgid "High (96 samples latency)"
 msgstr "Высокое (задержка 96 сэмплов)"
 
-#: rc_option_editor.cc:4748
+#: rc_option_editor.cc:4757
 msgid "Very High (128 samples latency)"
 msgstr "Очень высокое (задержка 128 сэмплов)"
 
-#: rc_option_editor.cc:4749
+#: rc_option_editor.cc:4758
 msgid "Extreme (184 samples latency)"
 msgstr "Крайне высокое (задержка 184 сэмпла)"
 
-#: rc_option_editor.cc:4761
+#: rc_option_editor.cc:4770
 msgid "Custom (%1 samples latency)"
 msgstr "На заказ (задержка %1 сэмплов)"
 
-#: rc_option_editor.cc:4764
+#: rc_option_editor.cc:4773
 msgid "This setting will only take effect when the Audio Engine is restarted."
 msgstr "Изменение вступит в силу только после перезапуска звукового движка."
 
-#: rc_option_editor.cc:4765
+#: rc_option_editor.cc:4774
 msgid ""
 "To facilitate vari-speed playback/recording, audio is resampled to change "
 "pitch and speed. This introduces latency depending on the quality. For "
@@ -17738,53 +17770,53 @@ msgid ""
 "trip latency)"
 msgstr ""
 
-#: rc_option_editor.cc:4769
+#: rc_option_editor.cc:4778
 msgid "Default Track / Bus Muting Options"
 msgstr "Параметры приглушения дорожек/шин по умолчанию"
 
-#: rc_option_editor.cc:4774
+#: rc_option_editor.cc:4783
 msgid "Mute affects pre-fader sends"
 msgstr "Предфейдерные посылы"
 
-#: rc_option_editor.cc:4782
+#: rc_option_editor.cc:4791
 msgid "Mute affects post-fader sends"
 msgstr "Послефейдерные посылы"
 
-#: rc_option_editor.cc:4790
+#: rc_option_editor.cc:4799
 msgid "Mute affects control outputs"
 msgstr "Выходы мониторинга"
 
-#: rc_option_editor.cc:4798
+#: rc_option_editor.cc:4807
 msgid "Mute affects main outputs"
 msgstr "Приглушение затрагивает основные выходы"
 
-#: rc_option_editor.cc:4804
+#: rc_option_editor.cc:4813
 msgid "Send Routing"
 msgstr "Маршрутизация посылов"
 
-#: rc_option_editor.cc:4808
+#: rc_option_editor.cc:4817
 msgid "Link panners of Aux and External Sends with main panner by default"
 msgstr "По умолчанию связывать внешние посылы с основным регулятором панорамы"
 
-#: rc_option_editor.cc:4813
+#: rc_option_editor.cc:4822
 msgid "Audio Regions"
 msgstr "Звуковые области"
 
-#: rc_option_editor.cc:4818
+#: rc_option_editor.cc:4827
 msgid "Replicate missing region channels"
 msgstr "Воссоздавать отсутствующие каналы области"
 
-#: rc_option_editor.cc:4824
+#: rc_option_editor.cc:4833
 msgid "Track and Bus Connections"
 msgstr "Соединения дорожек и шин"
 
-#: rc_option_editor.cc:4828
+#: rc_option_editor.cc:4837
 msgid "Auto-connect main output (master or monitor) bus to physical ports"
 msgstr ""
 "Автоматически соединить основную шину выхода (мастер или монитор) с "
 "физическими портами"
 
-#: rc_option_editor.cc:4834
+#: rc_option_editor.cc:4843
 msgid ""
 "<b>When enabled</b> the main output bus is auto-connected to the first N "
 "physical ports. If the session has a monitor-section, the monitor-bus output "
@@ -17792,43 +17824,43 @@ msgid ""
 "is directly used for playback."
 msgstr ""
 
-#: rc_option_editor.cc:4840
+#: rc_option_editor.cc:4849
 msgid "Connect track inputs"
 msgstr "Соединять входы дорожек"
 
-#: rc_option_editor.cc:4845
+#: rc_option_editor.cc:4854
 msgid "automatically to physical inputs"
 msgstr "Автоматически с физическими входами"
 
-#: rc_option_editor.cc:4846 rc_option_editor.cc:4861
+#: rc_option_editor.cc:4855 rc_option_editor.cc:4870
 msgid "manually"
 msgstr "Вручную"
 
-#: rc_option_editor.cc:4854
+#: rc_option_editor.cc:4863
 msgid "Connect track and bus outputs"
 msgstr "Соединять выходы дорожек и шин"
 
-#: rc_option_editor.cc:4859
+#: rc_option_editor.cc:4868
 msgid "automatically to physical outputs"
 msgstr "Автоматически с физическими выходами"
 
-#: rc_option_editor.cc:4860
+#: rc_option_editor.cc:4869
 msgid "automatically to master bus"
 msgstr "Автоматически с общей шиной"
 
-#: rc_option_editor.cc:4867
+#: rc_option_editor.cc:4876
 msgid "Use 'Strict-I/O' for new tracks or busses"
 msgstr "Использовать строгий I/O для новых дорожек и шин"
 
-#: rc_option_editor.cc:4878
+#: rc_option_editor.cc:4887
 msgid "Hardware Patchbay"
 msgstr "Аппаратная коммутация"
 
-#: rc_option_editor.cc:4882
+#: rc_option_editor.cc:4891
 msgid "Restore hardware to hardware connections"
 msgstr "Восстанавливать соединения аппаратных портов"
 
-#: rc_option_editor.cc:4889
+#: rc_option_editor.cc:4898
 msgid ""
 "When enabled, external per session hardware to hardware connections are "
 "restored on session load. This applies to internal backends (ALSA, Portaudio/"
@@ -17838,11 +17870,11 @@ msgstr ""
 "сохраненные в сессии. Поддерживается только для ALSA, Portaudio/ASIO и "
 "CoreAudio."
 
-#: rc_option_editor.cc:4901
+#: rc_option_editor.cc:4910
 msgid "Allow non quarter-note pulse"
 msgstr "Допускать пульс не из четвертных нот"
 
-#: rc_option_editor.cc:4906
+#: rc_option_editor.cc:4915
 msgid ""
 "<b>When enabled</b> %1 will allow tempo to be expressed in divisions per "
 "minute\n"
@@ -17850,94 +17882,94 @@ msgid ""
 "notes per minute"
 msgstr ""
 
-#: rc_option_editor.cc:4913
+#: rc_option_editor.cc:4922
 msgid "Enable metronome only while recording"
 msgstr "Включать метроном только при записи"
 
-#: rc_option_editor.cc:4919
+#: rc_option_editor.cc:4928
 msgid ""
 "<b>When enabled</b> the metronome will remain silent if %1 is <b>not "
 "recording</b>."
 msgstr ""
 
-#: rc_option_editor.cc:4931 rc_option_editor.cc:4933 rc_option_editor.cc:4948
-#: rc_option_editor.cc:4965 rc_option_editor.cc:4981 rc_option_editor.cc:4997
-#: rc_option_editor.cc:5011 rc_option_editor.cc:5024 rc_option_editor.cc:5029
-#: rc_option_editor.cc:5047 rc_option_editor.cc:5065 rc_option_editor.cc:5083
-#: rc_option_editor.cc:5085 rc_option_editor.cc:5087 rc_option_editor.cc:5095
-#: rc_option_editor.cc:5110
+#: rc_option_editor.cc:4941 rc_option_editor.cc:4943 rc_option_editor.cc:4958
+#: rc_option_editor.cc:4975 rc_option_editor.cc:4991 rc_option_editor.cc:5007
+#: rc_option_editor.cc:5021 rc_option_editor.cc:5034 rc_option_editor.cc:5039
+#: rc_option_editor.cc:5057 rc_option_editor.cc:5075 rc_option_editor.cc:5093
+#: rc_option_editor.cc:5095 rc_option_editor.cc:5097 rc_option_editor.cc:5105
+#: rc_option_editor.cc:5120
 msgid "Preferences|Metering"
 msgstr "Замер"
 
-#: rc_option_editor.cc:4931
+#: rc_option_editor.cc:4941
 msgid "Meterbridge meters"
 msgstr "Индикаторы Meterbridge"
 
-#: rc_option_editor.cc:4938
+#: rc_option_editor.cc:4948
 msgid "Peak hold time"
 msgstr "Удерживание пика"
 
-#: rc_option_editor.cc:4944
+#: rc_option_editor.cc:4954
 msgid "short"
 msgstr "Короткое"
 
-#: rc_option_editor.cc:4945
+#: rc_option_editor.cc:4955
 msgid "medium"
 msgstr "Среднее"
 
-#: rc_option_editor.cc:4946
+#: rc_option_editor.cc:4956
 msgid "long"
 msgstr "Долгое"
 
-#: rc_option_editor.cc:4952
+#: rc_option_editor.cc:4962
 msgid "DPM fall-off"
 msgstr "Скорость спадания"
 
-#: rc_option_editor.cc:4958
+#: rc_option_editor.cc:4968
 msgid "slowest [6.6dB/sec]"
 msgstr "Самое медленное [6,6 Дб/с]"
 
-#: rc_option_editor.cc:4959
+#: rc_option_editor.cc:4969
 msgid "slow [8.6dB/sec] (BBC PPM, EBU PPM)"
 msgstr "Медленное [8,6 Дб/с] (BBC PPM, EBU PPM)"
 
-#: rc_option_editor.cc:4960
+#: rc_option_editor.cc:4970
 msgid "moderate [12.0dB/sec] (DIN)"
 msgstr "Умеренное [12 Дб/с] (DIN)"
 
-#: rc_option_editor.cc:4961
+#: rc_option_editor.cc:4971
 msgid "medium [13.3dB/sec] (EBU Digi PPM, IRT Digi PPM)"
 msgstr "Среднее [13,3 Дб/с] (EBU Digi PPM, IRT Digi PPM)"
 
-#: rc_option_editor.cc:4962
+#: rc_option_editor.cc:4972
 msgid "fast [20dB/sec]"
 msgstr "Быстрое [20 Дб/с]"
 
-#: rc_option_editor.cc:4963
+#: rc_option_editor.cc:4973
 msgid "very fast [32dB/sec]"
 msgstr "Очень быстрое [32 Дб/с]"
 
-#: rc_option_editor.cc:4969
+#: rc_option_editor.cc:4979
 msgid "Meter line-up level; 0dBu"
 msgstr "Точка выравнивания; 0dBu"
 
-#: rc_option_editor.cc:4974 rc_option_editor.cc:4990
+#: rc_option_editor.cc:4984 rc_option_editor.cc:5000
 msgid "-24dBFS (SMPTE US: 4dBu = -20dBFS)"
 msgstr "-24dBFS (SMPTE US: 4dBu = -20dBFS)"
 
-#: rc_option_editor.cc:4975 rc_option_editor.cc:4991
+#: rc_option_editor.cc:4985 rc_option_editor.cc:5001
 msgid "-20dBFS (SMPTE RP.0155)"
 msgstr "-20dBFS (SMPTE RP.0155)"
 
-#: rc_option_editor.cc:4976 rc_option_editor.cc:4992
+#: rc_option_editor.cc:4986 rc_option_editor.cc:5002
 msgid "-18dBFS (EBU, BBC)"
 msgstr "-18dBFS (EBU, BBC)"
 
-#: rc_option_editor.cc:4977 rc_option_editor.cc:4993
+#: rc_option_editor.cc:4987 rc_option_editor.cc:5003
 msgid "-15dBFS (DIN)"
 msgstr "-15dBFS (DIN)"
 
-#: rc_option_editor.cc:4979
+#: rc_option_editor.cc:4989
 msgid ""
 "Configure meter-marks and color-knee point for dBFS scale DPM, set reference "
 "level for IEC1/Nordic, IEC2 PPM and VU meter."
@@ -17945,39 +17977,39 @@ msgstr ""
 "Настройка измер. маркеров и цвета точки узла для dBFS масштабирования шкалы "
 "DPM, установка эталонного уровня для IEC1/Nordic, PPM и VU-метра."
 
-#: rc_option_editor.cc:4985
+#: rc_option_editor.cc:4995
 msgid "IEC1/DIN Meter line-up level; 0dBu"
 msgstr "Точка выравнивания IEC1/DIN; 0dBu"
 
-#: rc_option_editor.cc:4995
+#: rc_option_editor.cc:5005
 msgid "Reference level for IEC1/DIN meter."
 msgstr "Референсный уровень индикатора IEC1/DIN"
 
-#: rc_option_editor.cc:5001
+#: rc_option_editor.cc:5011
 msgid "VU Meter standard"
 msgstr "Стандарт индикатора VU"
 
-#: rc_option_editor.cc:5006
+#: rc_option_editor.cc:5016
 msgid "0VU = -2dBu (France)"
 msgstr "0VU = -2dBu (Франция)"
 
-#: rc_option_editor.cc:5007
+#: rc_option_editor.cc:5017
 msgid "0VU = 0dBu (North America, Australia)"
 msgstr "0VU = 0dBu (Северная Америка, Австралия)"
 
-#: rc_option_editor.cc:5008
+#: rc_option_editor.cc:5018
 msgid "0VU = +4dBu (standard)"
 msgstr "0VU = +4dBu (стандарт)"
 
-#: rc_option_editor.cc:5009
+#: rc_option_editor.cc:5019
 msgid "0VU = +8dBu"
 msgstr "0VU = +8dBu"
 
-#: rc_option_editor.cc:5014
+#: rc_option_editor.cc:5024
 msgid "Peak indicator threshold [dBFS]"
 msgstr "Порог индикатора пика [dBFS]"
 
-#: rc_option_editor.cc:5022
+#: rc_option_editor.cc:5032
 msgid ""
 "Specify the audio signal level in dBFS at and above which the meter-peak "
 "indicator will flash red."
@@ -17985,11 +18017,11 @@ msgstr ""
 "Укажите номинальный и пиковый уровень звукового сигнала в в dbFS, когда "
 "индикатор мигает красным цветом."
 
-#: rc_option_editor.cc:5026
+#: rc_option_editor.cc:5036
 msgid "Default Meter Types"
 msgstr "Индикаторы по умолчанию"
 
-#: rc_option_editor.cc:5027
+#: rc_option_editor.cc:5037
 msgid ""
 "These settings apply to newly created tracks and busses. For the Master bus, "
 "this will be when a new session is created."
@@ -17997,107 +18029,107 @@ msgstr ""
 "Эти параметры влияют на вновь созданные дорожки и шины. Изменение для мастер-"
 "шины вступит в силу после создания новой сессии."
 
-#: rc_option_editor.cc:5033
+#: rc_option_editor.cc:5043
 msgid "Default Meter Type for Master Bus"
 msgstr "Индикатор для мастер-шины"
 
-#: rc_option_editor.cc:5051
+#: rc_option_editor.cc:5061
 msgid "Default meter type for busses"
 msgstr "Индикатор для шин"
 
-#: rc_option_editor.cc:5069
+#: rc_option_editor.cc:5079
 msgid "Default meter type for tracks"
 msgstr "Индикатор для дорожек"
 
-#: rc_option_editor.cc:5085
+#: rc_option_editor.cc:5095
 msgid "Region Analysis"
 msgstr "Анализ области"
 
-#: rc_option_editor.cc:5090
+#: rc_option_editor.cc:5100
 msgid "Enable automatic analysis of audio"
 msgstr "Включить автоматический анализ звука"
 
-#: rc_option_editor.cc:5095
+#: rc_option_editor.cc:5105
 msgid "Realtime Analyzer"
 msgstr "Анализатор в реальном времени"
 
-#: rc_option_editor.cc:5099
+#: rc_option_editor.cc:5109
 msgid "Limit concurrent RTA spectra"
 msgstr "Число одновременных спектрограмм"
 
-#: rc_option_editor.cc:5103
+#: rc_option_editor.cc:5113
 msgid "4"
 msgstr "4"
 
-#: rc_option_editor.cc:5104
+#: rc_option_editor.cc:5114
 msgid "8"
 msgstr "8"
 
-#: rc_option_editor.cc:5105
+#: rc_option_editor.cc:5115
 msgid "12"
 msgstr "12"
 
-#: rc_option_editor.cc:5106
+#: rc_option_editor.cc:5116
 msgid "16 (fast CPUs)"
 msgstr "16 (быстрый процессор)"
 
-#: rc_option_editor.cc:5107
+#: rc_option_editor.cc:5117
 msgid "20 (very fast CPUs)"
 msgstr "20 (очень быстрый процессор)"
 
-#: rc_option_editor.cc:5108
+#: rc_option_editor.cc:5118
 msgid "No Limit"
 msgstr "Без ограничений"
 
-#: rc_option_editor.cc:5118 rc_option_editor.cc:5136 rc_option_editor.cc:5187
-#: rc_option_editor.cc:5193 rc_option_editor.cc:5195 rc_option_editor.cc:5242
-#: rc_option_editor.cc:5245 rc_option_editor.cc:5247 rc_option_editor.cc:5267
-#: rc_option_editor.cc:5279 rc_option_editor.cc:5284 rc_option_editor.cc:5296
-#: rc_option_editor.cc:5298 rc_option_editor.cc:5300 rc_option_editor.cc:5309
-#: rc_option_editor.cc:5318 rc_option_editor.cc:5332
+#: rc_option_editor.cc:5127 rc_option_editor.cc:5145 rc_option_editor.cc:5196
+#: rc_option_editor.cc:5202 rc_option_editor.cc:5204 rc_option_editor.cc:5251
+#: rc_option_editor.cc:5254 rc_option_editor.cc:5256 rc_option_editor.cc:5276
+#: rc_option_editor.cc:5288 rc_option_editor.cc:5293 rc_option_editor.cc:5305
+#: rc_option_editor.cc:5307 rc_option_editor.cc:5309 rc_option_editor.cc:5318
+#: rc_option_editor.cc:5327 rc_option_editor.cc:5341
 msgid "Performance"
 msgstr "Производительность"
 
-#: rc_option_editor.cc:5118
+#: rc_option_editor.cc:5127
 msgid "DSP CPU Utilization"
 msgstr "Использование ЦП"
 
-#: rc_option_editor.cc:5122
+#: rc_option_editor.cc:5131
 msgid "Signal processing uses"
 msgstr "При обработке используются"
 
-#: rc_option_editor.cc:5127 rc_option_editor.cc:5258
+#: rc_option_editor.cc:5136 rc_option_editor.cc:5267
 msgid "all but one processor"
 msgstr "Все процессоры кроме одного"
 
-#: rc_option_editor.cc:5128 rc_option_editor.cc:5259
+#: rc_option_editor.cc:5137 rc_option_editor.cc:5268
 msgid "all available processors"
 msgstr "Все доступные процессоры"
 
-#: rc_option_editor.cc:5131 rc_option_editor.cc:5262
+#: rc_option_editor.cc:5140 rc_option_editor.cc:5271
 msgid "%1 processor"
 msgid_plural "%1 processors"
 msgstr[0] "%1 процессор"
 msgstr[1] "%1 процессора"
 msgstr[2] "%1 процессоров"
 
-#: rc_option_editor.cc:5134 rc_option_editor.cc:5265
+#: rc_option_editor.cc:5143 rc_option_editor.cc:5274
 msgid "This setting will only take effect when %1 is restarted."
 msgstr "Это изменение вступит в силу при следующем запуске %1."
 
-#: rc_option_editor.cc:5144
+#: rc_option_editor.cc:5153
 msgid "Power Management, CPU DMA latency"
 msgstr "Управление питание, задержка CPU DMA"
 
-#: rc_option_editor.cc:5175
+#: rc_option_editor.cc:5184
 msgid "Lowest (prevent CPU sleep states)"
 msgstr ""
 
-#: rc_option_editor.cc:5178
+#: rc_option_editor.cc:5187
 msgid "%1 usec"
 msgstr "%1 мкс"
 
-#: rc_option_editor.cc:5181
+#: rc_option_editor.cc:5190
 msgid ""
 "This setting sets the maximum tolerable CPU DMA latency. This prevents the "
 "CPU from entering power-save states which can be beneficial for reliable low "
@@ -18107,114 +18139,114 @@ msgstr ""
 "Это предотвращает переход процессора в состояние энергосбережения и может "
 "быть полезно для стабильно низкой задержки."
 
-#: rc_option_editor.cc:5184
+#: rc_option_editor.cc:5193
 msgid "This setting requires write access to `/dev/cpu_dma_latency'."
 msgstr ""
 "Для работы этой настройки нужны права на запись в `/dev/cpu_dma_latency'."
 
-#: rc_option_editor.cc:5193
+#: rc_option_editor.cc:5202
 msgid "CPU/FPU Denormals"
 msgstr "Денормализованные числа CPU/FPU"
 
-#: rc_option_editor.cc:5198
+#: rc_option_editor.cc:5207
 msgid "Use DC bias to protect against denormals"
 msgstr "Использовать смещение для защиты от денормировки"
 
-#: rc_option_editor.cc:5205
+#: rc_option_editor.cc:5214
 msgid "Processor handling"
 msgstr "Что делать с обработчиками"
 
-#: rc_option_editor.cc:5211
+#: rc_option_editor.cc:5220
 msgid "no processor handling"
 msgstr "Ничего не делать"
 
-#: rc_option_editor.cc:5217
+#: rc_option_editor.cc:5226
 msgid "use FlushToZero"
 msgstr "Использовать FlushToZero"
 
-#: rc_option_editor.cc:5224
+#: rc_option_editor.cc:5233
 msgid "use DenormalsAreZero"
 msgstr "Использовать DenormalsAreZero"
 
-#: rc_option_editor.cc:5231
+#: rc_option_editor.cc:5240
 msgid "use FlushToZero and DenormalsAreZero"
 msgstr "Использовать FlushToZero и DenormalsAreZero"
 
-#: rc_option_editor.cc:5240
+#: rc_option_editor.cc:5249
 msgid "Changes may not be effective until audio-engine restart."
 msgstr "Изменения могут не вступить в силу до перезапуска звукового движка."
 
-#: rc_option_editor.cc:5245
+#: rc_option_editor.cc:5254
 msgid "Disk I/O Buffering"
 msgstr "Буферизация чтения/записи диска"
 
-#: rc_option_editor.cc:5252
+#: rc_option_editor.cc:5261
 msgid "Disk I/O threads"
 msgstr "Потоки ввода-вывода с диска"
 
-#: rc_option_editor.cc:5257
+#: rc_option_editor.cc:5266
 msgid "all but two processor"
 msgstr "Все кроме двух процессоров"
 
-#: rc_option_editor.cc:5272
+#: rc_option_editor.cc:5281
 msgid "Disk I/O thread scheduling policy"
 msgstr "Как планировать потоки ввода-вывода с диска"
 
-#: rc_option_editor.cc:5276
+#: rc_option_editor.cc:5285
 msgid "No priority"
 msgstr "Без приоритета"
 
-#: rc_option_editor.cc:5277
+#: rc_option_editor.cc:5286
 msgid "Realtime (FIFO)"
 msgstr "В реальном времени (FIFO)"
 
-#: rc_option_editor.cc:5278
+#: rc_option_editor.cc:5287
 msgid "Realtime (Round Robin)"
 msgstr "В реальном времени (циклическим перебором)"
 
-#: rc_option_editor.cc:5284
+#: rc_option_editor.cc:5293
 msgid "Memory Usage"
 msgstr "Использование памяти"
 
-#: rc_option_editor.cc:5287
+#: rc_option_editor.cc:5296
 msgid "Waveform image cache size (megabytes)"
 msgstr "Размер кэша для графики волновой формы (МБ)"
 
-#: rc_option_editor.cc:5295
+#: rc_option_editor.cc:5304
 msgid ""
 "Increasing the cache size uses more memory to store waveform images, which "
 "can improve graphical performance."
 msgstr ""
 
-#: rc_option_editor.cc:5303
+#: rc_option_editor.cc:5312
 msgid "Thinning factor (larger value => less data)"
 msgstr "Фактор разведения (большее значение => меньше данных)"
 
-#: rc_option_editor.cc:5312
+#: rc_option_editor.cc:5321
 msgid "Automation sampling interval (milliseconds)"
 msgstr "Интервал сэмплирования для автоматизации (мс)"
 
-#: rc_option_editor.cc:5318
+#: rc_option_editor.cc:5327
 msgid "Automatables"
 msgstr "Автоматизируемые параметры"
 
-#: rc_option_editor.cc:5322
+#: rc_option_editor.cc:5331
 msgid "Limit automatable parameters per plugin"
 msgstr "Ограничить число автоматизируемых параметров на плагин "
 
-#: rc_option_editor.cc:5329
+#: rc_option_editor.cc:5338
 msgid "256 parameters"
 msgstr "256 параметров"
 
-#: rc_option_editor.cc:5330
+#: rc_option_editor.cc:5339
 msgid "512 parameters"
 msgstr "512 параметров"
 
-#: rc_option_editor.cc:5331
+#: rc_option_editor.cc:5340
 msgid "999 parameters"
 msgstr "999 параметров"
 
-#: rc_option_editor.cc:5334
+#: rc_option_editor.cc:5343
 msgid ""
 "Some Plugins expose an unreasonable amount of control-inputs. This option "
 "limits the number of parameters that are listed as automatable without "
@@ -18227,20 +18259,20 @@ msgid ""
 "session-reload. Already automated parameters are retained."
 msgstr ""
 
-#: rc_option_editor.cc:5337 rc_option_editor.cc:5338
+#: rc_option_editor.cc:5346 rc_option_editor.cc:5347
 msgid "Video"
 msgstr "Видео"
 
-#: rc_option_editor.cc:5337
+#: rc_option_editor.cc:5346
 msgid "Video Server"
 msgstr "Видеосервер"
 
-#: rc_option_editor.cc:5342 rc_option_editor.cc:5349 rc_option_editor.cc:5350
-#: rc_option_editor.cc:5353 rc_option_editor.cc:5355 rc_option_editor.cc:5362
+#: rc_option_editor.cc:5351 rc_option_editor.cc:5358 rc_option_editor.cc:5359
+#: rc_option_editor.cc:5362 rc_option_editor.cc:5364 rc_option_editor.cc:5371
 msgid "Triggering"
 msgstr "Триггеры"
 
-#: rc_option_editor.cc:5346
+#: rc_option_editor.cc:5355
 msgid ""
 "If set, this identifies the input MIDI port that will be automatically "
 "connected to trigger boxes.\n"
@@ -18251,19 +18283,19 @@ msgid ""
 "typical keyboard)"
 msgstr ""
 
-#: rc_option_editor.cc:5351
+#: rc_option_editor.cc:5360
 msgid "Clear all custom trigger MIDI bindings"
 msgstr "Стереть все настроенные MIDI-привязки к триггерам"
 
-#: rc_option_editor.cc:5353
+#: rc_option_editor.cc:5362
 msgid "Clip Library"
 msgstr "Библиотека клипов"
 
-#: rc_option_editor.cc:5357
+#: rc_option_editor.cc:5366
 msgid "User writable Clip Library:"
 msgstr "Пользовательская библиотека клипов:"
 
-#: rc_option_editor.cc:5363
+#: rc_option_editor.cc:5372
 msgid "Reset Clip Library Dir"
 msgstr "Вернуть исходное расположение библиотеки"
 
@@ -18683,7 +18715,7 @@ msgstr ""
 msgid "Operation"
 msgstr "Действие"
 
-#: rhythm_ferret.cc:312 sfdb_ui.cc:2183 timectl_gui.cc:217
+#: rhythm_ferret.cc:312 sfdb_ui.cc:2182 timectl_gui.cc:217
 msgid "programming error: %1 (%2)"
 msgstr "Ошибка в программе: %1 (%2)"
 
@@ -18831,7 +18863,7 @@ msgstr "Г"
 msgid "RTAV|P"
 msgstr "П"
 
-#: route_time_axis.cc:116 vca_time_axis.cc:76
+#: route_time_axis.cc:116 vca_time_axis.cc:77
 msgid "RTAV|A"
 msgstr "А"
 
@@ -18855,11 +18887,11 @@ msgstr ""
 msgid "%1 (Inactive, right click to activate)"
 msgstr ""
 
-#: route_time_axis.cc:563 vca_time_axis.cc:485
+#: route_time_axis.cc:563 vca_time_axis.cc:495
 msgid "Show Existing Automation"
 msgstr "Показать существующую автоматизацию"
 
-#: route_time_axis.cc:566 vca_time_axis.cc:488
+#: route_time_axis.cc:566 vca_time_axis.cc:498
 msgid "Hide All Automation"
 msgstr "Скрыть всю автоматизацию"
 
@@ -18867,11 +18899,11 @@ msgstr "Скрыть всю автоматизацию"
 msgid "Processor automation"
 msgstr "Автоматизация обработчика"
 
-#: route_time_axis.cc:584 vca_time_axis.cc:492
+#: route_time_axis.cc:584 vca_time_axis.cc:502
 msgid "Fader"
 msgstr "Фейдер"
 
-#: route_time_axis.cc:593 vca_time_axis.cc:500
+#: route_time_axis.cc:593 vca_time_axis.cc:510
 msgid "Gain|Trim"
 msgstr ""
 
@@ -18960,11 +18992,11 @@ msgstr "Ошибка в программе: "
 msgid "Parameters %1 - %2"
 msgstr "Параметры %1 - %2"
 
-#: route_time_axis.cc:2459 vca_master_strip.cc:235 vca_time_axis.cc:274
+#: route_time_axis.cc:2459 vca_master_strip.cc:235 vca_time_axis.cc:275
 msgid "After-fade listen (AFL)"
 msgstr "Прослушивание после фейдера (AFL)"
 
-#: route_time_axis.cc:2463 vca_master_strip.cc:239 vca_time_axis.cc:278
+#: route_time_axis.cc:2463 vca_master_strip.cc:239 vca_time_axis.cc:279
 msgid "Pre-fade listen (PFL)"
 msgstr "Прослушивание до фейдера (PFL)"
 
@@ -20265,19 +20297,19 @@ msgstr "Мажор"
 msgid "Scale Editor"
 msgstr "Редактор гаммы"
 
-#: sfdb_ui.cc:105 sfdb_ui.cc:1985
+#: sfdb_ui.cc:105 sfdb_ui.cc:1980
 msgid "by track number"
 msgstr "По номеру дорожки"
 
-#: sfdb_ui.cc:107 sfdb_ui.cc:1986
+#: sfdb_ui.cc:107 sfdb_ui.cc:1981
 msgid "by track name"
 msgstr "По названию дорожки"
 
-#: sfdb_ui.cc:109 sfdb_ui.cc:1987
+#: sfdb_ui.cc:109 sfdb_ui.cc:1982
 msgid "by file and track name"
 msgstr ""
 
-#: sfdb_ui.cc:111 sfdb_ui.cc:1988
+#: sfdb_ui.cc:111 sfdb_ui.cc:1983
 msgid "by instrument name"
 msgstr "По названию инструмента"
 
@@ -20449,7 +20481,7 @@ msgstr "ID"
 msgid "Filename"
 msgstr "Имя файла"
 
-#: sfdb_ui.cc:840 time_fx_dialog.cc:152
+#: sfdb_ui.cc:840 time_fx_dialog.cc:160
 msgid "Duration"
 msgstr "Длительность"
 
@@ -20496,35 +20528,35 @@ msgstr "ГБ"
 msgid "Failed to retrieve XML for file"
 msgstr "Не удалось получить XML для файла"
 
-#: sfdb_ui.cc:1675 sfdb_ui.cc:1993 sfdb_ui.cc:2028 sfdb_ui.cc:2046
+#: sfdb_ui.cc:1671 sfdb_ui.cc:1988 sfdb_ui.cc:2027 sfdb_ui.cc:2045
 msgid "one track per file"
 msgstr "Одна дорожка на файл"
 
-#: sfdb_ui.cc:1678 sfdb_ui.cc:2029 sfdb_ui.cc:2047
+#: sfdb_ui.cc:1674 sfdb_ui.cc:2028 sfdb_ui.cc:2046
 msgid "one track per channel"
 msgstr "Одна дорожка на канал"
 
-#: sfdb_ui.cc:1685 sfdb_ui.cc:2031 sfdb_ui.cc:2048
+#: sfdb_ui.cc:1681 sfdb_ui.cc:2030 sfdb_ui.cc:2047
 msgid "sequence files"
 msgstr "Файлы последовательности"
 
-#: sfdb_ui.cc:1687 sfdb_ui.cc:2030
+#: sfdb_ui.cc:1683 sfdb_ui.cc:2029
 msgid "all files in one track"
 msgstr "Все файлы в одну дорожку"
 
-#: sfdb_ui.cc:1693 sfdb_ui.cc:2033
+#: sfdb_ui.cc:1689 sfdb_ui.cc:2032
 msgid "one region per file"
 msgstr "Одна область на файл"
 
-#: sfdb_ui.cc:1696 sfdb_ui.cc:2034
+#: sfdb_ui.cc:1692 sfdb_ui.cc:2033
 msgid "one region per channel"
 msgstr "Одна область на канал"
 
-#: sfdb_ui.cc:1701 sfdb_ui.cc:2035 sfdb_ui.cc:2049
+#: sfdb_ui.cc:1697 sfdb_ui.cc:2034 sfdb_ui.cc:2048
 msgid "all files in one region"
 msgstr "Все файлы в одной области"
 
-#: sfdb_ui.cc:1754
+#: sfdb_ui.cc:1749
 msgid ""
 "One or more of the selected files\n"
 "cannot be used by %1"
@@ -20532,91 +20564,99 @@ msgstr ""
 "Один или более выбранных файлов\n"
 "не могут быть использованы в %1"
 
-#: sfdb_ui.cc:1895
-msgid "Use files temporarily"
-msgstr ""
-
-#: sfdb_ui.cc:1896
-msgid "Copy audio files to session"
-msgstr "Скопировать звуковые файлы в сессию"
-
-#: sfdb_ui.cc:1897
+#: sfdb_ui.cc:1889
 msgid "Use MIDI Tempo Map"
 msgstr "Использовать карту темпа MIDI-файла"
 
-#: sfdb_ui.cc:1898
+#: sfdb_ui.cc:1890
 msgid "Import MIDI markers"
 msgstr "Импортировать MIDI-маркеры"
 
-#: sfdb_ui.cc:1913 sfdb_ui.cc:2103
+#: sfdb_ui.cc:1905 sfdb_ui.cc:2102
 msgid "file timestamp"
 msgstr "По отметке времени файла"
 
-#: sfdb_ui.cc:1914 sfdb_ui.cc:2105
+#: sfdb_ui.cc:1906 sfdb_ui.cc:2104
 msgid "edit point"
 msgstr "По точке правки"
 
-#: sfdb_ui.cc:1915 sfdb_ui.cc:2107
+#: sfdb_ui.cc:1907 sfdb_ui.cc:2106
 msgid "playhead"
 msgstr "По указателю воспр."
 
-#: sfdb_ui.cc:1916
+#: sfdb_ui.cc:1908
 msgid "session start"
 msgstr "В начало сессии"
 
-#: sfdb_ui.cc:1925
+#: sfdb_ui.cc:1917
 msgid "<b>Add files:</b>"
 msgstr "<b>Добавить файлы:</b>"
 
-#: sfdb_ui.cc:1931
+#: sfdb_ui.cc:1923
 msgid "<b>Insert at:</b>"
 msgstr "<b>Куда вставить:</b>"
 
-#: sfdb_ui.cc:1937
+#: sfdb_ui.cc:1929
 msgid "<b>Mapping:</b>"
 msgstr "<b>Распределение:</b>"
 
-#: sfdb_ui.cc:1943
+#: sfdb_ui.cc:1935
 msgid "<b>Sort order:</b>"
 msgstr "<b>Порядок сортировки:</b>"
 
-#: sfdb_ui.cc:1956
+#: sfdb_ui.cc:1948
 msgid "<b>MIDI Instrument:</b>"
 msgstr "<b>MIDI-инструмент:</b>"
 
-#: sfdb_ui.cc:1962
+#: sfdb_ui.cc:1954
 msgid "<b>MIDI Track Names:</b>"
 msgstr "<b>Названия MIDI-дорожек:</b>"
 
-#: sfdb_ui.cc:1976
+#: sfdb_ui.cc:1968
 msgid "<b>Audio conversion quality:</b>"
 msgstr "<b>Качество конвертирования аудио:</b>"
 
-#: sfdb_ui.cc:1999 sfdb_ui.cc:2119
+#: sfdb_ui.cc:1974
+msgid "<b>File Import:</b>"
+msgstr ""
+
+#: sfdb_ui.cc:1994 sfdb_ui.cc:2269
+msgid "Copy to Session"
+msgstr ""
+
+#: sfdb_ui.cc:1995
+msgid "External Reference"
+msgstr ""
+
+#: sfdb_ui.cc:1996 sfdb_ui.cc:2270
+msgid "Temporary Reference"
+msgstr ""
+
+#: sfdb_ui.cc:2001 sfdb_ui.cc:2118
 msgid "Best"
 msgstr "Наилучшее"
 
-#: sfdb_ui.cc:2001 sfdb_ui.cc:2123
+#: sfdb_ui.cc:2003 sfdb_ui.cc:2122
 msgid "Quick"
 msgstr "Быстрое"
 
-#: sfdb_ui.cc:2003
+#: sfdb_ui.cc:2005
 msgid "Fastest"
 msgstr "Быстрее всего"
 
-#: sfdb_ui.cc:2011 sfdb_ui.cc:2078
+#: sfdb_ui.cc:2013 sfdb_ui.cc:2077
 msgid "by file name"
 msgstr "По имени файла"
 
-#: sfdb_ui.cc:2012 sfdb_ui.cc:2080
+#: sfdb_ui.cc:2014 sfdb_ui.cc:2079
 msgid "by modification time"
 msgstr "По дате изменения"
 
-#: sfdb_ui.cc:2013 sfdb_ui.cc:2082
+#: sfdb_ui.cc:2015 sfdb_ui.cc:2081
 msgid "by selection order"
 msgstr "По порядку сортировки"
 
-#: sfdb_ui.cc:2085
+#: sfdb_ui.cc:2084
 msgid "programming error: unknown import sort string %1"
 msgstr "Ошибка в коде: неизвестная строка сортировки %1"
 
@@ -20632,7 +20672,7 @@ msgstr ""
 msgid "LogestShuttle|> +00 st"
 msgstr ""
 
-#: shuttle_control.cc:137 time_fx_dialog.cc:166
+#: shuttle_control.cc:137 time_fx_dialog.cc:174
 msgid "Percent"
 msgstr "Проценты"
 
@@ -21760,63 +21800,71 @@ msgstr "Имя дорожки/шины (двойной клик для реда�
 msgid "This track is inactive. (right-click to activate)"
 msgstr "Эта дорожка неактивна (щелкните правой клавишей мыши для активации)."
 
-#: time_fx_dialog.cc:60
+#: time_fx_dialog.cc:62
 msgid "Contents"
 msgstr "Содержимое"
 
-#: time_fx_dialog.cc:61
+#: time_fx_dialog.cc:63
 msgid "Quick but Ugly"
 msgstr "Быстро и грубо"
 
-#: time_fx_dialog.cc:62
+#: time_fx_dialog.cc:64
 msgid "Skip Anti-aliasing"
 msgstr "Без фильтрации"
 
-#: time_fx_dialog.cc:63
+#: time_fx_dialog.cc:65
 msgid "Minimize time distortion"
 msgstr "Минимизировать искажения"
 
-#: time_fx_dialog.cc:64
+#: time_fx_dialog.cc:66
 msgid "Preserve Formants"
 msgstr "Сохранить форманты"
 
-#: time_fx_dialog.cc:83
+#: time_fx_dialog.cc:91
 msgid "TimeFXDialog"
 msgstr "TimeFXDialog"
 
-#: time_fx_dialog.cc:86
+#: time_fx_dialog.cc:94
 msgid "Pitch Shift Audio"
 msgstr "Смена высоты тона"
 
-#: time_fx_dialog.cc:88
+#: time_fx_dialog.cc:96
 msgid "Time Stretch Audio"
 msgstr "Растягивание во времени"
 
-#: time_fx_dialog.cc:113 transpose_dialog.cc:41
+#: time_fx_dialog.cc:121 transpose_dialog.cc:41
 msgid "Octaves:"
 msgstr "Октавы:"
 
-#: time_fx_dialog.cc:118 transpose_dialog.cc:46 varispeed_dialog.cc:47
+#: time_fx_dialog.cc:126 transpose_dialog.cc:46 varispeed_dialog.cc:47
 msgid "Semitones:"
 msgstr "Полутона:"
 
-#: time_fx_dialog.cc:123 varispeed_dialog.cc:52
+#: time_fx_dialog.cc:131 varispeed_dialog.cc:52
 msgid "Cents:"
 msgstr "Сотые:"
 
-#: time_fx_dialog.cc:131
+#: time_fx_dialog.cc:139
 msgid "Time|Shift"
 msgstr "Сдвиг"
 
-#: time_fx_dialog.cc:186 time_fx_dialog.cc:190
+#: time_fx_dialog.cc:184
+msgid "Source BPM:"
+msgstr ""
+
+#: time_fx_dialog.cc:189
+msgid "Target BPM:"
+msgstr ""
+
+#: time_fx_dialog.cc:211 time_fx_dialog.cc:215
 msgid "TimeFXButton"
 msgstr "TimeFXButton"
 
-#: time_fx_dialog.cc:193
+#: time_fx_dialog.cc:218
 msgid "Stretch/Shrink"
 msgstr "Изменить"
 
-#: time_fx_dialog.cc:205
+#: time_fx_dialog.cc:230
 msgid "<b>Progress</b>"
 msgstr "<b>Прогресс</b>"
 
@@ -22287,81 +22335,81 @@ msgid ""
 "Right-click to select Launch Options for this clip"
 msgstr ""
 
-#: ui_config.cc:260 ui_config.cc:453
+#: ui_config.cc:263 ui_config.cc:456
 msgid "Loading default ui configuration file %1"
 msgstr "Загрузка файла конфигурации UI по умолчанию %1"
 
-#: ui_config.cc:263 ui_config.cc:456
+#: ui_config.cc:266 ui_config.cc:459
 msgid "cannot read default ui configuration file \"%1\""
 msgstr "Невозможно прочитать основной файл конфигурации интерфейса \"%1\""
 
-#: ui_config.cc:266 ui_config.cc:461
+#: ui_config.cc:269 ui_config.cc:464
 msgid "default ui configuration file \"%1\" not loaded successfully."
 msgstr "Основной файл конфигурации интерфейса \"%1\" не был успешно загружен"
 
-#: ui_config.cc:274
+#: ui_config.cc:277
 msgid "Could not find default UI configuration file %1"
 msgstr "Не удалось найти конфигурационный файл %1 для интерфейса"
 
-#: ui_config.cc:326
+#: ui_config.cc:329
 msgid "Loading color file %1"
 msgstr "Загружается файл %1 с описанием цветовой схемы"
 
-#: ui_config.cc:329
+#: ui_config.cc:332
 msgid "cannot read color file \"%1\""
 msgstr "Невозможно прочитать файл %1 с описанием цветовой схемы"
 
-#: ui_config.cc:334
+#: ui_config.cc:337
 msgid "color file \"%1\" not loaded successfully."
 msgstr "Файл %1 с описанием цветовой схемы не был успешно загружен."
 
-#: ui_config.cc:387
+#: ui_config.cc:390
 msgid "no theme file was found; colors will be odd"
 msgstr ""
 
-#: ui_config.cc:435 ui_config.cc:528
+#: ui_config.cc:438 ui_config.cc:531
 msgid "Color file %1 not saved"
 msgstr "Файл %1 с описанием цветовой схемы не сохранён"
 
-#: ui_config.cc:470
+#: ui_config.cc:473
 msgid "Loading user ui configuration file %1"
 msgstr "Загрузка файла пользовательской конфигурации UI %1"
 
-#: ui_config.cc:473
+#: ui_config.cc:476
 msgid "cannot read ui configuration file \"%1\""
 msgstr "Невозможно прочитать файл конфигурации UI \"%1\""
 
-#: ui_config.cc:478
+#: ui_config.cc:481
 msgid "user ui configuration file \"%1\" not loaded successfully."
 msgstr "Конфигурация UI интерфейса файлa \"%1\" не загружена успешно."
 
-#: ui_config.cc:486
+#: ui_config.cc:489
 msgid "could not find any ui configuration file, canvas will look broken."
 msgstr "Невозможно найти файл конфигурации UI, это будет выглядеть сломаным."
 
-#: ui_config.cc:507
+#: ui_config.cc:510
 msgid "Config file %1 not saved"
 msgstr "Конфигурационный файл %1 не сохранён"
 
-#: ui_config.cc:509 ui_config.cc:517
+#: ui_config.cc:512 ui_config.cc:520
 msgid "Could not remove temporary ui-config file \"%1\" (%2)"
 msgstr ""
 
-#: ui_config.cc:515
+#: ui_config.cc:518
 msgid "could not rename temporary ui-config file %1 to %2 (%3)"
 msgstr ""
 
-#: ui_config.cc:758
+#: ui_config.cc:761
 msgid "Color %1 not found"
 msgstr "Цвет %1 не обнаружен"
 
-#: ui_config.cc:835
+#: ui_config.cc:838
 msgid "Unable to find UI style file %1 in search path %2. %3 will look strange"
 msgstr ""
 "Не удается найти файл стилей пользовательского интерфейса %1 в пути поиска "
 "%2. % 3 будет выглядеть странно"
 
-#: ui_config.cc:841
+#: ui_config.cc:844
 msgid "Loading ui configuration file %1"
 msgstr "Загрузка файла настройки пользовательского интерфейса %1"
 
@@ -22404,7 +22452,7 @@ msgstr ""
 msgid "Percentage:"
 msgstr "В процентах:"
 
-#: vca_master_strip.cc:85 vca_time_axis.cc:59
+#: vca_master_strip.cc:85 vca_time_axis.cc:60
 msgid "Solo assigned channels"
 msgstr ""
 
@@ -22412,7 +22460,7 @@ msgstr ""
 msgid "M"
 msgstr "М"
 
-#: vca_master_strip.cc:90 vca_time_axis.cc:65
+#: vca_master_strip.cc:90 vca_time_axis.cc:66
 msgid "Mute assigned channels"
 msgstr ""
 
@@ -22565,15 +22613,31 @@ msgstr "Индекс видеосервера"
 msgid " %1 fps"
 msgstr " %1 к/с"
 
-#: vca_time_axis.cc:70
+#: vca_time_axis.cc:71
 msgid "VCA|D"
 msgstr ""
 
-#: vca_time_axis.cc:71
+#: vca_time_axis.cc:72
 msgid "Unassign all channels"
 msgstr "Отсоединить все каналы"
 
-#: vca_time_axis.cc:464
+#: vca_time_axis.cc:335
+msgid ""
+"Are you sure you want to\n"
+"disassociate this VCA?"
+msgstr ""
+
+#: vca_time_axis.cc:336
+msgid "Drop VCA Assignment"
+msgstr ""
+
+#: vca_time_axis.cc:337
+msgid ""
+"Removing the VCA assignment will apply any VCA fader and mute automation to "
+"the currently assigned tracks and busses."
+msgstr ""
+
+#: vca_time_axis.cc:474
 msgid "Drop All Assigned Channels"
 msgstr "Сбросить все назначенные каналы"
 
@@ -23057,6 +23121,14 @@ msgstr ""
 #: export_video_dialog.cc:815
 msgid "Input Video File"
 msgstr "Исходный видеофайл"
+
+#~ msgid "Use intermediate image-surface to render canvas (requires restart)"
+#~ msgstr ""
+#~ "Использовать промежуточное растровое представление для отрисовки холста "
+#~ "(нужен перезапуск)"
+
+#~ msgid "Copy audio files to session"
+#~ msgstr "Скопировать звуковые файлы в сессию"
 
 #~ msgid "start point trim"
 #~ msgstr "начальная точка обрезки"

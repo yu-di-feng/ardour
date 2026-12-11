@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2015-11-06 11:59+0100\n"
+"POT-Creation-Date: 2026-12-11 22:06+0800\n"
 "PO-Revision-Date: 2020-04-18 13:21+0200\n"
 "Last-Translator: Nils Philippsen <nils@tiptoe.de>\n"
 "Language-Team: \n"
@@ -15,18 +15,18 @@ msgstr ""
 
 # Intentionally left untranslated.
 #. (itstool) path: component/name
-#: /home/nils/src/ardour/gtk2_ardour/ardour.appdata.xml.in.in:6
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:6
 msgid "Ardour"
 msgstr ""
 
 # Intentionally left untranslated.
 #. (itstool) path: component/summary
-#: /home/nils/src/ardour/gtk2_ardour/ardour.appdata.xml.in.in:8
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:10
 msgid "Digital Audio Workstation"
 msgstr ""
 
 #. (itstool) path: description/p
-#: /home/nils/src/ardour/gtk2_ardour/ardour.appdata.xml.in.in:10
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:12
 msgid ""
 "Ardour is a multi-channel digital audio workstation, allowing you to record, "
 "edit, mix and master audio and MIDI projects."
@@ -36,7 +36,7 @@ msgstr ""
 "zu mastern."
 
 #. (itstool) path: description/p
-#: /home/nils/src/ardour/gtk2_ardour/ardour.appdata.xml.in.in:14
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:16
 msgid ""
 "It is targeted at audio engineers, musicians, soundtrack editors and "
 "composers."
@@ -45,7 +45,7 @@ msgstr ""
 "Komponisten gedacht."
 
 #. (itstool) path: screenshot/caption
-#: /home/nils/src/ardour/gtk2_ardour/ardour.appdata.xml.in.in:23
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:27
 msgid ""
 "The Editor window where you can arrange audio and MIDI data along a timeline"
 msgstr ""
@@ -53,6 +53,6 @@ msgstr ""
 "anordnen können"
 
 #. (itstool) path: screenshot/caption
-#: /home/nils/src/ardour/gtk2_ardour/ardour.appdata.xml.in.in:27
+#: /Users/yuli/Projects/Ardour/ardour/gtk2_ardour/ardour.appdata.xml.in.in:31
 msgid "The Mixer window which includes channel strips for each track and bus"
 msgstr "Das Mixerfenster, das die Kanalzüge für alle Spuren und Busse enthält"
