@@ -1,4 +1,4 @@
-# Ardour 9.11.61 macOS arm64 定制构建
+# Ardour 9.11.61 macOS arm64 Custom Build (Simplified Chinese UI)
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 `9.11-61-ge280ac1606`，面向 macOS arm64，包含完整的简体中文界面翻译。
 
