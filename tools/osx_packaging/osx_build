@@ -1114,7 +1114,7 @@ mkdir -p "$MNTPATH"
 
 TMPDMG="${TMPDMG}.dmg"
 
-trap "rm -rf $MNTPATH $TMPDMG $ICNSTMP" EXIT
+trap 'hdiutil detach $DiskDevice -force 2>/dev/null; rm -rf $MNTPATH $TMPDMG $ICNSTMP' EXIT
 
 hdiutil create -megabytes $DMGMEGABYTES -fs HFS+ -volname "${VOLNAME}" "$TMPDMG"
 DiskDevice=$(hdid -nomount "$TMPDMG" | grep Apple_HFS | cut -f 1 -d ' ')
@@ -1123,6 +1123,7 @@ mount -t hfs -o nobrowse "${DiskDevice}" "${MNTPATH}"
 cp -r ${PRODUCT_PKG_DIR}/* "${MNTPATH}" || exit
 mkdir "${MNTPATH}/.background"
 cp ${DMGBACKGROUND}.png "${MNTPATH}/.background/dmgbg.png"
+touch "${MNTPATH}/.metadata_never_index"
 
 echo "setting DMG background ..."
 
