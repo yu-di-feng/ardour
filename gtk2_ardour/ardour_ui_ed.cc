@@ -309,7 +309,15 @@ ARDOUR_UI::install_actions ()
 
 	act = ActionManager::register_action (main_actions, X_("PrintKeyBindings"), _("Print Keyboard Shortcuts"),  sigc::ptr_fun (&KeyEditor::print));
 
-	ActionManager::register_action (main_actions, X_("shortcut-reference"), S_("Help|Shortcut Reference"), sigc::hide_return (sigc::mem_fun (*this, &ARDOUR_UI::create_key_editor)));
+	ActionManager::register_action (main_actions, X_("shortcut-reference"), S_("Help|Shortcut Reference"), []() {
+		Glib::RefPtr<Gtk::Action> act = ActionManager::get_action (X_("Window/toggle-key-editor"));
+		if (act) {
+			Glib::RefPtr<Gtk::ToggleAction> tact = Glib::RefPtr<Gtk::ToggleAction>::cast_dynamic (act);
+			if (tact && !tact->get_active ()) {
+				tact->set_active (true);
+			}
+		}
+	});
 
 	ActionManager::write_sensitive_actions.push_back (act);
 	ActionManager::session_sensitive_actions.push_back (act);

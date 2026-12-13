@@ -460,7 +460,9 @@ ArdourFader::on_motion_notify_event (GdkEventMotion* ev)
 			fract = -fract;
 		}
 
-		_adjustment.set_value (_adjustment.get_value() + scale * fract * (_adjustment.get_upper() - _adjustment.get_lower()));
+		double change = scale * fract * (_adjustment.get_upper() - _adjustment.get_lower());
+		_damping.apply (ev->time, change);
+		_adjustment.set_value (_adjustment.get_value() + change);
 	}
 
 	return true;

@@ -195,7 +195,9 @@ ArdourCtrlBase::on_motion_notify_event (GdkEventMotion *ev)
 		_dead_zone_delta = 0;
 	}
 
-	val += delta * scale;
+	double change = delta * (double)scale;
+	_damping.apply (ev->time, change);
+	val += change;
 	c->set_interface (val, true, Controllable::UseGroup);
 
 	return true;
@@ -230,6 +232,7 @@ ArdourCtrlBase::on_button_press_event (GdkEventButton *ev)
 	_tooltip.start_drag();
 	add_modal_grab();
 	_grabbed = true;
+	_damping.start (ev->time);
 	StartGesture (ev->state);
 	gdk_pointer_grab(ev->window,false,
 			GdkEventMask( Gdk::POINTER_MOTION_MASK | Gdk::BUTTON_PRESS_MASK |Gdk::BUTTON_RELEASE_MASK),
@@ -242,6 +245,7 @@ ArdourCtrlBase::on_button_release_event (GdkEventButton *ev)
 {
 	_tooltip.stop_drag();
 	_grabbed = false;
+	_damping.stop ();
 	StopGesture (ev->state);
 	remove_modal_grab();
 	gdk_pointer_ungrab (GDK_CURRENT_TIME);
@@ -267,6 +271,7 @@ ArdourCtrlBase::on_touch_begin_event (GdkEventTouch *ev)
 	_grabbed = true;
 	_tooltip.start_drag();
 	set_active_state (Gtkmm2ext::ExplicitActive);
+	_damping.start (ev->time);
 	StartGesture (ev->state);
 	return true;
 }
@@ -276,6 +281,7 @@ ArdourCtrlBase::on_touch_end_event (GdkEventTouch *ev)
 {
 	_tooltip.stop_drag();
 	_grabbed = false;
+	_damping.stop ();
 	StopGesture (ev->state);
 	unset_active_state ();
 	return true;
