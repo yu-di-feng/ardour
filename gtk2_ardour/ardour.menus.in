@@ -775,6 +775,7 @@
     </menu>
 
     <menu name='Help' action='Help'>
+      <menuitem action='shortcut-reference'/>
 #ifndef __APPLE__
       <menuitem action='toggle-about'/>
 #endif

@@ -309,6 +309,8 @@ ARDOUR_UI::install_actions ()
 
 	act = ActionManager::register_action (main_actions, X_("PrintKeyBindings"), _("Print Keyboard Shortcuts"),  sigc::ptr_fun (&KeyEditor::print));
 
+	ActionManager::register_action (main_actions, X_("shortcut-reference"), S_("Help|Shortcut Reference"), sigc::hide_return (sigc::mem_fun (*this, &ARDOUR_UI::create_key_editor)));
+
 	ActionManager::write_sensitive_actions.push_back (act);
 	ActionManager::session_sensitive_actions.push_back (act);
 

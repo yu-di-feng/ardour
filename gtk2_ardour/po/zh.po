@@ -2349,6 +2349,9 @@ msgid "Chat"
 msgstr "聊天"
 
 #: ardour_ui_ed.cc:331
+msgid "Help|Shortcut Reference"
+msgstr "快捷键速查表"
+
 msgid "Help|Tutorial"
 msgstr "指南"
 
