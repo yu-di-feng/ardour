@@ -83,11 +83,11 @@ public:
 
 private:
 	enum {
-		RampMs  = 200, /* ramp-in duration, ms */
+		RampMs  = 500, /* ramp-in duration, ms */
 		MaxDtMs = 100, /* clamp for inter-event time, ms */
 	};
-	static double constexpr StartScale     = 0.15; /* initial sensitivity */
-	static double constexpr MaxRangePerSec = 1.0;  /* full range per second */
+	static double constexpr StartScale     = 0.10; /* initial sensitivity */
+	static double constexpr MaxRangePerSec = 0.4;  /* full range per second */
 
 	uint32_t _last_time;
 	uint32_t _elapsed_ms;
