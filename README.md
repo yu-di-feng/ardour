@@ -1,4 +1,4 @@
-# Ardour 9.11.73 macOS arm64 Custom Build (Simplified Chinese UI)
+# Ardour 9.11.78 macOS arm64 Custom Build (Simplified Chinese UI)
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 `9.11-61-ge280ac1606`，面向 macOS arm64，包含完整的简体中文界面翻译。
 
@@ -15,7 +15,7 @@
 
 | 产物 | 路径 |
 |------|------|
-| DMG 安装镜像 | `tools/osx_packaging/Ardour-9.11.73-arm64.dmg` |
+| DMG 安装镜像 | `tools/osx_packaging/Ardour-9.11.78-arm64.dmg` |
 | 本地安装（全局） | `/usr/local/bin/ardour9`、`/usr/local/lib/ardour9/` |
 | GUI bundle | `/Applications/Ardour9.app` |
 
