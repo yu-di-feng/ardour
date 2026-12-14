@@ -39,6 +39,7 @@
 
 #include <ytkmm/menu.h>
 #include <ytkmm/menuitem.h>
+#include <ytkmm/alignment.h>
 #include <ytkmm/stock.h>
 
 #include "pbd/error.h"
@@ -119,7 +120,7 @@ RouteTimeAxisView::RouteTimeAxisView (PublicEditor& ed, Session* sess, ArdourCan
 	, route_group_menu (0)
 	, overlaid_menu_item (0)
 	, stacked_menu_item (0)
-	, gm (sess, true, 75, 14)
+	, gm (sess, false, 16, 14)
 	, _ignore_set_layer_display (false)
 	, pan_automation_item(NULL)
 {
@@ -186,11 +187,10 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 
 	if (is_track()) {
 
-		if (ARDOUR::Profile->get_mixbus()) {
-			controls_table.attach (*rec_enable_button, 0, 1, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		} else {
-			controls_table.attach (*rec_enable_button, 2, 3, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		}
+	/* Track header layout (row 0): [number][name ............]
+	 *                  (row 2): [rec][mute][solo][playlist][automation][group]
+	 */
+	controls_table.attach (*rec_enable_button, 0, 1, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 
 		if (is_midi_track()) {
 			set_tooltip(*rec_enable_button, _("Record (Right-click for Step Edit)"));
@@ -208,13 +208,18 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 		gm.set_fader_name ("AudioBusFader");
 		Gtk::Fixed *blank = manage(new Gtk::Fixed());
 		controls_button_size_group->add_widget(*blank);
-		if (ARDOUR::Profile->get_mixbus() ) {
-			controls_table.attach (*blank, 0, 1, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		} else {
-			controls_table.attach (*blank, 2, 3, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		}
+		controls_table.attach (*blank, 0, 1, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 		blank->show();
 	}
+
+	/* vertical gain fader, side by side to the right of the meter.
+	 * pack_end() places earlier children further right, so the fader
+	 * has to be packed before the meter. */
+	gm.gain_slider->set_tweaks (ArdourFader::Tweaks (ArdourFader::NoButtonForward | ArdourFader::NoVerticalScroll));
+	Gtk::Alignment* fader_alignment = manage (new Gtk::Alignment (0.5, 0.5, 0.0, 1.0));
+	fader_alignment->add (gm.get_gain_slider ());
+	top_hbox.pack_end (*fader_alignment, true, true, 4);
+	fader_alignment->show ();
 
 	top_hbox.pack_end(gm.get_level_meter(), false, false, 2);
 
@@ -231,39 +236,21 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 	_route->output()->changed.connect (*this, invalidator (*this), std::bind (&RouteTimeAxisView::io_changed, this, _1), gui_context());
 	_route->track_number_changed.connect (*this, invalidator (*this), std::bind (&RouteTimeAxisView::label_view, this), gui_context());
 
-	if (ARDOUR::Profile->get_mixbus()) {
-		controls_table.attach (*mute_button, 1, 2, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-	} else {
-		controls_table.attach (*mute_button, 3, 4, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-	}
+	controls_table.attach (*mute_button, 1, 2, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 	// mute button is always present, it is used to
 	// force the 'blank' placeholders to the proper size
 	controls_button_size_group->add_widget(*mute_button);
 
 	if (!_route->is_master()) {
-		if (ARDOUR::Profile->get_mixbus()) {
-			controls_table.attach (*solo_button, 2, 3, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		} else {
-			controls_table.attach (*solo_button, 4, 5, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		}
+		controls_table.attach (*solo_button, 2, 3, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 	} else {
 		Gtk::Fixed *blank = manage(new Gtk::Fixed());
 		controls_button_size_group->add_widget(*blank);
-		if (ARDOUR::Profile->get_mixbus()) {
-			controls_table.attach (*blank, 2, 3, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		} else {
-			controls_table.attach (*blank, 4, 5, 0, 1, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		}
+		controls_table.attach (*blank, 2, 3, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 		blank->show();
 	}
 
-	if (ARDOUR::Profile->get_mixbus()) {
-		controls_table.attach (route_group_button, 2, 3, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		controls_table.attach (gm.get_gain_slider(), 3, 5, 2, 3, Gtk::FILL|Gtk::EXPAND, Gtk::FILL|Gtk::EXPAND, 1, 0);
-	} else {
-		controls_table.attach (route_group_button, 4, 5, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
-		controls_table.attach (gm.get_gain_slider(), 0, 2, 2, 3, Gtk::FILL|Gtk::EXPAND, Gtk::FILL|Gtk::EXPAND, 1, 0);
-	}
+	controls_table.attach (route_group_button, 5, 6, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 
 	set_tooltip(*solo_button,_("Solo"));
 	set_tooltip(*mute_button,_("Mute"));
@@ -286,18 +273,10 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 	route_active_changed();
 	label_view ();
 
-	if (ARDOUR::Profile->get_mixbus()) {
-		controls_table.attach (automation_button, 1, 2, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
-	} else {
-		controls_table.attach (automation_button, 3, 4, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
-	}
+	controls_table.attach (automation_button, 4, 5, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
 
 	if (is_track() && track()->mode() == ARDOUR::Normal) {
-		if (ARDOUR::Profile->get_mixbus()) {
-			controls_table.attach (playlist_button, 0, 1, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
-		} else {
-			controls_table.attach (playlist_button, 2, 3, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
-		}
+		controls_table.attach (playlist_button, 3, 4, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
 	}
 
 	_y_position = -1;
@@ -462,8 +441,6 @@ RouteTimeAxisView::update_track_number_visibility ()
 	if (show_label) {
 		if (!_route->active()) {
 			inactive_table.attach (number_label, 0, 1, 0, 1, Gtk::SHRINK, Gtk::EXPAND|Gtk::FILL, 1, 0);
-		} else if (ARDOUR::Profile->get_mixbus()) {
-			controls_table.attach (number_label, 3, 4, 0, 1, Gtk::SHRINK, Gtk::EXPAND|Gtk::FILL, 1, 0);
 		} else {
 			controls_table.attach (number_label, 0, 1, 0, 1, Gtk::SHRINK, Gtk::EXPAND|Gtk::FILL, 1, 0);
 		}

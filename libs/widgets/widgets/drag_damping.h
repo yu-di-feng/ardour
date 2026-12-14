@@ -54,6 +54,7 @@ public:
 
 	void stop () { _active = false; }
 	bool active () const { return _active; }
+	uint32_t elapsed_ms () const { return _elapsed_ms; }
 
 	/* ramp-in multiplier [StartScale..1] for a given elapsed drag time */
 	double ramp (double elapsed_ms) const
@@ -73,6 +74,7 @@ public:
 		_last_time = time;
 		_elapsed_ms += dt;
 
+		change *= Gain;
 		change *= ramp (_elapsed_ms);
 
 		double const cap = dt * (MaxRangePerSec / 1000.0);
@@ -83,11 +85,12 @@ public:
 
 private:
 	enum {
-		RampMs  = 500, /* ramp-in duration, ms */
-		MaxDtMs = 100, /* clamp for inter-event time, ms */
+		RampMs  = 2500, /* ramp-in duration, ms */
+		MaxDtMs = 100,  /* clamp for inter-event time, ms */
 	};
-	static double constexpr StartScale     = 0.10; /* initial sensitivity */
-	static double constexpr MaxRangePerSec = 0.4;  /* full range per second */
+	static double constexpr StartScale     = 0.02; /* initial sensitivity */
+	static double constexpr Gain           = 0.16; /* global sensitivity reduction */
+	static double constexpr MaxRangePerSec = 0.04; /* full range per second */
 
 	uint32_t _last_time;
 	uint32_t _elapsed_ms;

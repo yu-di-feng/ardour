@@ -1,11 +1,13 @@
-# Ardour 9.11.61 macOS arm64 Custom Build (Simplified Chinese UI)
+# Ardour 9.11.73 macOS arm64 Custom Build (Simplified Chinese UI)
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 `9.11-61-ge280ac1606`，面向 macOS arm64，包含完整的简体中文界面翻译。
 
 ## 本构建的特性
 
-- **简体中文界面**：补译全部主菜单及右键菜单条目（78 条），含 Session/Edit/View/Window 等菜单、标记交互、播放列表操作、Cue 网格等
+- **简体中文界面**：补译全部主菜单及右键菜单条目（78 条），含 Session/Edit/View/Window 等菜单、标记交互、播放列表操作、Cue 网格等；Help 菜单新增「快捷键速查表」入口（键盘快捷键窗口，按功能分组列出全部动作与快捷键）
 - **中文输入法支持**（上游无此功能）：修复 GTK2 quartz 后端缺失的 IME 消费逻辑（`libs/tk/ydk/quartz/gdkevents-quartz.c`），中文/日文等输入法可在所有文本输入框（会话命名、轨道名、标记、备注等）正常输入，官方 Ardour 仅支持粘贴非拉丁文本
+- **拖动阻尼**（上游无此功能）：插件参数旋钮/滑条与音量推子的鼠标拖动增加阻尼（`libs/widgets/widgets/drag_damping.h`）——起手灵敏度极低并渐进加速（2.5 秒），同时限制最大变化速度（每秒满量程 4%），数值不会因快速甩动鼠标而猛跳，便于精细调整
+- **编辑器音轨头部重排**：音轨名称独占一行并占满头部宽度，录音/静音/独奏/播放列表/自动化/编组 6 个按钮单独排在下一行；音量拉杆移至 VU 表右侧竖向放置
 - **已修复 CLI 启动崩溃**：重新编译优化版构建树并统一安装树二进制的库依赖路径（`@rpath` → `/usr/local/lib/ardour9/`）
 - **DMG 安装镜像**：含 Finder 布局美化（背景图、图标定位）、附带 Jadeo.app 视频监控工具
 
@@ -13,7 +15,7 @@
 
 | 产物 | 路径 |
 |------|------|
-| DMG 安装镜像 | `tools/osx_packaging/Ardour-9.11.61-arm64.dmg` |
+| DMG 安装镜像 | `tools/osx_packaging/Ardour-9.11.73-arm64.dmg` |
 | 本地安装（全局） | `/usr/local/bin/ardour9`、`/usr/local/lib/ardour9/` |
 | GUI bundle | `/Applications/Ardour9.app` |
 

@@ -97,7 +97,7 @@ TimeAxisView::setup_sizes()
 }
 
 TimeAxisView::TimeAxisView (ARDOUR::Session* sess, PublicEditor& ed, TimeAxisView* rent, Canvas& /*canvas*/)
-	: controls_table (5, 4)
+	: controls_table (6, 4)
 	, controls_button_size_group (Gtk::SizeGroup::create (Gtk::SIZE_GROUP_BOTH))
 	, height (0)
 	, display_menu (0)
@@ -179,11 +179,8 @@ TimeAxisView::TimeAxisView (ARDOUR::Session* sess, PublicEditor& ed, TimeAxisVie
 	controls_table.set_col_spacings (2);
 	controls_table.set_border_width (2);
 
-	if (ARDOUR::Profile->get_mixbus() ) {
-		controls_table.attach (name_label, 4, 5, 0, 1,  Gtk::FILL|Gtk::EXPAND, Gtk::SHRINK, 0, 0);
-	} else {
-		controls_table.attach (name_label, 1, 2, 0, 1,  Gtk::FILL|Gtk::EXPAND, Gtk::SHRINK, 0, 0);
-	}
+	/* the name gets a row of its own and spans the full header width */
+	controls_table.attach (name_label, 1, 6, 0, 1,  Gtk::FILL|Gtk::EXPAND, Gtk::SHRINK, 0, 0);
 
 	controls_table.show_all ();
 	controls_table.set_no_show_all ();
