@@ -32,7 +32,6 @@
 #include "gtkmm2ext/persistent_tooltip.h"
 
 #include "widgets/binding_proxy.h"
-#include "widgets/drag_damping.h"
 #include "widgets/visibility.h"
 
 namespace ArdourWidgets {
@@ -124,8 +123,6 @@ private:
 	float _grabbed_x;
 	float _grabbed_y;
 	float _dead_zone_delta;
-
-	DragDamping _damping;
 
 	std::string _tooltip_prefix;
 };

@@ -66,7 +66,8 @@ FaderWidget::set_tweaks (Tweaks t)
 bool
 FaderWidget::on_button_press_event (GdkEventButton* ev)
 {
-	if (ev->button == 1 && ev->type == GDK_2BUTTON_PRESS && (_tweaks & DoubleClickReset) && !Keyboard::modifier_state_equals (ev->state, Keyboard::TertiaryModifier)) {
+	if (ev->button == 1 && ev->type == GDK_2BUTTON_PRESS && !Keyboard::modifier_state_equals (ev->state, Keyboard::TertiaryModifier)) {
+		/* double click resets to the default value */
 		_adjustment.set_value (_default_value);
 		return true;
 	}
@@ -91,7 +92,6 @@ FaderWidget::on_button_press_event (GdkEventButton* ev)
 	_grab_start = (_orien == VERT) ? ev->y : ev->x;
 	_grab_window = ev->window;
 	_dragging = true;
-	_damping.start (ev->time);
 	gdk_pointer_grab (ev->window,false,
 			GdkEventMask( Gdk::POINTER_MOTION_MASK | Gdk::BUTTON_PRESS_MASK |Gdk::BUTTON_RELEASE_MASK),
 			NULL,NULL,ev->time);
@@ -111,7 +111,6 @@ FaderWidget::on_touch_begin_event (GdkEventTouch *ev)
   _grab_start = (_orien == VERT) ? ev->y : ev->x;
   _grab_window = ev->window;
   _dragging = true;
-  _damping.start (ev->time);
   return true;
 }
 
@@ -122,7 +121,6 @@ FaderWidget::on_touch_end_event (GdkEventTouch *ev)
     return true;
   }
   _dragging = false;
-  _damping.stop ();
   StopGesture (0);
 
   return true;
@@ -162,7 +160,6 @@ FaderWidget::on_button_release_event (GdkEventButton* ev)
 		if (_dragging) {
 			remove_modal_grab();
 			_dragging = false;
-			_damping.stop ();
 			gdk_pointer_ungrab (GDK_CURRENT_TIME);
 			StopGesture (ev->state);
 
@@ -205,7 +202,6 @@ FaderWidget::on_button_release_event (GdkEventButton* ev)
 		if (_dragging) {
 			remove_modal_grab();
 			_dragging = false;
-			_damping.stop ();
 			StopGesture (ev->state);
 			set_adjustment_from_event (ev);
 			gdk_pointer_ungrab (GDK_CURRENT_TIME);
@@ -225,12 +221,13 @@ FaderWidget::on_scroll_event (GdkEventScroll* ev)
 	double increment = 0;
 	if (ev->state & Keyboard::GainFineScaleModifier) {
 		if (ev->state & Keyboard::GainExtraFineScaleModifier) {
-			increment = 0.05 * _adjustment.get_step_increment();
+			increment = 0.01 * _adjustment.get_step_increment();
 		} else {
-			increment = _adjustment.get_step_increment();
+			increment = 0.1 * _adjustment.get_step_increment();
 		}
 	} else {
-		increment = _adjustment.get_page_increment();
+		/* default wheel step is small, for fine adjustments */
+		increment = _adjustment.get_step_increment();
 	}
 
 	bool vertical = false;
@@ -275,7 +272,6 @@ FaderWidget::on_grab_broken_event (GdkEventGrabBroken* ev)
 	if (_dragging) {
 		remove_modal_grab();
 		_dragging = false;
-		_damping.stop ();
 		gdk_pointer_ungrab (GDK_CURRENT_TIME);
 		StopGesture (0);
 	}

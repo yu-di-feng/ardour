@@ -215,7 +215,6 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 	/* vertical gain fader, side by side to the right of the meter.
 	 * pack_end() places earlier children further right, so the fader
 	 * has to be packed before the meter. */
-	gm.gain_slider->set_tweaks (ArdourFader::Tweaks (ArdourFader::NoButtonForward | ArdourFader::NoVerticalScroll));
 	Gtk::Alignment* fader_alignment = manage (new Gtk::Alignment (0.5, 0.5, 0.0, 1.0));
 	fader_alignment->add (gm.get_gain_slider ());
 	top_hbox.pack_end (*fader_alignment, true, true, 4);

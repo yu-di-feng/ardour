@@ -21,7 +21,6 @@
 #include <ytkmm/adjustment.h>
 #include "gtkmm2ext/cairo_widget.h"
 
-#include "widgets/drag_damping.h"
 #include "widgets/visibility.h"
 
 namespace ArdourWidgets {
@@ -86,8 +85,6 @@ protected:
 	GdkWindow* _grab_window;
 	double     _grab_loc;
 	double     _grab_start;
-
-	DragDamping _damping;
 };
 
 }

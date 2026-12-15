@@ -96,7 +96,7 @@ ArdourCtrlBase::on_scroll_event (GdkEventScroll* ev)
 {
 	/* mouse wheel */
 
-	float scale = 0.05;  //by default, we step in 1/20ths of the knob travel
+	float scale = 0.01;  //by default, we step in 1/100ths of the knob travel (fine adjustment)
 	if (ev->state & Keyboard::GainFineScaleModifier) {
 		if (ev->state & Keyboard::GainExtraFineScaleModifier) {
 			scale *= 0.01;
@@ -196,7 +196,6 @@ ArdourCtrlBase::on_motion_notify_event (GdkEventMotion *ev)
 	}
 
 	double change = delta * (double)scale;
-	_damping.apply (ev->time, change);
 	val += change;
 	c->set_interface (val, true, Controllable::UseGroup);
 
@@ -211,6 +210,13 @@ ArdourCtrlBase::on_button_press_event (GdkEventButton *ev)
 	_dead_zone_delta = 0;
 
 	if (ev->type != GDK_BUTTON_PRESS) {
+		if (ev->type == GDK_2BUTTON_PRESS && ev->button == 1) {
+			/* double click resets to the default value */
+			std::shared_ptr<PBD::Controllable> c = binding_proxy.get_controllable();
+			if (c) {
+				c->set_value (c->normal(), Controllable::NoGroup);
+			}
+		}
 		if (_grabbed) {
 			remove_modal_grab();
 			_grabbed = false;
@@ -232,7 +238,6 @@ ArdourCtrlBase::on_button_press_event (GdkEventButton *ev)
 	_tooltip.start_drag();
 	add_modal_grab();
 	_grabbed = true;
-	_damping.start (ev->time);
 	StartGesture (ev->state);
 	gdk_pointer_grab(ev->window,false,
 			GdkEventMask( Gdk::POINTER_MOTION_MASK | Gdk::BUTTON_PRESS_MASK |Gdk::BUTTON_RELEASE_MASK),
@@ -245,7 +250,6 @@ ArdourCtrlBase::on_button_release_event (GdkEventButton *ev)
 {
 	_tooltip.stop_drag();
 	_grabbed = false;
-	_damping.stop ();
 	StopGesture (ev->state);
 	remove_modal_grab();
 	gdk_pointer_ungrab (GDK_CURRENT_TIME);
@@ -271,7 +275,6 @@ ArdourCtrlBase::on_touch_begin_event (GdkEventTouch *ev)
 	_grabbed = true;
 	_tooltip.start_drag();
 	set_active_state (Gtkmm2ext::ExplicitActive);
-	_damping.start (ev->time);
 	StartGesture (ev->state);
 	return true;
 }
@@ -281,7 +284,6 @@ ArdourCtrlBase::on_touch_end_event (GdkEventTouch *ev)
 {
 	_tooltip.stop_drag();
 	_grabbed = false;
-	_damping.stop ();
 	StopGesture (ev->state);
 	unset_active_state ();
 	return true;
