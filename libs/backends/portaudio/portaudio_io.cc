@@ -323,7 +323,7 @@ PortAudioIO::input_device_list(std::map<int, std::string> &devices) const
 	for (std::map<int, paDevice*>::const_iterator i = _input_devices.begin ();
 	     i != _input_devices.end ();
 	     ++i) {
-		devices.insert (std::pair<int, std::string>(i->first, Glib::locale_to_utf8(i->second->name)));
+		devices.insert (std::pair<int, std::string>(i->first, device_name_to_utf8 (i->second->name)));
 	}
 }
 
@@ -333,7 +333,29 @@ PortAudioIO::output_device_list(std::map<int, std::string> &devices) const
 	for (std::map<int, paDevice*>::const_iterator i = _output_devices.begin ();
 	     i != _output_devices.end ();
 	     ++i) {
-		devices.insert (std::pair<int, std::string>(i->first, Glib::locale_to_utf8(i->second->name)));
+		devices.insert (std::pair<int, std::string>(i->first, device_name_to_utf8 (i->second->name)));
+	}
+}
+
+/* PortAudio host-API device names are not uniformly encoded: WASAPI and
+ * ASIO return UTF-8, WMME/DirectSound return the ANSI codepage. On CJK
+ * systems converting UTF-8 input through locale_to_utf8 throws
+ * "Invalid byte sequence", so validate first and only convert when the
+ * name is not already valid UTF-8. */
+std::string
+PortAudioIO::device_name_to_utf8 (const std::string& name) const
+{
+	try {
+		if (g_utf8_validate (name.c_str (), (gssize) name.size (), nullptr)) {
+			return name;
+		}
+	} catch (Glib::Error const&) {
+		/* fall through to locale conversion */
+	}
+	try {
+		return Glib::locale_to_utf8 (name);
+	} catch (Glib::Error const&) {
+		return name;
 	}
 }
 

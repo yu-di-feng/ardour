@@ -43,15 +43,21 @@ class Bundle;
 class Stripable;
 class PluginInsert;
 
-class LIBCONTROLCP_API ControlProtocol : public PBD::Stateful, public PBD::ScopedConnectionList, public BasicUI
+/* MSVC: no LIBCONTROLCP_API. device_name/device_identifier are defined in
+ * libardour's control_protocol_manager.cc, the rest in ardourcp; the
+ * dllexport/dllimport markup would conflict with that split. Export is
+ * handled by the gendef-generated .def files. */
+
+class ControlProtocol : public PBD::Stateful, public PBD::ScopedConnectionList, public BasicUI
 {
 public:
 	ControlProtocol (Session&, CPDeviceIdentifier const & cpdi);
 	virtual ~ControlProtocol ();
 
-	virtual std::string name () const { return cpdi.protocol_name; }
-	std::string device_name() const { return cpdi.device_name; }
-	CPDeviceIdentifier const & device_identifier() const { return cpdi; }
+	/* MSVC: defined out-of-line in control_protocol.cc for dll export */
+	virtual std::string name () const;
+	std::string device_name() const;
+	CPDeviceIdentifier const & device_identifier() const;
 
 	virtual int set_active (bool yn);
 	virtual bool active () const { return _active; }
@@ -78,22 +84,27 @@ public:
 	 * user interfaces can respond to
 	 */
 
-	static PBD::Signal<void()> ZoomToSession;
-	static PBD::Signal<void()> ZoomIn;
-	static PBD::Signal<void()> ZoomOut;
-	static PBD::Signal<void()> Enter;
-	static PBD::Signal<void()> Undo;
-	static PBD::Signal<void()> Redo;
-	static PBD::Signal<void(float)> ScrollTimeline;
-	static PBD::Signal<void(uint32_t)> GotoView;
-	static PBD::Signal<void()> CloseDialog;
-	static PBD::Signal<void()> VerticalZoomInAll;
-	static PBD::Signal<void()> VerticalZoomOutAll;
-	static PBD::Signal<void()> VerticalZoomInSelected;
-	static PBD::Signal<void()> VerticalZoomOutSelected;
-	static PBD::Signal<void()> StepTracksDown;
-	static PBD::Signal<void()> StepTracksUp;
-	static PBD::Signal<void(std::weak_ptr<ARDOUR::PluginInsert> )> PluginSelected;
+	/* MSVC: the static signals are marked LIBCONTROLCP_API because
+	 * dllimport/dllexport is required for static data members — a plain
+	 * reference to imported data cannot be resolved through an import
+	 * library (unlike functions, which get a link-time thunk). */
+
+	static LIBCONTROLCP_API PBD::Signal<void()> ZoomToSession;
+	static LIBCONTROLCP_API PBD::Signal<void()> ZoomIn;
+	static LIBCONTROLCP_API PBD::Signal<void()> ZoomOut;
+	static LIBCONTROLCP_API PBD::Signal<void()> Enter;
+	static LIBCONTROLCP_API PBD::Signal<void()> Undo;
+	static LIBCONTROLCP_API PBD::Signal<void()> Redo;
+	static LIBCONTROLCP_API PBD::Signal<void(float)> ScrollTimeline;
+	static LIBCONTROLCP_API PBD::Signal<void(uint32_t)> GotoView;
+	static LIBCONTROLCP_API PBD::Signal<void()> CloseDialog;
+	static LIBCONTROLCP_API PBD::Signal<void()> VerticalZoomInAll;
+	static LIBCONTROLCP_API PBD::Signal<void()> VerticalZoomOutAll;
+	static LIBCONTROLCP_API PBD::Signal<void()> VerticalZoomInSelected;
+	static LIBCONTROLCP_API PBD::Signal<void()> VerticalZoomOutSelected;
+	static LIBCONTROLCP_API PBD::Signal<void()> StepTracksDown;
+	static LIBCONTROLCP_API PBD::Signal<void()> StepTracksUp;
+	static LIBCONTROLCP_API PBD::Signal<void(std::weak_ptr<ARDOUR::PluginInsert> )> PluginSelected;
 
 	void add_stripable_to_selection (std::shared_ptr<ARDOUR::Stripable>);
 	void set_stripable_selection (std::shared_ptr<ARDOUR::Stripable>);
@@ -156,7 +167,9 @@ public:
 
 	static const std::string state_node_name;
 
-	static StripableNotificationList const& last_selected () { return _last_selected; }
+	/* MSVC: defined out-of-line in control_protocol.cc so that consumers
+	 * do not emit a plain (non-importable) reference to _last_selected */
+	static StripableNotificationList const& last_selected ();
 	static void notify_stripable_selection_changed (StripableNotificationListPtr);
 
 protected:

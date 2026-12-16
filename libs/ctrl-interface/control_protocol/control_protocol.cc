@@ -105,7 +105,8 @@ ControlProtocol::install_precall_handler (Glib::RefPtr<Glib::MainContext> contex
 int
 ControlProtocol::set_active (bool yn)
 {
-	std::cerr << "CP " << cpdi << " set_active = " << yn << std::endl;
+	/* MSVC: no cerr << cpdi here — operator<< lives in libardour, which
+	 * ardourcp (built earlier) cannot import. */
 	_active = yn;
 	return 0;
 }
@@ -442,3 +443,18 @@ ControlProtocol::notify_stripable_selection_changed (StripableNotificationListPt
 	_last_selected = *sp;
 }
 
+
+/* MSVC: out-of-line definitions so consumers link via the gendef .def
+ * exports instead of duplicating inline copies that reference
+ * non-importable symbols. */
+std::string
+ControlProtocol::name () const
+{
+	return cpdi.protocol_name;
+}
+
+StripableNotificationList const&
+ControlProtocol::last_selected ()
+{
+	return _last_selected;
+}

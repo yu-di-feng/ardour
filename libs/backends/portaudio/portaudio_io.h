@@ -51,6 +51,7 @@ public:
 	bool     update_devices();
 	void     input_device_list (std::map<int, std::string> &devices) const;
 	void     output_device_list (std::map<int, std::string> &devices) const;
+	std::string device_name_to_utf8 (const std::string& name) const;
 
 	int available_sample_rates (int device_id, std::vector<float>& sample_rates);
 	int available_buffer_sizes (int device_id, std::vector<uint32_t>& buffer_sizes);

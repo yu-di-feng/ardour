@@ -326,6 +326,31 @@ int main (int argc, char *argv[])
 
 #if ENABLE_NLS
 
+#ifdef PLATFORM_WINDOWS
+	/* The MSVC C runtime never derives a POSIX-style locale from the
+	 * system UI language, so gettext finds no catalog and the interface
+	 * stays untranslated. Supply one from the user's default UI language
+	 * unless the caller already requested a specific locale.
+	 */
+	if (!g_getenv ("LANGUAGE") && !g_getenv ("LC_ALL") &&
+	    !g_getenv ("LC_MESSAGES") && !g_getenv ("LANG")) {
+		wchar_t lname[LOCALE_NAME_MAX_LENGTH];
+		if (LCIDToLocaleName (LOCALE_USER_DEFAULT, lname, LOCALE_NAME_MAX_LENGTH, 0)) {
+			char buf[LOCALE_NAME_MAX_LENGTH];
+			int const n = WideCharToMultiByte (CP_UTF8, 0, lname, -1, buf, sizeof (buf), 0, 0);
+			if (n > 1) {
+				string posix_lang (buf, n - 1);
+				for (string::size_type i = 0; i < posix_lang.length (); ++i) {
+					if (posix_lang[i] == '-') {
+						posix_lang[i] = '_';
+					}
+				}
+				Glib::setenv ("LANGUAGE", posix_lang, true);
+			}
+		}
+	}
+#endif
+
 	/* user-selected interface language (Preferences > Language) overrides
 	   any system-derived LANGUAGE setting.
 	*/

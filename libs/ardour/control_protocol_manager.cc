@@ -183,6 +183,20 @@ CPDeviceIdentifier::CPDeviceIdentifier (XMLNode const & node)
 	set_state (node, 0);
 }
 
+/* MSVC: defined here (libardour) rather than in ardourcp, which is built
+ * before libardour and cannot import symbols from it. */
+std::string
+ControlProtocol::device_name () const
+{
+	return cpdi.device_name;
+}
+
+CPDeviceIdentifier const &
+ControlProtocol::device_identifier () const
+{
+	return cpdi;
+}
+
 #ifdef HAVE_USB
 static int
 usb_hotplug_cb (libusb_context* ctx, libusb_device* device, libusb_hotplug_event event, void* user_data)

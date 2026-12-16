@@ -36,7 +36,15 @@ class Stripable;
 class ControlProtocolInfo;
 class ControlProtocolManager;
 
-class LIBARDOUR_API CPDeviceIdentifier
+/* MSVC: no LIBARDOUR_API here. With the dllimport/dllexport markup
+ * removed, inline special members are generated locally in every TU and
+ * need no cross-DLL symbols (ardourcp is built before libardour, so it
+ * cannot import anything from it). The XMLNode ctor, to_string,
+ * get_state, set_state and operator<< are defined in libardour's
+ * control_protocol_manager.cc; their export is handled by the
+ * gendef-generated .def files. */
+
+class CPDeviceIdentifier
 {
   public:
 
@@ -46,6 +54,12 @@ class LIBARDOUR_API CPDeviceIdentifier
   , device_name (d)
   {}
   CPDeviceIdentifier (XMLNode const &);
+
+  CPDeviceIdentifier (CPDeviceIdentifier const & other)
+  : protocol_name (other.protocol_name)
+  , manufacturer (other.manufacturer)
+  , device_name (other.device_name)
+  {}
 
   virtual ~CPDeviceIdentifier() {}
 
@@ -92,4 +106,4 @@ typedef std::vector<std::shared_ptr<ARDOUR::Stripable> >  StrongStripableNotific
 
 } /* namespace */
 
-LIBARDOUR_API std::ostream & operator<< (std::ostream & o, ARDOUR::CPDeviceIdentifier const &);
+std::ostream & operator<< (std::ostream & o, ARDOUR::CPDeviceIdentifier const &);

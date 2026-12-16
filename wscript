@@ -176,6 +176,9 @@ compiler_flags_dictionaries['clang15-darwin'] = clang15_darwin_dict
 def fetch_git_revision_date ():
     cmd = ["git", "describe", "HEAD"]
     output = subprocess.Popen(cmd, stderr=subprocess.STDOUT, stdout=subprocess.PIPE).communicate()[0].splitlines()
+    if not output or output[0].decode('utf-8').startswith('fatal'):
+        # shallow clone without tags: fall back to the stored revision file
+        return fetch_tarball_revision_date()
     rev = re.sub(r"^[A-Za-z0-9]*\+", "", output[0].decode('utf-8'))
 
     cmd = ["git", "log", "-1", "--pretty=format:%ci", "HEAD"]
@@ -826,6 +829,12 @@ int main() { return 0; }''',
     conf.env.append_value('CXXFLAGS', compiler_flags)
     conf.env.append_value('CXXFLAGS', cxx_flags)
     conf.env.append_value('LINKFLAGS', linker_flags)
+
+    if conf.env['build_target'] == 'msvc':
+        # sources contain UTF-8; the system codepage (e.g. GBK) otherwise
+        # mis-decodes them (C4819/C2065)
+        conf.env.append_value('CFLAGS', '-utf-8')
+        conf.env.append_value('CXXFLAGS', '-utf-8')
 
 def create_resource_file(name):
     try:
@@ -1661,6 +1670,7 @@ def build(bld):
         gendef_targets = ['libydk-pixbuf', 'libydk', 'libytk', 'libztkmm', 'libydkmm', 'libytkmm', 'libaaf']
         if not Options.options.use_lld:
             gendef_targets += ['libardourvampplugins', 'libardourvamppyin']
+        gendef_targets += ['libardour_cp']
 
         for name in gendef_targets:
             tgen = bld.get_tgen_by_name(name) # Waf 'features' can be a list or a space separated string depending on the target

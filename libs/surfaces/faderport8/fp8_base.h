@@ -89,7 +89,7 @@ public:
 		 va_start (var_args, count);
 		 for  (size_t i = 0; i < count; ++i)
 		 {
-			 // uint8_t {aka unsigned char} is promoted to ‘int’ when passed through ‘...’
+			 // uint8_t (aka unsigned char) is promoted to int when passed through '...'
 			 uint8_t b = va_arg (var_args, int);
 			 d.push_back (b);
 		 }

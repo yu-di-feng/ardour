@@ -25,6 +25,14 @@ def configure(conf):
                 define_name='HAVE_READLINE',
                 mandatory=False)
 
+    if conf.env['build_target'] in ('mingw', 'msvc'):
+        conf.check_cc(
+                msg='Checking for getopt',
+                lib='getopt',
+                uselib_store='GETOPT',
+                define_name='HAVE_GETOPT_LIB',
+                mandatory=False)
+
 def build(bld):
     if not bld.is_defined('HAVE_READLINE'):
         return
@@ -77,6 +85,8 @@ def build(bld):
         obj.use    += ' libappleutility'
     elif bld.env['build_target'] == 'mingw' or bld.env['build_target'] == 'msvc':
         obj.linkflags += bld.env['compiler_flags_dict']['mconsole']
+        if bld.is_defined('HAVE_GETOPT_LIB'):
+            obj.uselib += ' GETOPT'
 
     if bld.is_defined('NEED_INTL'):
         obj.linkflags.append ('-lintl')

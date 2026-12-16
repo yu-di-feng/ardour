@@ -411,10 +411,10 @@ VirtualKeyboardWindow::on_velocity_scroll_event (GdkEventScroll* ev)
 {
 	int v = PBD::atoi (_piano_velocity.get_text ());
 	switch (ev->direction) {
-		case GDK_SCROLL_DOWN:
+		case GDK_SCROLL_UP:
 			v = std::min (127, v + 1);
 			break;
-		case GDK_SCROLL_UP:
+		case GDK_SCROLL_DOWN:
 			v = std::max (1, v - 1);
 			break;
 		default:
