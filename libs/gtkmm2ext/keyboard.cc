@@ -252,9 +252,16 @@ Keyboard::format_modifier (uint32_t mod)
 guint Keyboard::GainFineScaleModifier      = Keyboard::PrimaryModifier;
 guint Keyboard::GainExtraFineScaleModifier = Keyboard::SecondaryModifier;
 
+#ifdef __APPLE__
+/* Custom: Shift = track height, Command = horizontal scroll, Option = horizontal zoom */
+guint Keyboard::ScrollZoomVerticalModifier   = Keyboard::TertiaryModifier;  // Shift
+guint Keyboard::ScrollZoomHorizontalModifier = Keyboard::Level4Modifier;    // Option
+guint Keyboard::ScrollHorizontalModifier     = Keyboard::PrimaryModifier;   // Command
+#else
 guint Keyboard::ScrollZoomVerticalModifier   = Keyboard::SecondaryModifier;
 guint Keyboard::ScrollZoomHorizontalModifier = Keyboard::PrimaryModifier;
 guint Keyboard::ScrollHorizontalModifier     = Keyboard::TertiaryModifier;
+#endif
 
 Keyboard*    Keyboard::_the_keyboard                = 0;
 Gtk::Window* Keyboard::current_window               = 0;
