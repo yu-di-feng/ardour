@@ -142,7 +142,11 @@ waf3-*
 
 /tools/osx_packaging/Ardour/*.app
 /tools/osx_packaging/Ardour/*.dmg
+/tools/osx_packaging/*.dmg
 /tools/osx_packaging/file_list.txt
+
+# 本地归档文件
+/归档.zip
 
 /tools/doxy2json/doxy2json
 /tools/icons/icon
