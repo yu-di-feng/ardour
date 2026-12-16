@@ -47,7 +47,7 @@ msgstr "游标热点信息文件 %1 在线路 %2 上有一个错误"
 
 #: emscale.cc:52
 msgid "ABCDEFGHIJLKMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-msgstr ""
+msgstr "ABCDEFGHIJLKMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 
 #: gtk_ui.cc:135
 msgid "Log"
@@ -89,11 +89,11 @@ msgstr "选项"
 
 #: keyboard.cc:100
 msgid "Middle Click (or Ctrl+Alt+Click)"
-msgstr ""
+msgstr "中键点击（或 Ctrl+Alt+点击）"
 
 #: keyboard.cc:105
 msgid "Cmd+Click (or Middle-Click)"
-msgstr ""
+msgstr "Cmd+点击（或中键点击）"
 
 #: keyboard.cc:110
 msgid "Cmd"
@@ -101,7 +101,7 @@ msgstr "命令"
 
 #: keyboard.cc:115 keyboard.cc:176
 msgid "Ctrl"
-msgstr ""
+msgstr "Ctrl"
 
 #: keyboard.cc:125
 msgid "Opt"
@@ -109,27 +109,27 @@ msgstr "选项"
 
 #: keyboard.cc:151 keyboard.cc:181
 msgid "Alt"
-msgstr ""
+msgstr "Alt"
 
 #: keyboard.cc:161
 msgid "Windows"
-msgstr ""
+msgstr "Windows"
 
 #: keyboard.cc:166 keyboard.cc:171
 msgid "Middle-Click"
-msgstr ""
+msgstr "中键点击"
 
 #: keyboard.cc:191
 msgid "Win"
-msgstr ""
+msgstr "Win"
 
 #: keyboard.cc:204
 msgid "CapsLock"
-msgstr ""
+msgstr "CapsLock"
 
 #: keyboard.cc:210
 msgid "Lock"
-msgstr ""
+msgstr "Lock"
 
 #: keyboard.cc:301 keyboard.cc:785
 msgid "Unknown"

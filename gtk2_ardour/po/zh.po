@@ -648,7 +648,7 @@ msgstr "添加音轨/总线/VCA（电压控制放大器）"
 
 #: add_route_dialog.cc:74
 msgid "Input Config:"
-msgstr ""
+msgstr "输入配置:"
 
 #: add_route_dialog.cc:75
 msgid "Configuration:"
@@ -686,7 +686,7 @@ msgstr "乐器："
 
 #: add_route_dialog.cc:84
 msgid "Show on Cue Page"
-msgstr ""
+msgstr "在 Cue 页显示"
 
 #: add_route_dialog.cc:102 add_route_dialog.cc:595 add_route_dialog.cc:616
 #: add_route_dialog.cc:622
@@ -716,7 +716,7 @@ msgstr "音轨的单声道，双声道立体声，或多声道操作"
 
 #: add_route_dialog.cc:110
 msgid "Mono or stereo operation for the track(s)"
-msgstr ""
+msgstr "音轨的单声道/立体声操作"
 
 #: add_route_dialog.cc:112 add_route_dialog.cc:125
 msgid "A group which the track(s) will be assigned to"
@@ -1040,7 +1040,7 @@ msgstr "重新分析数据"
 
 #: application_bar.cc:105
 msgid "Layered"
-msgstr ""
+msgstr "分层"
 
 #: application_bar.cc:106
 msgid "Non-Layered"
@@ -1048,7 +1048,7 @@ msgstr "不分层"
 
 #: application_bar.cc:107
 msgid "Snd on Snd"
-msgstr ""
+msgstr "声音叠加"
 
 #: application_bar.cc:120 editor_actions.cc:653 rc_option_editor.cc:3802
 #: region_editor.cc:77
@@ -1088,11 +1088,11 @@ msgstr "录制："
 
 #: application_bar.cc:170 ardour_ui_ed.cc:518
 msgid "Punch|In"
-msgstr ""
+msgstr "插入录音"
 
 #: application_bar.cc:171 ardour_ui_ed.cc:522
 msgid "Punch|Out"
-msgstr ""
+msgstr "插出录音"
 
 #: application_bar.cc:178
 msgid "Disable PDC"
@@ -1112,7 +1112,7 @@ msgstr "全部静音"
 
 #: application_bar.cc:394
 msgid "Feedgeek"
-msgstr ""
+msgstr "Feedgeek"
 
 #: application_bar.cc:430
 msgid ""
@@ -1122,7 +1122,7 @@ msgid ""
 "the newly recorded region.\n"
 "<b>SoundOnSound</b>: Behaves like <i>Layered</i>, except underlying regions "
 "will be audible."
-msgstr ""
+msgstr "<b>分层</b>：新录音将作为区域添加到现有区域之上的图层。\n<b>非分层</b>：底层区域将被拼接并被新录音的区域替换。\n<b>声音叠加</b>：行为与<b>分层</b>相同，但底层区域仍然可听到。"
 
 #: application_bar.cc:431
 msgid ""
@@ -1172,19 +1172,19 @@ msgid ""
 "This is caused by connecting an output back to some input (feedback), or by "
 "multiple connections from a source to the same output via different paths "
 "(ambiguous latency, record alignment)."
-msgstr ""
+msgstr "点亮时表示端口连接存在问题，可能导致反馈回路或对齐不明确。\n原因可能是把输出连接回了某个输入（反馈），或同一信号源通过不同路径多次连接到同一输出（延迟不明确、录音对齐问题）。"
 
 #: application_bar.cc:436
 msgid ""
 "<b>When enabled</b>, triggering Cues will result in Cue Markers added to the "
 "timeline"
-msgstr ""
+msgstr "<b>启用后</b>，触发 Cue 会在时间线上添加 Cue 标记"
 
 #: application_bar.cc:437
 msgid ""
 "<b>When enabled</b>, Cue Markers will trigger the associated Cue when passed "
 "on the timeline"
-msgstr ""
+msgstr "<b>启用后</b>，时间线经过 Cue 标记时将触发关联的 Cue"
 
 #: application_bar.cc:438
 msgid "Reset All Peak Meters"
@@ -1192,7 +1192,7 @@ msgstr "重置所有峰值计量"
 
 #: application_bar.cc:690
 msgid "No Align"
-msgstr ""
+msgstr "不对齐"
 
 #: application_bar.cc:749 editor_actions.cc:546
 msgid "Unset #%1"
@@ -1222,7 +1222,7 @@ msgstr ""
 
 #: application_bar.cc:925
 msgid "No Latency"
-msgstr ""
+msgstr "无延迟"
 
 #: application_bar.cc:941 application_bar.cc:949
 msgid "SyncSource|Int."
@@ -1234,7 +1234,7 @@ msgstr "启用/禁用外部位置同步"
 
 #: application_bar.cc:956
 msgid "External sync is not possible: video pull up/down is set"
-msgstr ""
+msgstr "无法使用外部同步：已设置视频 pull up/down"
 
 #: ardour_color_dialog.cc:72
 msgid "Color Selection: %1"
@@ -1369,23 +1369,23 @@ msgstr "实时分析器"
 
 #: ardour_ui.cc:345
 msgid "Window|Edit"
-msgstr ""
+msgstr "编辑"
 
 #: ardour_ui.cc:346
 msgid "Window|Mix"
-msgstr ""
+msgstr "混音"
 
 #: ardour_ui.cc:347
 msgid "Window|Prefs"
-msgstr ""
+msgstr "首选项"
 
 #: ardour_ui.cc:348
 msgid "Window|Rec"
-msgstr ""
+msgstr "录音"
 
 #: ardour_ui.cc:349
 msgid "Window|Cue"
-msgstr ""
+msgstr "Cue"
 
 #: ardour_ui.cc:367
 msgid "Your configuration files were copied. You can now restart %1."
@@ -1422,7 +1422,7 @@ msgid ""
 "Indexing Audio Unit Plugin Failed.\n"
 "Automatic AU scanning has been disabled\n"
 "(check with 'auval', then re-enable scanning the in preferences)."
-msgstr ""
+msgstr "索引 Audio Unit 插件失败。\n已禁用自动 AU 扫描\n（先用 'auval' 检查，然后在首选项中重新启用扫描）。"
 
 #: ardour_ui.cc:698 ardour_ui.cc:775 keyeditor.cc:633
 msgid "Could not open temporary file to print bindings (%1)"
@@ -1517,43 +1517,43 @@ msgstr "文件"
 
 #: ardour_ui.cc:1243
 msgid "BWF"
-msgstr ""
+msgstr "BWF"
 
 #: ardour_ui.cc:1246
 msgid "WAV"
-msgstr ""
+msgstr "WAV"
 
 #: ardour_ui.cc:1249
 msgid "WAV64"
-msgstr ""
+msgstr "WAV64"
 
 #: ardour_ui.cc:1252 session_option_editor.cc:205
 msgid "CAF"
-msgstr ""
+msgstr "CAF"
 
 #: ardour_ui.cc:1255
 msgid "AIFF"
-msgstr ""
+msgstr "AIFF"
 
 #: ardour_ui.cc:1258
 msgid "iXML"
-msgstr ""
+msgstr "iXML"
 
 #: ardour_ui.cc:1261 session_option_editor.cc:206
 msgid "RF64"
-msgstr ""
+msgstr "RF64"
 
 #: ardour_ui.cc:1264
 msgid "RF64/WAV"
-msgstr ""
+msgstr "RF64/WAV"
 
 #: ardour_ui.cc:1267
 msgid "MBWF"
-msgstr ""
+msgstr "MBWF"
 
 #: ardour_ui.cc:1270 session_option_editor.cc:210
 msgid "FLAC"
-msgstr ""
+msgstr "FLAC"
 
 #: ardour_ui.cc:1278
 msgid "32-float"
@@ -1582,7 +1582,7 @@ msgstr "按住 Shift 键并单击以清除xrun缓存溢出。"
 
 #: ardour_ui.cc:1342
 msgid "PkBld"
-msgstr ""
+msgstr "PkBld"
 
 #: ardour_ui.cc:1364
 msgid "N/A"
@@ -1629,19 +1629,19 @@ msgstr "不适用"
 
 #: ardour_ui.cc:1475 ardour_ui.cc:1482
 msgid "PDC: %1"
-msgstr ""
+msgstr "PDC: %1"
 
 #: ardour_ui.cc:1476 ardour_ui.cc:1487
 msgid "I/O Latency: %1"
-msgstr ""
+msgstr "I/O 延迟: %1"
 
 #: ardour_ui.cc:1485
 msgid "I/O Latency: %1%2%3"
-msgstr ""
+msgstr "I/O 延迟: %1%2%3"
 
 #: ardour_ui.cc:1485
 msgid "ambiguous"
-msgstr ""
+msgstr "不明确"
 
 #: ardour_ui.cc:1524
 msgid "You cannot add a track without a session already loaded."
@@ -1689,7 +1689,7 @@ msgid ""
 "You have one more tracks enabled for cue recording.\n"
 "\n"
 "You cannot simultaneously record cues and to the timeline."
-msgstr ""
+msgstr "你有多个音轨已启用 Cue 录音。\n\n无法同时录制 Cue 和时间线。"
 
 #: ardour_ui.cc:1793
 msgid ""
@@ -1814,15 +1814,15 @@ msgstr "您无法添加音轨或总线，因为尚未加载会话。"
 
 #: ardour_ui.cc:2865
 msgid "Audio Channels for new track:"
-msgstr ""
+msgstr "新音轨的音频通道数:"
 
 #: ardour_ui.cc:2865
 msgid "Audio Channels for new bus:"
-msgstr ""
+msgstr "新总线的音频通道数:"
 
 #: ardour_ui.cc:2873
 msgid "Custom Channel"
-msgstr ""
+msgstr "自定义通道"
 
 #: ardour_ui.cc:2929
 msgid ""
@@ -1867,7 +1867,7 @@ msgid ""
 "modifying the windows registry. A tool to do that conveniently can be found "
 "<a href=\"https://helpcenter.steinberg.de/hc/en-us/articles/13338094735762-"
 "Error-message-on-Windows-MMCSS-priority-cannot-be-set\">here</a>."
-msgstr ""
+msgstr "<b>无法设置 MMCSS 优先级！</b>\n\nWindows 多媒体类计划程序服务（MMCSS）用于时间敏感的音频处理。默认情况下，Microsoft 将 MMCSS 线程数限制为 32，且已达到该上限。\n\n你可以在首选项 > 性能中减少进程线程数，但这可能不够，因为音频和 MIDI I/O 也会使用 MMCSS 线程。\n一种解决方法是通过修改 Windows 注册表来增加可用的 MMCSS 线程数。可在此处找到便捷工具：<a href=\"https://helpcenter.steinberg.de/hc/en-us/articles/13338094735762-Error-message-on-Windows-MMCSS-priority-cannot-be-set\">这里</a>。"
 
 #: ardour_ui.cc:3015
 msgid "Crash Recovery"
@@ -1881,7 +1881,7 @@ msgid ""
 "\n"
 "%1 can recover any changes for\n"
 "you or it can ignore them.\n"
-msgstr ""
+msgstr "该工程似乎在 %1 或计算机关机时\n未保存就被修改，或正处于录音过程中。\n\n%1 可以为你恢复这些更改，\n也可以忽略它们。\n"
 
 #: ardour_ui.cc:3027
 msgid "Ignore crash data"
@@ -1912,7 +1912,7 @@ msgstr "[信息]： "
 msgid ""
 "Left-Click to show the %1 window\n"
 "Right-click to show more options"
-msgstr ""
+msgstr "左键点击显示 %1 窗口\n右键点击显示更多选项"
 
 #: ardour_ui2.cc:341 rc_option_editor.cc:2637 rc_option_editor.cc:2650
 #: rc_option_editor.cc:2663 rc_option_editor.cc:2668 rc_option_editor.cc:2670
@@ -1966,35 +1966,35 @@ msgstr "名称"
 
 #: ardour_ui_aaf.cc:486
 msgid "AAF: Destination '%1' already exists."
-msgstr ""
+msgstr "AAF: 目标 '%1' 已存在。"
 
 #: ardour_ui_aaf.cc:498
 msgid "AAF: Could not prepare media cache: %1"
-msgstr ""
+msgstr "AAF: 无法准备媒体缓存: %1"
 
 #: ardour_ui_aaf.cc:527
 msgid "AAF: Could not start [dummy] engine for AAF import ."
-msgstr ""
+msgstr "AAF: 无法为 AAF 导入启动 [虚拟] 引擎。"
 
 #: ardour_ui_aaf.cc:540
 msgid "AAF: Could not create new session for AAF import ."
-msgstr ""
+msgstr "AAF: 无法为 AAF 导入创建新工程。"
 
 #: ardour_ui_aaf.cc:603
 msgid "AAF: Clip has no essence."
-msgstr ""
+msgstr "AAF: 剪辑没有媒体内容。"
 
 #: ardour_ui_aaf.cc:616
 msgid "AAF: Audio essence pointer is missing an audio essence file entry"
-msgstr ""
+msgstr "AAF: 音频内容指针缺少音频内容文件条目"
 
 #: ardour_ui_aaf.cc:656
 msgid "AAF: Could not create new region for clip '%1': Region has no source"
-msgstr ""
+msgstr "AAF: 无法为剪辑 '%1' 创建新区域：区域没有源文件"
 
 #: ardour_ui_aaf.cc:663
 msgid "AAF: Could not create new region for clip '%1'"
-msgstr ""
+msgstr "AAF: 无法为剪辑 '%1' 创建新区域"
 
 #: ardour_ui_access_web.cc:54
 msgid ""
@@ -2045,7 +2045,7 @@ msgstr "退出 %1？"
 
 #: ardour_ui_dependents.cc:255
 msgid "Setting up GUI"
-msgstr ""
+msgstr "正在设置界面"
 
 #: ardour_ui_dependents.cc:266
 msgid "UI: cannot setup editor"
@@ -2057,11 +2057,11 @@ msgstr "UI（用户界面）：无法设置混音器"
 
 #: ardour_ui_dependents.cc:276
 msgid "UI: cannot setup recorder"
-msgstr ""
+msgstr "界面: 无法设置录音器"
 
 #: ardour_ui_dependents.cc:281
 msgid "UI: cannot setup trigger"
-msgstr ""
+msgstr "界面: 无法设置触发器"
 
 #: ardour_ui_dependents.cc:286
 msgid "UI: cannot setup meterbridge"
@@ -2319,7 +2319,7 @@ msgstr "清空回收站"
 
 #: ardour_ui_ed.cc:310
 msgid "Print Keyboard Shortcuts"
-msgstr ""
+msgstr "打印键盘快捷键"
 
 #: ardour_ui_ed.cc:318
 msgid "Quit"
@@ -2486,43 +2486,43 @@ msgstr "转至计时点"
 
 #: ardour_ui_ed.cc:447 ardour_ui_ed.cc:450
 msgid "Begin/End Numpad Marker Jump"
-msgstr ""
+msgstr "开始/结束小键盘标记跳转"
 
 #: ardour_ui_ed.cc:453
 msgid "Toggle Roll"
-msgstr ""
+msgstr "切换播放"
 
 #: ardour_ui_ed.cc:459
 msgid "Fast Forward"
-msgstr ""
+msgstr "快进"
 
 #: ardour_ui_ed.cc:462
 msgid "Record Enable"
-msgstr ""
+msgstr "录音使能"
 
 #: ardour_ui_ed.cc:465
 msgid "Toggle Auto Loop"
-msgstr ""
+msgstr "切换自动循环"
 
 #: ardour_ui_ed.cc:468
 msgid "Stop Recording & Loop"
-msgstr ""
+msgstr "停止录音并循环"
 
 #: ardour_ui_ed.cc:471
 msgid "Toggle Punch"
-msgstr ""
+msgstr "切换穿入"
 
 #: ardour_ui_ed.cc:474
 msgid "Toggle Metronome"
-msgstr ""
+msgstr "切换节拍器"
 
 #: ardour_ui_ed.cc:477
 msgid "Toggle Auto Return"
-msgstr ""
+msgstr "切换自动返回"
 
 #: ardour_ui_ed.cc:480
 msgid "Toggle Follow Edits"
-msgstr ""
+msgstr "切换跟随编辑"
 
 #: ardour_ui_ed.cc:484
 msgid "Focus On Clock"
@@ -2579,7 +2579,7 @@ msgstr "识别声（节拍器）"
 
 #: ardour_ui_ed.cc:532
 msgid "Click when Recording"
-msgstr ""
+msgstr "录音时咔哒声"
 
 #: ardour_ui_ed.cc:535
 msgid "Auto Input"
@@ -2599,11 +2599,11 @@ msgstr "禁用延迟补偿"
 
 #: ardour_ui_ed.cc:551
 msgid "Reset Mixer Meter Peaks"
-msgstr ""
+msgstr "重置混音器电平表峰值"
 
 #: ardour_ui_ed.cc:554
 msgid "Reset All Meter Peak Hold"
-msgstr ""
+msgstr "重置所有电平表峰值保持"
 
 #: ardour_ui_ed.cc:557
 msgid "Monitor Section"
@@ -2671,27 +2671,27 @@ msgstr "跳到下一个标记"
 
 #: ardour_ui_ed.cc:633
 msgid "Jump to Previous Location Mark"
-msgstr ""
+msgstr "跳转到上一个位置标记"
 
 #: ardour_ui_ed.cc:637
 msgid "Jump to Next Location Mark"
-msgstr ""
+msgstr "跳转到下一个位置标记"
 
 #: ardour_ui_ed.cc:641
 msgid "Jump to Previous Range"
-msgstr ""
+msgstr "跳转到上一个范围"
 
 #: ardour_ui_ed.cc:645
 msgid "Jump to Next Range"
-msgstr ""
+msgstr "跳转到下一个范围"
 
 #: ardour_ui_ed.cc:649
 msgid "Jump to Previous Arrangement Mark"
-msgstr ""
+msgstr "跳转到上一个编排标记"
 
 #: ardour_ui_ed.cc:653
 msgid "Jump to Next Arrangement Mark"
-msgstr ""
+msgstr "跳转到下一个编排标记"
 
 #: ardour_ui_ed.cc:659
 msgid "Locate to Mark %1"
@@ -2759,11 +2759,11 @@ msgstr "移除指针处的标记"
 
 #: ardour_ui_ed.cc:723
 msgid "Add Arrangement Mark at Playhead"
-msgstr ""
+msgstr "在播放头处添加编排标记"
 
 #: ardour_ui_ed.cc:726
 msgid "Add BBT Marker from Playhead"
-msgstr ""
+msgstr "从播放头添加 BBT 标记"
 
 #: ardour_ui_ed.cc:729
 msgid "Nudge Next Later"
@@ -2943,11 +2943,11 @@ msgstr "文件格式"
 
 #: ardour_ui_ed.cc:942
 msgid "Total I/O Latency"
-msgstr ""
+msgstr "总 I/O 延迟"
 
 #: ardour_ui_ed.cc:943
 msgid "Plugin Latency"
-msgstr ""
+msgstr "插件延迟"
 
 #: ardour_ui_ed.cc:944
 msgid "Timecode Format"
@@ -2989,7 +2989,7 @@ msgstr "%1 现在无声"
 msgid ""
 "Please consider paying for a copy of %1 - you can pay whatever you want.\n"
 "Download the unrestricted build after paying..."
-msgstr ""
+msgstr "请考虑为 %1 付费——金额由你决定。\n付费后下载无限制版本..."
 
 #: ardour_ui_engine.cc:69
 msgid "Better yet become a subscriber - subscriptions start at US$1 per month."
@@ -3039,7 +3039,7 @@ msgstr ""
 msgid ""
 "It is not possible to use JACK as the sync source\n"
 " when the vari-speed is enabled."
-msgstr ""
+msgstr "启用变速（vari-speed）时\n无法使用 JACK 作为同步源。"
 
 #: ardour_ui_session.cc:95 startup_fsm.cc:918
 msgid ""
@@ -3061,7 +3061,7 @@ msgstr "解压缩会话档案失败：%1"
 
 #: ardour_ui_session.cc:206
 msgid "Extracting AAF failed"
-msgstr ""
+msgstr "提取 AAF 失败"
 
 #: ardour_ui_session.cc:262 ardour_ui_session.cc:295 ardour_ui_session.cc:911
 #: session_dialog.cc:1077 session_dialog.cc:1612 startup_fsm.cc:873
@@ -3103,7 +3103,7 @@ msgstr "载入错误"
 
 #: ardour_ui_session.cc:475
 msgid "Session not loaded"
-msgstr ""
+msgstr "工程未加载"
 
 #: ardour_ui_session.cc:491
 msgid ""
@@ -3113,7 +3113,7 @@ msgid ""
 "Code: %4\n"
 "What: %5\n"
 "%6%7"
-msgstr ""
+msgstr "工程 \"%1（快照 %2）\" 加载失败。\nGlib 错误\n域: %3\n代码: %4\n内容: %5\n%6%7"
 
 #: ardour_ui_session.cc:515
 msgid "Session \"%1 (snapshot %2)\" did not load successfully.%3%4"
@@ -3169,11 +3169,11 @@ msgid ""
 "Code: %3\n"
 "What: %4\n"
 "%5%6"
-msgstr ""
+msgstr "无法在 \"%1\" 中创建工程。\n\nGlib 错误\n域: %2\n代码: %3\n内容: %4\n%5%6"
 
 #: ardour_ui_session.cc:761
 msgid "Could not create session in \"%1\": %2%3"
-msgstr ""
+msgstr "无法在 \"%1\" 中创建工程: %2%3"
 
 #: ardour_ui_session.cc:815
 msgid "Abort saving snapshot"
@@ -3265,37 +3265,37 @@ msgstr "Save As failed: %1 另存已失败：%1"
 
 #: ardour_ui_session.cc:1102
 msgid "Session Archiving failed. See Log window for further info."
-msgstr ""
+msgstr "工程归档失败。详见日志窗口。"
 
 #: ardour_ui_session.cc:1105
 msgid ""
 "Session Archiving failed.\n"
 "Cannot create archive file in destination folder."
-msgstr ""
+msgstr "工程归档失败。\n无法在目标文件夹创建归档文件。"
 
 #: ardour_ui_session.cc:1108
 msgid ""
 "Session Archiving failed.\n"
 "Cannot write archive. Disk full or file size exceeded."
-msgstr ""
+msgstr "工程归档失败。\n无法写入归档。磁盘已满或超出文件大小限制。"
 
 #: ardour_ui_session.cc:1111
 msgid ""
 "Session Archiving failed.\n"
 "Cannot setup LZMA compression."
-msgstr ""
+msgstr "工程归档失败。\n无法设置 LZMA 压缩。"
 
 #: ardour_ui_session.cc:1114
 msgid ""
 "Session Archiving failed.\n"
 "Cannot setup initialze streaming archive."
-msgstr ""
+msgstr "工程归档失败。\n无法初始化流式归档。"
 
 #: ardour_ui_session.cc:1144
 msgid ""
 "The currently loaded session name cannot be used as new snapshot.\n"
 "Just save the session for this operation."
-msgstr ""
+msgstr "当前加载的工程名称不能用作新快照。\n直接保存工程即可完成此操作。"
 
 #: ardour_ui_session.cc:1152
 msgid ""
@@ -3390,11 +3390,11 @@ msgid ""
 "This session was created with a sample rate of %1 Hz, but %2 is currently "
 "running at %3 Hz. If you load this session, audio will be resampled, which "
 "reduces quality.\n"
-msgstr ""
+msgstr "该工程创建时的采样率为 %1 Hz，但 %2 当前运行在 %3 Hz。如果加载该工程，音频将被重采样，这会降低音质。\n"
 
 #: ardour_ui_startup.cc:199
 msgid "Reconfigure Engine"
-msgstr ""
+msgstr "重新配置引擎"
 
 #: ardour_ui_startup.cc:201
 msgid "Do not load session"
@@ -3411,7 +3411,7 @@ msgid ""
 "Audio is resampled for both playback and recording to match the sampling "
 "rate, which reduces quality. Reconfigure the Audio Engine in Menu > Window > "
 "Audio/Midi Setup"
-msgstr ""
+msgstr "该工程创建时的采样率为 %1 Hz，但 %2 当前运行在 %3 Hz。\n播放和录音都会对音频进行重采样以匹配采样率，这会降低音质。请在菜单 > 窗口 > 音频/MIDI 设置中重新配置音频引擎"
 
 #: ardour_ui_startup.cc:446
 msgid "NSM: initialization failed"
@@ -3437,27 +3437,27 @@ msgid ""
 "Here are a few hints at what might be wrong:\n"
 "\n"
 "%2"
-msgstr ""
+msgstr "<span font_size=\"large\" font_weight=\"bold\">发生了严重错误。%1 无法继续。</span>\n\n以下是一些可能的故障提示：\n\n%2"
 
 #: ardour_ui_startup.cc:537
 msgid "%1: Unrecoverable Error"
-msgstr ""
+msgstr "%1: 不可恢复的错误"
 
 #: ardour_ui_startup.cc:589
 msgid "Detecting Audio/MIDI Devices"
-msgstr ""
+msgstr "正在检测音频/MIDI 设备"
 
 #: ardour_ui_startup.cc:590
 msgid "Detecting Audio/MIDI Devices..."
-msgstr ""
+msgstr "正在检测音频/MIDI 设备..."
 
 #: ardour_ui_startup.cc:600
 msgid "Audio/MIDI Devices detection complete. Elapsed time: %1 ms"
-msgstr ""
+msgstr "音频/MIDI 设备检测完成。耗时: %1 毫秒"
 
 #: ardour_ui_startup.cc:601
 msgid "Continuing Startup..."
-msgstr ""
+msgstr "继续启动..."
 
 #: ardour_ui_startup.cc:696 new_user_wizard.cc:333
 msgid "%1 is ready for use"
@@ -3556,7 +3556,7 @@ msgstr "对齐视频起点到 %1 [样本]"
 
 #: audio_clock.cc:126 audio_clock.cc:127
 msgid "0000000000000"
-msgstr ""
+msgstr "0000000000000"
 
 #: audio_clock.cc:1005
 msgid "Change current tempo"
@@ -3581,7 +3581,7 @@ msgstr "速率"
 #: audio_clock.cc:1130
 #, c-format
 msgid "%+.4f%%"
-msgstr ""
+msgstr "%+.4f%%"
 
 #: audio_clock.cc:1131
 msgid "Pull"
@@ -3626,27 +3626,27 @@ msgstr "复制到剪贴板"
 
 #: audio_region_editor.cc:62
 msgid "Polarity Invert"
-msgstr ""
+msgstr "极性反转"
 
 #: audio_region_editor.cc:63
 msgid "Fade before Fx"
-msgstr ""
+msgstr "效果器前淡变"
 
 #: audio_region_editor.cc:64
 msgid "Show on Touch"
-msgstr ""
+msgstr "触摸时显示"
 
 #: audio_region_editor.cc:68
 msgid "Region gain"
-msgstr ""
+msgstr "区域增益"
 
 #: audio_region_editor.cc:72
 msgid "Peak Amplitude"
-msgstr ""
+msgstr "峰值幅度"
 
 #: audio_region_editor.cc:76
 msgid "Region Line:"
-msgstr ""
+msgstr "区域线:"
 
 #: audio_region_editor.cc:100 rhythm_ferret.cc:140 rhythm_ferret.cc:157
 msgid "dB"
@@ -3662,20 +3662,20 @@ msgstr "dBFS（分贝振幅）"
 
 #: audio_region_editor.cc:125
 msgid "Invert the signal polarity (180deg phase shift)"
-msgstr ""
+msgstr "反转信号极性（180 度相移）"
 
 #: audio_region_editor.cc:126
 msgid ""
 "Apply region effects after the region fade.\n"
 "This is useful if the effect(s) have tail, which would otherwise be faded "
 "out by the region fade (e.g. reverb, delay)"
-msgstr ""
+msgstr "在区域淡变之后应用区域效果。\n如果效果器有尾音（如混响、延迟），这会很有用，否则尾音会被区域淡变消除"
 
 #: audio_region_editor.cc:127
 msgid ""
 "When touching a control in a region effect plugin UI, the corresponding "
 "region-automation line is shown the editor, and edit mode is set to 'draw'."
-msgstr ""
+msgstr "在区域效果插件界面中触摸控件时，编辑器中会显示对应的区域自动化线，并将编辑模式设为“绘制”。"
 
 #: audio_region_editor.cc:143 strip_silence_dialog.cc:127
 #: strip_silence_dialog.cc:316
@@ -3684,7 +3684,7 @@ msgstr "分析中"
 
 #: audio_region_editor.cc:304 audio_region_editor.cc:312
 msgid "Gain Envelope"
-msgstr ""
+msgstr "增益包络"
 
 #: audio_region_view.cc:1541
 msgid "add gain control point"
@@ -3692,35 +3692,35 @@ msgstr "添加增益控制点"
 
 #: audio_trigger_properties_box.cc:74
 msgid "Stretch"
-msgstr ""
+msgstr "伸缩"
 
 #: audio_trigger_properties_box.cc:78
 msgid "BPM:"
-msgstr ""
+msgstr "BPM:"
 
 #: audio_trigger_properties_box.cc:83
 msgid "/2"
-msgstr ""
+msgstr "/2"
 
 #: audio_trigger_properties_box.cc:86
 msgid "x2"
-msgstr ""
+msgstr "x2"
 
 #: audio_trigger_properties_box.cc:92 audio_trigger_properties_box.cc:125
 msgid "Clip Length:"
-msgstr ""
+msgstr "剪辑长度:"
 
 #: audio_trigger_properties_box.cc:94 slot_properties_box.cc:336
 msgid "(beats)"
-msgstr ""
+msgstr "（拍）"
 
 #: audio_trigger_properties_box.cc:102
 msgid "Length in Bars:"
-msgstr ""
+msgstr "小节长度:"
 
 #: audio_trigger_properties_box.cc:109
 msgid "Stretch Options"
-msgstr ""
+msgstr "伸缩选项"
 
 #: audio_trigger_properties_box.cc:119 add_video_dialog.cc:164
 msgid "Start:"
@@ -3730,33 +3730,33 @@ msgstr "起点："
 msgid ""
 "<b>If enabled</b>, the clip will be stretched to match the current timeline "
 "tempo"
-msgstr ""
+msgstr "<b>启用后</b>，剪辑将被伸缩以匹配当前时间线速度"
 
 #: audio_trigger_properties_box.cc:158
 msgid ""
 "Select Crisp for drum loops, Smooth for sustained notes, or Mixed if the "
 "clip has both"
-msgstr ""
+msgstr "鼓循环选 Crisp（清晰），持续音符选 Smooth（平滑），两者都有选 Mixed（混合）"
 
 #: audio_trigger_properties_box.cc:159
 msgid "Length of the clip, in beats. Changing this will change the tempo"
-msgstr ""
+msgstr "剪辑的长度（以拍为单位）。更改此项会改变速度"
 
 #: audio_trigger_properties_box.cc:160
 msgid ""
 "Click to halve the tempo for the clip. This will result in it playing faster "
 "when stretched on the timeline"
-msgstr ""
+msgstr "点击将剪辑速度减半。这会使剪辑在时间线上伸缩时播放更快"
 
 #: audio_trigger_properties_box.cc:161
 msgid ""
 "Click to double the tempo for the clip. This will result in it playing "
 "slower when stretched on the timeline"
-msgstr ""
+msgstr "点击将剪辑速度加倍。这会使剪辑在时间线上伸缩时播放更慢"
 
 #: audio_trigger_properties_box.cc:250
 msgid "Clip Tempo, used for stretching. Estimated tempo (from file) was: %1"
-msgstr ""
+msgstr "剪辑速度，用于伸缩。估计速度（来自文件）为: %1"
 
 #: automation_controller.cc:315 automation_controller.cc:331
 msgid "Select Note..."
@@ -3785,7 +3785,7 @@ msgstr "移除控制点"
 
 #: automation_line.cc:1383 automation_line.cc:1453 automation_line.cc:1480
 msgid "Ignoring illegal points on EditorAutomationLine \"%1\""
-msgstr ""
+msgstr "忽略编辑器自动化线 \"%1\" 上的非法点"
 
 #: automation_line.cc:1882 automation_region_view.cc:220
 msgid "add automation event"
@@ -3830,7 +3830,7 @@ msgstr "隐藏音轨"
 
 #: automation_time_axis.cc:473 meter_patterns.cc:119
 msgid "???"
-msgstr ""
+msgstr "???"
 
 #: automation_time_axis.cc:533
 msgid "clear automation"
@@ -3846,11 +3846,11 @@ msgstr "手动"
 
 #: automation_time_axis.cc:658
 msgid "Lollipops"
-msgstr ""
+msgstr "棒棒糖视图"
 
 #: automation_time_axis.cc:662
 msgid "Line"
-msgstr ""
+msgstr "线"
 
 #: automation_time_axis.cc:674 midi_tracer.cc:64 mixer_ui.cc:4424
 #: pianoroll.cc:2138 rc_option_editor.cc:4453 rc_option_editor.cc:4458
@@ -3890,30 +3890,29 @@ msgstr "插值法"
 
 #: bbt_marker_dialog.cc:33
 msgid "New Music Time"
-msgstr ""
+msgstr "新音乐时间"
 
 #: bbt_marker_dialog.cc:37 bbt_marker_dialog.cc:51 cue_editor.cc:509
 #: cue_editor.cc:780 editing_context.cc:84 editing_context.cc:109
-#, fuzzy
 msgid "Bar"
 msgid_plural "Bars"
 msgstr[0] "小节"
 
 #: bbt_marker_dialog.cc:38 bbt_marker_dialog.cc:52
 msgid "Beat"
-msgstr ""
+msgstr "拍"
 
 #: bbt_marker_dialog.cc:47
 msgid "Edit Music Time"
-msgstr ""
+msgstr "编辑音乐时间"
 
 #: bbt_marker_dialog.cc:97
 msgid "Add Marker"
-msgstr ""
+msgstr "添加标记"
 
 #: bbt_marker_dialog.cc:99
 msgid "Save Changes"
-msgstr ""
+msgstr "保存更改"
 
 #: bundle_manager.cc:194
 msgid "Disassociate"
@@ -3969,113 +3968,113 @@ msgstr "重命名声道"
 
 #: chord_box.cc:59
 msgid "Arpeggiate"
-msgstr ""
+msgstr "琶音"
 
 #: chord_box.cc:60
 msgid "3-Note Chords (Triads)"
-msgstr ""
+msgstr "三音和弦（三和弦）"
 
 #: chord_box.cc:61
 msgid "4-Note Chords (Tetrads)"
-msgstr ""
+msgstr "四音和弦（四和弦）"
 
 #: chord_box.cc:62
 msgid "Extended Chords"
-msgstr ""
+msgstr "扩展和弦"
 
 #: chord_box.cc:63
 msgid "Inversions"
-msgstr ""
+msgstr "转位"
 
 #: chord_box.cc:64
 msgid "Drop Notes"
-msgstr ""
+msgstr "省略音符"
 
 #: chord_box.cc:77 scale_dialog.cc:90
 msgid "Twelve Tone"
-msgstr ""
+msgstr "十二音"
 
 #: chord_box.cc:274
 msgid "Move Up"
-msgstr ""
+msgstr "上移"
 
 #: chord_box.cc:276
 msgid "Move the lowest pitch in the selected chord up by 1 octave"
-msgstr ""
+msgstr "将所选和弦中最低的音上移 1 个八度"
 
 #: chord_box.cc:281
 msgid "Move Down"
-msgstr ""
+msgstr "下移"
 
 #: chord_box.cc:283
 msgid "Move the highest pitch in the selected chord down by 1 octave"
-msgstr ""
+msgstr "将所选和弦中最高的音下移 1 个八度"
 
 #: chord_box.cc:298
 msgid "Drop 2"
-msgstr ""
+msgstr "省略 2"
 
 #: chord_box.cc:299
 msgid "Move the 2nd lowest pitch in the selected chord down by 1 octave"
-msgstr ""
+msgstr "将所选和弦中次低的音下移 1 个八度"
 
 #: chord_box.cc:305
 msgid "Drop 3"
-msgstr ""
+msgstr "省略 3"
 
 #: chord_box.cc:306
 msgid "Move the 3rd lowest pitch in the selected chord down by 1 octave"
-msgstr ""
+msgstr "将所选和弦中第三低的音下移 1 个八度"
 
 #: chord_box.cc:313
 msgid "Drop 2 + 4"
-msgstr ""
+msgstr "省略 2 + 4"
 
 #: chord_box.cc:314
 msgid ""
 "Move the 2nd &amp; 4th lowest pitches in the selected chord down by 1 octave "
 "(tetrads only)"
-msgstr ""
+msgstr "将所选和弦中第二和第四低的音下移 1 个八度（仅限四和弦）"
 
 #: chord_dialog.cc:36
 msgid "Chord Editor"
-msgstr ""
+msgstr "和弦编辑器"
 
 #: chord_dialog.cc:39
 msgid "Add a new chord"
-msgstr ""
+msgstr "添加新和弦"
 
 #: chord_dialog.cc:44
 msgid "Select a chord below"
-msgstr ""
+msgstr "在下方选择一个和弦"
 
 #: chord_editor.cc:39
 msgid "Canonical name"
-msgstr ""
+msgstr "规范名称"
 
 #: chord_editor.cc:40
 msgid "Preferred short name"
-msgstr ""
+msgstr "首选简称"
 
 #: chord_editor.cc:41
 msgid "Other names"
-msgstr ""
+msgstr "其他名称"
 
 #: chord_editor.cc:70
 msgid "Long, maximally descriptive, canonical name for this chord"
-msgstr ""
+msgstr "该和弦的完整描述性规范名称"
 
 #: chord_editor.cc:71
 msgid "Your preferred short name for this chord"
-msgstr ""
+msgstr "你为该和弦指定的首选简称"
 
 #: chord_editor.cc:72
 msgid "Comma-separated list of other names for this chord (optional)"
-msgstr ""
+msgstr "该和弦的其他名称列表（用逗号分隔，可选）"
 
 #: chord_editor.cc:86
 msgid "Chord contains the following intervals from root"
-msgstr ""
+msgstr "和弦包含以下相对根音的音程"
 
 #: color_theme_manager.cc:61
 msgid "Restore Defaults"
@@ -4119,7 +4118,7 @@ msgstr "控制点"
 
 #: control_point_dialog.cc:39
 msgid "Apply to selected points"
-msgstr ""
+msgstr "应用到所选点"
 
 #: control_point_dialog.cc:49
 msgid "on"
@@ -4139,7 +4138,7 @@ msgid ""
 "points on the same line as the point being edited.\n"
 "\n"
 "<b>When disabled</b> only the current automation point is modified."
-msgstr ""
+msgstr "<b>启用后</b>，给定的值将应用于与正在编辑的点同一条线上的所有所选自动化点。\n\n<b>禁用时</b>，仅修改当前自动化点。"
 
 #: control_slave_ui.cc:52
 msgid "VCA Assign"
@@ -4157,39 +4156,39 @@ msgstr "撤销指定全部"
 msgid ""
 "Click to launch all clips in this row\n"
 "Right-click to select properties for all clips in this row"
-msgstr ""
+msgstr "点击启动此行中的所有剪辑\n右键选择此行中所有剪辑的属性"
 
 #: cuebox_ui.cc:257
 msgid "Jump..."
-msgstr ""
+msgstr "跳转..."
 
 #: cuebox_ui.cc:294 trigger_master.cc:352 trigger_master.cc:713
 msgid "Set All Follow Actions..."
-msgstr ""
+msgstr "设置全部跟随动作..."
 
 #: cuebox_ui.cc:295 trigger_master.cc:353 trigger_master.cc:714
 msgid "Set All Launch Styles..."
-msgstr ""
+msgstr "设置全部启动样式..."
 
 #: cuebox_ui.cc:296 trigger_master.cc:354 trigger_master.cc:715
 msgid "Set All Quantizations..."
-msgstr ""
+msgstr "设置全部量化..."
 
 #: cuebox_ui.cc:298 trigger_master.cc:356
 msgid "Set All Colors..."
-msgstr ""
+msgstr "设置全部颜色..."
 
 #: cuebox_ui.cc:300 trigger_master.cc:358 trigger_master.cc:717
 msgid "Clear All..."
-msgstr ""
+msgstr "全部清除..."
 
 #: cuebox_ui.cc:476
 msgid "CueBox for XXXX"
-msgstr ""
+msgstr "CueBox for XXXX"
 
 #: cue_editor.cc:56
 msgid "Record:"
-msgstr ""
+msgstr "录音:"
 
 #: cue_editor.cc:57 editor_route_groups.cc:99 mixer_strip.cc:1786
 #: meter_strip.cc:396 route_list_base.cc:209 route_time_axis.cc:2467
@@ -4199,51 +4198,51 @@ msgstr "独"
 
 #: cue_editor.cc:450
 msgid "Zoom to full clip"
-msgstr ""
+msgstr "缩放到完整剪辑"
 
 #: cue_editor.cc:451
 msgid "Toggle between drum and regular note drawing"
-msgstr ""
+msgstr "在鼓和普通音符绘制之间切换"
 
 #: cue_editor.cc:482
 msgid "Play this clip from the top"
-msgstr ""
+msgstr "从头播放此剪辑"
 
 #: cue_editor.cc:483
 msgid "Loop the range of this clip"
-msgstr ""
+msgstr "循环此剪辑的范围"
 
 #: cue_editor.cc:484
 msgid "Solo the track containing this clip"
-msgstr ""
+msgstr "独奏包含此剪辑的音轨"
 
 #: cue_editor.cc:490
 msgid "Launch selected clip"
-msgstr ""
+msgstr "启动所选剪辑"
 
 #: cue_editor.cc:500
 msgid "Record clip"
-msgstr ""
+msgstr "录制剪辑"
 
 #: cue_editor.cc:501
 msgid "Record length"
-msgstr ""
+msgstr "录制长度"
 
 #: cue_editor.cc:506 cue_editor.cc:513 cue_editor.cc:514 cue_editor.cc:777
 msgid "Until Stopped"
-msgstr ""
+msgstr "直到停止"
 
 #: cue_editor.cc:608
 msgid "loop region"
-msgstr ""
+msgstr "循环区域"
 
 #: cue_editor.cc:2027
 msgid "trim region front"
-msgstr ""
+msgstr "修剪区域前端"
 
 #: cue_editor.cc:2049
 msgid "trim region end"
-msgstr ""
+msgstr "修剪区域末端"
 
 #: dsp_stats_ui.cc:43 idleometer.cc:43 panner_ui.cc:415 plugin_selector.cc:288
 #: plugin_ui.cc:533 plugin_dspload_ui.cc:37 rc_option_editor.cc:773
@@ -4253,23 +4252,23 @@ msgstr "预设"
 
 #: dsp_stats_ui.cc:58
 msgid "Buffer size: "
-msgstr ""
+msgstr "缓冲区大小: "
 
 #: dsp_stats_ui.cc:62
 msgid "Idle: "
-msgstr ""
+msgstr "空闲: "
 
 #: dsp_stats_ui.cc:66
 msgid "DSP: "
-msgstr ""
+msgstr "DSP: "
 
 #: dsp_stats_ui.cc:72
 msgid "Engine: "
-msgstr ""
+msgstr "引擎: "
 
 #: dsp_stats_ui.cc:79
 msgid "Session: "
-msgstr ""
+msgstr "工程: "
 
 #: dsp_stats_ui.cc:90
 msgid ""
@@ -4278,7 +4277,7 @@ msgid ""
 "This is more important in determining system load\n"
 "than an average. To see average values, mouse-over\n"
 "any line:"
-msgstr ""
+msgstr "下方显示的测量值均为<b>最坏情况</b>。\n\n这对判断系统负载比平均值更重要。\n要查看平均值，请将鼠标悬停在各行上:"
 
 #: dsp_stats_ui.cc:144 timectl_gui.cc:50
 msgid "msec"
@@ -4286,19 +4285,19 @@ msgstr "毫秒"
 
 #: dsp_stats_ui.cc:145
 msgid "usec"
-msgstr ""
+msgstr "微秒"
 
 #: dsp_stats_ui.cc:146
 msgid "average"
-msgstr ""
+msgstr "平均"
 
 #: dsp_stats_ui.cc:147
 msgid "std dev"
-msgstr ""
+msgstr "标准差"
 
 #: dsp_stats_ui.cc:287
 msgid "No session loaded"
-msgstr ""
+msgstr "未加载工程"
 
 #: duplicate_routes_dialog.cc:36
 msgid "Duplicate Tracks/Busses"
@@ -4470,43 +4469,43 @@ msgstr "CD 框架"
 
 #: editing_context.cc:116
 msgid "1/3 Note"
-msgstr ""
+msgstr "1/3 音符"
 
 #: editing_context.cc:117
 msgid "1/6 Note"
-msgstr ""
+msgstr "1/6 音符"
 
 #: editing_context.cc:118
 msgid "1/12 Note"
-msgstr ""
+msgstr "1/12 音符"
 
 #: editing_context.cc:119
 msgid "1/24 Note"
-msgstr ""
+msgstr "1/24 音符"
 
 #: editing_context.cc:120
 msgid "1/5 Note"
-msgstr ""
+msgstr "1/5 音符"
 
 #: editing_context.cc:121
 msgid "1/10 Note"
-msgstr ""
+msgstr "1/10 音符"
 
 #: editing_context.cc:122
 msgid "1/20 Note"
-msgstr ""
+msgstr "1/20 音符"
 
 #: editing_context.cc:123
 msgid "1/7 Note"
-msgstr ""
+msgstr "1/7 音符"
 
 #: editing_context.cc:124
 msgid "1/14 Note"
-msgstr ""
+msgstr "1/14 音符"
 
 #: editing_context.cc:125
 msgid "1/28 Note"
-msgstr ""
+msgstr "1/28 音符"
 
 #: editing_context.cc:134 mono_panner_editor.cc:45
 msgid "Left"
@@ -4539,7 +4538,7 @@ msgstr "跟随指针"
 
 #: editing_context.cc:168 editing_context.cc:2586
 msgid "MIDI|Ch:"
-msgstr ""
+msgstr "MIDI|通道:"
 
 #: editing_context.cc:236
 msgid "Snap"
@@ -4547,15 +4546,15 @@ msgstr "吸附"
 
 #: editing_context.cc:246
 msgid "Note Length to Draw (AUTO uses the current Grid setting)"
-msgstr ""
+msgstr "绘制音符的长度（AUTO 使用当前网格设置）"
 
 #: editing_context.cc:247
 msgid "Note Velocity to Draw (AUTO uses the nearest note's velocity)"
-msgstr ""
+msgstr "绘制音符的力度（AUTO 使用最近音符的力度）"
 
 #: editing_context.cc:248
 msgid "Note Channel to Draw (AUTO uses the nearest note's channel)"
-msgstr ""
+msgstr "绘制音符的通道（AUTO 使用最近音符的通道）"
 
 #: editing_context.cc:249
 msgid "Grid Mode"
@@ -4577,47 +4576,47 @@ msgstr "缩放焦点"
 
 #: editing_context.cc:253
 msgid "Play notes when selected"
-msgstr ""
+msgstr "选中时播放音符"
 
 #: editing_context.cc:254
 msgid "Switch between sustained and percussive mode"
-msgstr ""
+msgstr "在持续和打击模式之间切换"
 
 #: editing_context.cc:257
 msgid "Select visible MIDI channel"
-msgstr ""
+msgstr "选择可见的 MIDI 通道"
 
 #: editing_context.cc:398
 msgid "Create Automation Point"
-msgstr ""
+msgstr "创建自动化点"
 
 #: editing_context.cc:399
 msgid "Create Automation Point (with Guard Points)"
-msgstr ""
+msgstr "创建自动化点（含保护点）"
 
 #: editing_context.cc:400
 msgid "Move Selected Automation Points Later"
-msgstr ""
+msgstr "将所选自动化点后移"
 
 #: editing_context.cc:401
 msgid "Move Selected Automation Points Earlier"
-msgstr ""
+msgstr "将所选自动化点前移"
 
 #: editing_context.cc:402
 msgid "Increase Value of Selected Automation Points"
-msgstr ""
+msgstr "增大所选自动化点的值"
 
 #: editing_context.cc:403
 msgid "Decrease Value of Selected Automation Points"
-msgstr ""
+msgstr "减小所选自动化点的值"
 
 #: editing_context.cc:404
 msgid "Open value entry window for automation editing"
-msgstr ""
+msgstr "打开用于自动化编辑的数值输入窗口"
 
 #: editing_context.cc:405
 msgid "Close value entry window for automation editing"
-msgstr ""
+msgstr "关闭用于自动化编辑的数值输入窗口"
 
 #: editing_context.cc:485 editing_context.cc:2628
 msgid "Zoom Out"
@@ -4633,7 +4632,7 @@ msgstr "固定指针"
 
 #: editing_context.cc:491
 msgid "Scroll automatically to keep playhead visible"
-msgstr ""
+msgstr "自动滚动以保持播放头可见"
 
 #: editing_context.cc:493 editing_context.cc:2989
 msgid "Command|Undo"
@@ -4666,7 +4665,7 @@ msgstr "敲击"
 
 #: editing_context.cc:511
 msgid "Grab (Object Tool)"
-msgstr ""
+msgstr "抓取（对象工具）"
 
 #: editing_context.cc:512
 msgid "Range Tool"
@@ -4682,11 +4681,11 @@ msgstr "时间特效工具"
 
 #: editing_context.cc:515
 msgid "Grid Tool"
-msgstr ""
+msgstr "网格工具"
 
 #: editing_context.cc:516
 msgid "Internal Edit (Content Tool)"
-msgstr ""
+msgstr "内部编辑（内容工具）"
 
 #: editing_context.cc:517
 msgid "Cut Tool"
@@ -4730,59 +4729,59 @@ msgstr "反转音符选区"
 
 #: editing_context.cc:622
 msgid "Extend Note Selection"
-msgstr ""
+msgstr "扩展音符选择"
 
 #: editing_context.cc:623
 msgid "Duplicate Note Selection"
-msgstr ""
+msgstr "复制音符选择"
 
 #: editing_context.cc:627
 msgid "Add minor 2nd (1 semitone)"
-msgstr ""
+msgstr "添加小二度（1 个半音）"
 
 #: editing_context.cc:628
 msgid "Add major 2nd (2 semitones)"
-msgstr ""
+msgstr "添加大二度（2 个半音）"
 
 #: editing_context.cc:629
 msgid "Add minor 3rd (3 semitones)"
-msgstr ""
+msgstr "添加小三度（3 个半音）"
 
 #: editing_context.cc:630
 msgid "Add major 3rd (4 semitones)"
-msgstr ""
+msgstr "添加大三度（4 个半音）"
 
 #: editing_context.cc:631
 msgid "Add perfect 4th (5 semitones)"
-msgstr ""
+msgstr "添加纯四度（5 个半音）"
 
 #: editing_context.cc:632
 msgid "Add tritone (6 semitones)"
-msgstr ""
+msgstr "添加三全音（6 个半音）"
 
 #: editing_context.cc:633
 msgid "Add perfect 5th (7 semitones)"
-msgstr ""
+msgstr "添加纯五度（7 个半音）"
 
 #: editing_context.cc:634
 msgid "Add minor 6th (8 semitones)"
-msgstr ""
+msgstr "添加小六度（8 个半音）"
 
 #: editing_context.cc:635
 msgid "Add major 6th (9 semitones)"
-msgstr ""
+msgstr "添加大六度（9 个半音）"
 
 #: editing_context.cc:636
 msgid "Add minor 7th (10 semitones)"
-msgstr ""
+msgstr "添加小七度（10 个半音）"
 
 #: editing_context.cc:637
 msgid "Add major 7th (11 semitones)"
-msgstr ""
+msgstr "添加大七度（11 个半音）"
 
 #: editing_context.cc:638
 msgid "Add octave (12 semitones)"
-msgstr ""
+msgstr "添加八度（12 个半音）"
 
 #: editing_context.cc:642
 msgid "Move Note Start Earlier (fine)"
@@ -4802,19 +4801,19 @@ msgstr "移动音符推迟结束"
 
 #: editing_context.cc:649
 msgid "Move Note Start Later (fine)"
-msgstr ""
+msgstr "音符起点后移（精细）"
 
 #: editing_context.cc:650
 msgid "Move Note Start Later"
-msgstr ""
+msgstr "音符起点后移"
 
 #: editing_context.cc:651
 msgid "Move Note Ends Earlier (fine)"
-msgstr ""
+msgstr "音符终点前移（精细）"
 
 #: editing_context.cc:652
 msgid "Move Note Ends Earlier"
-msgstr ""
+msgstr "音符终点前移"
 
 #: editing_context.cc:657 export_timespan_selector.cc:60 processor_box.cc:4255
 msgid "Select All"
@@ -4822,7 +4821,7 @@ msgstr "选择所有"
 
 #: editing_context.cc:658
 msgid "Select All (alternate)"
-msgstr ""
+msgstr "全选（备用）"
 
 #: editing_context.cc:659
 msgid "Select Next"
@@ -4922,11 +4921,11 @@ msgstr "减少力度（精细，允许模糊，不相关）"
 
 #: editing_context.cc:686
 msgid "Duplicate Notes"
-msgstr ""
+msgstr "复制音符"
 
 #: editing_context.cc:687
 msgid "Multi-Duplicate Notes"
-msgstr ""
+msgstr "多重复制音符"
 
 #: editing_context.cc:689
 msgid "Transpose Up (octave)"
@@ -4978,27 +4977,27 @@ msgstr "微调音符往前（ 1/4 网格）"
 
 #: editing_context.cc:704
 msgid "Split Selected Notes on grid boundaries"
-msgstr ""
+msgstr "按网格边界拆分所选音符"
 
 #: editing_context.cc:705
 msgid "Split Selected Notes into more pieces"
-msgstr ""
+msgstr "将所选音符拆分为更多段"
 
 #: editing_context.cc:706
 msgid "Split Selected Notes into less pieces"
-msgstr ""
+msgstr "将所选音符拆分为更少段"
 
 #: editing_context.cc:707
 msgid "Join Selected Notes"
-msgstr ""
+msgstr "合并所选音符"
 
 #: editing_context.cc:709
 msgid "Strum Notes Forward"
-msgstr ""
+msgstr "音符正向扫弦"
 
 #: editing_context.cc:710
 msgid "Strum Notes Backward"
-msgstr ""
+msgstr "音符反向扫弦"
 
 #: editing_context.cc:712
 msgid "Edit Note Channels"
@@ -5010,22 +5009,22 @@ msgstr "编辑音符力度"
 
 #: editing_context.cc:715
 msgid "Quantize Selected Notes"
-msgstr ""
+msgstr "量化所选音符"
 
 #: editing_context.cc:737 editing_context.cc:754 editing_context.cc:758
 #: editing_context.cc:771 editing_context.cc:1046 editing_context.cc:1077
 #: editing_context.cc:1110 editing_context.cc:2596 editing_context.cc:2597
 msgid "Auto"
-msgstr ""
+msgstr "自动"
 
 #: editing_context.cc:763
 #, c-format
 msgid "Velocity %d"
-msgstr ""
+msgstr "力度 %d"
 
 #: editing_context.cc:785
 msgid "No Chord"
-msgstr ""
+msgstr "无和弦"
 
 #: editing_context.cc:1359 editor_actions.cc:164
 msgid "Triplets"
@@ -5068,15 +5067,15 @@ msgstr "变换…"
 
 #: editing_context.cc:2096
 msgid "Strum Forward"
-msgstr ""
+msgstr "正向扫弦"
 
 #: editing_context.cc:2100
 msgid "Strum Backward"
-msgstr ""
+msgstr "反向扫弦"
 
 #: editing_context.cc:2289
 msgid "Add note interval of %1 semitones"
-msgstr ""
+msgstr "添加 %1 个半音的音符音程"
 
 #: editing_context.cc:2369 editing_context.cc:2408 editor_mouse.cc:1938
 msgid ""
@@ -5086,11 +5085,11 @@ msgstr "程序设计错误：控制点版面条目没有控制点对象物体指
 
 #: editing_context.cc:2583
 msgid "Len:"
-msgstr ""
+msgstr "长度:"
 
 #: editing_context.cc:2589
 msgid "Vel:"
-msgstr ""
+msgstr "力度:"
 
 #: editing_context.cc:2664
 msgid "Grab Mode (select/move objects)"
@@ -5106,7 +5105,7 @@ msgstr "范围模式（选择时间范围）"
 
 #: editing_context.cc:2667
 msgid "Grid Mode (edit tempo-map, drag/drop music-time grid)"
-msgstr ""
+msgstr "网格模式（编辑速度图，拖放音乐时间网格）"
 
 #: editing_context.cc:2668
 msgid "Draw Mode (draw and edit gain/notes/automation)"
@@ -5139,7 +5138,7 @@ msgstr "重做（%1）"
 
 #: editing_context.cc:4395
 msgid "Pianoroll Window"
-msgstr ""
+msgstr "钢琴卷帘窗口"
 
 #: editor.cc:188 editor_actions.cc:557
 msgid "Marker"
@@ -5160,7 +5159,7 @@ msgstr "锁定"
 
 #: editor.cc:201 editor_actions.cc:567
 msgid "Selected"
-msgstr ""
+msgstr "已选"
 
 #: editor.cc:202 editor.cc:2812 editor.cc:3294 editor.cc:3376
 #: editor_actions.cc:568 midi_channel_selector.cc:160
@@ -5170,7 +5169,7 @@ msgstr "所有"
 
 #: editor.cc:203 editor_actions.cc:569
 msgid "Interview"
-msgstr ""
+msgstr "交错"
 
 #: editor.cc:208
 msgid "Mushy"
@@ -5202,7 +5201,7 @@ msgstr "不保持音高的重新采样"
 
 #: editor.cc:215 sfdb_ui.cc:812
 msgid "Any"
-msgstr ""
+msgstr "任意"
 
 #: editor.cc:217
 msgid "Vocal"
@@ -5239,7 +5238,7 @@ msgstr "位置标记"
 
 #: editor.cc:435
 msgid "Arrangement Markers"
-msgstr ""
+msgstr "编排标记"
 
 #: editor.cc:468
 msgid ""
@@ -5247,11 +5246,11 @@ msgid ""
 "or Double-click here\n"
 "to add Track, Bus,\n"
 " or VCA."
-msgstr ""
+msgstr "在此处右键点击\n或双击\n可添加音轨、总线\n或 VCA。"
 
 #: editor.cc:687 mixer_ui.cc:382 port_group.cc:360 trigger_page.cc:141
 msgid "Tracks"
-msgstr ""
+msgstr "音轨"
 
 #: editor.cc:687 trigger_page.cc:141
 msgid "Tracks & Busses"
@@ -5267,11 +5266,11 @@ msgstr "区域"
 
 #: editor.cc:690 trigger_page.cc:140
 msgid "Clips"
-msgstr ""
+msgstr "剪辑"
 
 #: editor.cc:691
 msgid "Arrange"
-msgstr ""
+msgstr "编排"
 
 #: editor.cc:691 editor_actions.cc:583
 msgid "Arrangement"
@@ -5279,7 +5278,7 @@ msgstr "编曲"
 
 #: editor.cc:692
 msgid "Snaps"
-msgstr ""
+msgstr "吸附"
 
 #: editor.cc:692
 msgid "Snapshots"
@@ -5287,7 +5286,7 @@ msgstr "快照"
 
 #: editor.cc:693 mixer_ui.cc:383
 msgid "Groups"
-msgstr ""
+msgstr "编组"
 
 #: editor.cc:693 mixer_ui.cc:383
 msgid "Track & Bus Groups"
@@ -5303,7 +5302,7 @@ msgstr "范围 & 标记"
 
 #: editor.cc:704
 msgid "MIDI Tools"
-msgstr ""
+msgstr "MIDI 工具"
 
 #: editor.cc:1263
 msgid "Window|Editor"
@@ -5369,11 +5368,11 @@ msgstr "删除范围区域"
 
 #: editor.cc:1551
 msgid "Delete all markers in Section"
-msgstr ""
+msgstr "删除此区块中的所有标记"
 
 #: editor.cc:1561 editor_markers.cc:1142 editor_markers.cc:1196
 msgid "Move Playhead to Marker"
-msgstr ""
+msgstr "将播放头移到标记"
 
 #: editor.cc:1645 editor.cc:1653 editor_ops.cc:4033 rta_window.cc:48
 msgid "Freeze"
@@ -5473,11 +5472,11 @@ msgstr "合并"
 
 #: editor.cc:1979
 msgid "Consolidate (with processing)"
-msgstr ""
+msgstr "合并（含处理）"
 
 #: editor.cc:1980 editor_export_audio.cc:349 editor_ops.cc:4110
 msgid "Bounce"
-msgstr ""
+msgstr "合并渲染"
 
 #: editor.cc:1981 editor_actions.cc:1442
 msgid "Bounce (with processing)"
@@ -5607,7 +5606,7 @@ msgstr "指针位置存储为一个负值——已忽略（用零代替）"
 
 #: editor.cc:2854
 msgid "Adjust Markers"
-msgstr ""
+msgstr "调整标记"
 
 #: editor.cc:2949
 msgid "Smart Mode (add range functions to Grab Mode)"
@@ -5653,7 +5652,7 @@ msgstr "可见音轨的数量"
 msgid ""
 "Move markers and ranges when stretching the Grid\n"
 "(this option is only available when session Time Domain is Beat Time)"
-msgstr ""
+msgstr "拉伸网格时移动标记和范围\n（仅当工程时间域为拍子时间时可用）"
 
 #: editor.cc:2959 editor_actions.cc:113
 msgid "Edit Point"
@@ -5771,7 +5770,7 @@ msgstr "缩放至范围/区域已选择部分"
 
 #: editor.cc:3398
 msgid "*"
-msgstr ""
+msgstr "*"
 
 #: editor.cc:3523
 msgid "Playlist Deletion"
@@ -5813,7 +5812,7 @@ msgstr "取消"
 
 #: editor.cc:3682
 msgid "Take.1"
-msgstr ""
+msgstr "Take.1"
 
 #: editor.cc:3690
 msgid "Name for new playlist:"
@@ -5821,7 +5820,7 @@ msgstr "新播放列表名称："
 
 #: editor.cc:3703 route_ui.cc:2871
 msgid "That name is already in use.  Use this instead?"
-msgstr ""
+msgstr "该名称已被使用。改用这个吗？"
 
 #: editor.cc:3728
 msgid "clear playlists"
@@ -5833,31 +5832,31 @@ msgstr "为所有音轨复制播放列表"
 
 #: editor.cc:3751
 msgid "New Playlist for ALL Tracks"
-msgstr ""
+msgstr "为所有音轨新建播放列表"
 
 #: editor.cc:3762
 msgid "Copy Playlist for this track/group"
-msgstr ""
+msgstr "为此音轨/编组复制播放列表"
 
 #: editor.cc:3762
 msgid "New Playlist for this track/group"
-msgstr ""
+msgstr "为此音轨/编组新建播放列表"
 
 #: editor.cc:3773
 msgid "Copy Playlist for Selected Tracks"
-msgstr ""
+msgstr "为所选音轨复制播放列表"
 
 #: editor.cc:3773
 msgid "New Playlist for Selected Tracks"
-msgstr ""
+msgstr "为所选音轨新建播放列表"
 
 #: editor.cc:3784
 msgid "Copy Playlist for Armed Tracks"
-msgstr ""
+msgstr "为已录音使能的音轨复制播放列表"
 
 #: editor.cc:3784
 msgid "New Playlist for Armed Tracks"
-msgstr ""
+msgstr "为已录音使能的音轨新建播放列表"
 
 #: editor.cc:4487
 msgid "Please wait while %1 loads visual data."
@@ -6012,7 +6011,7 @@ msgstr "子框架"
 
 #: editor_actions.cc:160
 msgid "Mapping"
-msgstr ""
+msgstr "映射"
 
 #: editor_actions.cc:161
 msgid "Timecode fps"
@@ -6060,7 +6059,7 @@ msgstr "显示编辑器列表"
 
 #: editor_actions.cc:193 mixer_ui.cc:3974
 msgid "Show/Hide Right Panel"
-msgstr ""
+msgstr "显示/隐藏右侧面板"
 
 #: editor_actions.cc:196
 msgid "Show Editor Mixer"
@@ -6068,7 +6067,7 @@ msgstr "显示编辑器混音器"
 
 #: editor_actions.cc:198 mixer_ui.cc:3970
 msgid "Show/Hide Left Panel"
-msgstr ""
+msgstr "显示/隐藏左侧面板"
 
 #: editor_actions.cc:201
 msgid "Show Editor Properties Box"
@@ -6076,7 +6075,7 @@ msgstr "显示编辑器属性框"
 
 #: editor_actions.cc:203 mixer_ui.cc:3980
 msgid "Show/Hide Bottom Panel"
-msgstr ""
+msgstr "显示/隐藏底部面板"
 
 #: editor_actions.cc:206
 msgid "Playhead to Next Region Boundary"
@@ -6180,7 +6179,7 @@ msgstr "编辑当前节奏"
 
 #: editor_actions.cc:245
 msgid "Edit Current Time Signature"
-msgstr ""
+msgstr "编辑当前拍号"
 
 #: editor_actions.cc:252
 msgid "Select All Overlapping Edit Range"
@@ -6320,7 +6319,7 @@ msgstr "匹配所有音轨"
 
 #: editor_actions.cc:322
 msgid "Fit Selected Tracks"
-msgstr ""
+msgstr "适配所选音轨"
 
 #: editor_actions.cc:329
 msgid "Zoom to 5 min"
@@ -6396,11 +6395,11 @@ msgstr "查找并显示音轨/总线..."
 
 #: editor_actions.cc:365
 msgid "Insert Time Section at Playhead"
-msgstr ""
+msgstr "在播放头处插入时间段"
 
 #: editor_actions.cc:369
 msgid "Insert Time Section at Edit Point"
-msgstr ""
+msgstr "在编辑点插入时间段"
 
 #: editor_actions.cc:376 editor_actions.cc:1439
 msgid "Play Selected Regions"
@@ -6476,11 +6475,11 @@ msgstr "从选区添加范围标记"
 
 #: editor_actions.cc:416
 msgid "Add Tempo Marker at Playhead"
-msgstr ""
+msgstr "在播放头处添加速度标记"
 
 #: editor_actions.cc:419
 msgid "Add Time Signature at Playhead"
-msgstr ""
+msgstr "在播放头处添加拍号"
 
 #: editor_actions.cc:422
 msgid "Consolidate Range (with processing)"
@@ -6794,7 +6793,7 @@ msgstr "移动到原始位置"
 
 #: editor_actions.cc:1342
 msgid "Unlock"
-msgstr ""
+msgstr "解锁"
 
 #: editor_actions.cc:1345
 msgid "Lock (toggle)"
@@ -6971,11 +6970,11 @@ msgstr "设置范围已选择部分"
 
 #: editor_actions.cc:1469
 msgid "Nudge Later (alternate)"
-msgstr ""
+msgstr "微调后移（备用）"
 
 #: editor_actions.cc:1471
 msgid "Nudge Earlier (alternate)"
-msgstr ""
+msgstr "微调前移（备用）"
 
 #: editor_actions.cc:1473
 msgid "Sequence Regions"
@@ -7079,19 +7078,19 @@ msgstr "设置淡出长度"
 
 #: editor_actions.cc:1582
 msgid "automation event lower"
-msgstr ""
+msgstr "自动化事件降低"
 
 #: editor_actions.cc:1609
 msgid "automation event raise"
-msgstr ""
+msgstr "自动化事件升高"
 
 #: editor_actions.cc:1634
 msgid "automation points move later"
-msgstr ""
+msgstr "自动化点后移"
 
 #: editor_actions.cc:1667
 msgid "automation points move earlier"
-msgstr ""
+msgstr "自动化点前移"
 
 #: editor_audio_import.cc:87 editor_audio_import.cc:109
 msgid "You can't import or embed an audiofile until you have a session loaded."
@@ -7119,7 +7118,7 @@ msgstr ""
 
 #: editor_audio_import.cc:295
 msgid "import"
-msgstr ""
+msgstr "导入"
 
 #: editor_audio_import.cc:367 luawindow.cc:98 pt_import_selector.cc:44
 #: rc_option_editor.cc:2584 session_metadata_dialog.cc:465 sfdb_ui.cc:674
@@ -7194,15 +7193,15 @@ msgstr ""
 
 #: editor_canvas.cc:209
 msgid "Setting up Editor Canvas"
-msgstr ""
+msgstr "正在设置编辑器画布"
 
 #: editor_canvas_events.cc:1152
 msgid "New Arrangement Marker"
-msgstr ""
+msgstr "新编排标记"
 
 #: editor_canvas_events.cc:1153
 msgid "Select Arrangement Section"
-msgstr ""
+msgstr "选择编排区块"
 
 #: editor_canvas_events.cc:1445 editor_drag.cc:1811
 msgid "Could not create new track after region placed in the drop zone"
@@ -7210,11 +7209,11 @@ msgstr "区域被放置在落选区后，无法创建新音轨"
 
 #: editor_drag.cc:787
 msgid "Slip Contents"
-msgstr ""
+msgstr "滑动内容"
 
 #: editor_drag.cc:876
 msgid "Region brush drag"
-msgstr ""
+msgstr "区域笔刷拖动"
 
 #: editor_drag.cc:1689
 msgid "fixed time region drag"
@@ -7253,11 +7252,11 @@ msgstr "移动视频"
 
 #: editor_drag.cc:3181 editor_drag.cc:3228
 msgid "move time signature"
-msgstr ""
+msgstr "移动拍号"
 
 #: editor_drag.cc:3281 editor_drag.cc:3319
 msgid "change tempo"
-msgstr ""
+msgstr "更改速度"
 
 #: editor_drag.cc:3373
 msgid "move tempo mark"
@@ -7265,11 +7264,11 @@ msgstr "移动节奏标记"
 
 #: editor_drag.cc:3423
 msgid "move tempo"
-msgstr ""
+msgstr "移动速度"
 
 #: editor_drag.cc:3474 editor_drag.cc:3520
 msgid "move BBT point"
-msgstr ""
+msgstr "移动 BBT 点"
 
 #: editor_drag.cc:3623
 msgid "stretch tempo"
@@ -7285,7 +7284,7 @@ msgstr "延伸终点节奏"
 
 #: editor_drag.cc:3939
 msgid "move tempo end"
-msgstr ""
+msgstr "移动速度终点"
 
 #: editor_drag.cc:4246
 msgid "change fade in length"
@@ -7341,7 +7340,7 @@ msgstr "为无效的区域类型已创建自动范围拖拽"
 
 #: editor_drag.cc:7196
 msgid "brush notes"
-msgstr ""
+msgstr "笔刷绘制音符"
 
 #: editor_drag.cc:7437
 msgid "Edit Cue Marker Name"
@@ -7481,7 +7480,7 @@ msgstr "已经有一个相同名称的文件存在。您是否打算覆盖它？
 
 #: editor_export_audio.cc:336
 msgid "Prefix for Bounced Regions:"
-msgstr ""
+msgstr "合并渲染区域的前缀:"
 
 #: editor_export_audio.cc:341
 msgid "Name for Bounced Region:"
@@ -7489,27 +7488,27 @@ msgstr "欢跳弹奏范围名称："
 
 #: editor_export_audio.cc:360 editor_ops.cc:4123
 msgid "Bounce to Trigger Slot:"
-msgstr ""
+msgstr "合并渲染到触发槽:"
 
 #: editor_export_audio.cc:379 editor_ops.cc:4145
 msgid "Bounce to Clip Library"
-msgstr ""
+msgstr "合并渲染到剪辑库"
 
 #: editor_export_audio.cc:386
 msgid "Bounced Region will appear in the Source list"
-msgstr ""
+msgstr "合并渲染的区域将出现在源列表中"
 
 #: editor_export_audio.cc:425 editor_ops.cc:4191
 msgid "Are you sure you want to overwrite the contents in slot %1?"
-msgstr ""
+msgstr "确定要覆盖槽 %1 中的内容吗？"
 
 #: editor_export_audio.cc:426 editor_ops.cc:4192
 msgid "Overwriting slot"
-msgstr ""
+msgstr "覆盖槽"
 
 #: editor_export_audio.cc:427 editor_ops.cc:4193
 msgid "One of your selected tracks has content in this slot."
-msgstr ""
+msgstr "你选择的某个音轨在此槽中有内容。"
 
 #: editor_group_tabs.cc:197
 msgid "Fit to Window"
@@ -7541,7 +7540,7 @@ msgstr "移除标记"
 
 #: editor_markers.cc:950
 msgid "remove region marker"
-msgstr ""
+msgstr "移除区域标记"
 
 #: editor_markers.cc:1143 editor_markers.cc:1197
 msgid "Play from Marker"
@@ -7549,11 +7548,11 @@ msgstr "从标记开始播放"
 
 #: editor_markers.cc:1144 editor_markers.cc:1200
 msgid "Move Marker to Playhead"
-msgstr ""
+msgstr "将标记移到播放头"
 
 #: editor_markers.cc:1149
 msgid "Edit Marker"
-msgstr ""
+msgstr "编辑标记"
 
 #: editor_markers.cc:1154
 msgid "Create Range to Next Marker"
@@ -7565,7 +7564,7 @@ msgstr "提升到时间原点"
 
 #: editor_markers.cc:1170
 msgid "Arrangement Boundary"
-msgstr ""
+msgstr "编排边界"
 
 #: editor_markers.cc:1201
 msgid "Set Range from Selection"
@@ -7621,19 +7620,19 @@ msgstr "设置节奏到恒定"
 
 #: editor_markers.cc:1723
 msgid "set tempo to ramped"
-msgstr ""
+msgstr "将速度设为斜坡"
 
 #: editor_markers.cc:1743
 msgid "unclamp tempo from previous"
-msgstr ""
+msgstr "取消锁定到前一速度"
 
 #: editor_markers.cc:1743
 msgid "clamp tempo to previous"
-msgstr ""
+msgstr "锁定到前一速度"
 
 #: editor_markers.cc:1764
 msgid "set tempo to ramp to next"
-msgstr ""
+msgstr "将速度设为斜坡至下一速度"
 
 #: editor_markers.cc:1869 editor_mouse.cc:2099 io_plugin_window.cc:342
 #: io_plugin_window.cc:384 mixer_ui.cc:4390 mixer_ui.cc:4425
@@ -7648,23 +7647,23 @@ msgstr "新名称："
 
 #: editor_markers.cc:1875
 msgid "%1 Arrangement Section"
-msgstr ""
+msgstr "%1 编排区块"
 
 #: editor_markers.cc:1877
 msgid "%1 Range"
-msgstr ""
+msgstr "%1 范围"
 
 #: editor_markers.cc:1879
 msgid "%1 Marker"
-msgstr ""
+msgstr "%1 标记"
 
 #: editor_markers.cc:1901
 msgid "Program Number"
-msgstr ""
+msgstr "程序编号"
 
 #: editor_markers.cc:1902
 msgid "Bank Number"
-msgstr ""
+msgstr "库编号"
 
 #: editor_markers.cc:1916
 msgid "Scene Change"
@@ -7672,11 +7671,11 @@ msgstr "场景变化"
 
 #: editor_markers.cc:1937
 msgid "Use scene change"
-msgstr ""
+msgstr "使用场景切换"
 
 #: editor_markers.cc:1984
 msgid "edit marker"
-msgstr ""
+msgstr "编辑标记"
 
 #: editor_markers.cc:1984
 msgid "rename marker"
@@ -7697,11 +7696,11 @@ msgstr "程序设计错误：节奏上的标记不是一个节奏标记！"
 
 #: editor_mouse.cc:1570 editor_tempodisplay.cc:537
 msgid "programming error: bbt marker canvas item has no marker object pointer!"
-msgstr ""
+msgstr "程序错误: BBT 标记画布项没有标记对象指针！"
 
 #: editor_mouse.cc:1575 editor_tempodisplay.cc:542
 msgid "programming error: marker for bbt is not a bbt marker!"
-msgstr ""
+msgstr "程序错误: BBT 的标记不是 BBT 标记！"
 
 #: editor_mouse.cc:1593 editor_tempodisplay.cc:788
 msgid "programming error: marker for meter is not a meter marker!"
@@ -7713,11 +7712,11 @@ msgstr "区域名称："
 
 #: editor_mouse.cc:2533
 msgid "tempo mapping: end-stretch"
-msgstr ""
+msgstr "速度映射: 结束拉伸"
 
 #: editor_mouse.cc:2539 editor_mouse.cc:2543
 msgid "tempo mapping: mid-twist"
-msgstr ""
+msgstr "速度映射: 中途扭曲"
 
 #: editor_ops.cc:283
 msgid "split"
@@ -7737,7 +7736,7 @@ msgstr "向前微调位置"
 
 #: editor_ops.cc:581
 msgid "nudge automation forward"
-msgstr ""
+msgstr "自动化前移微调"
 
 #: editor_ops.cc:617
 msgid "nudge regions backward"
@@ -7745,7 +7744,7 @@ msgstr "向后微调区域"
 
 #: editor_ops.cc:711
 msgid "nudge automation backward"
-msgstr ""
+msgstr "自动化后移微调"
 
 #: editor_ops.cc:746
 msgid "nudge forward"
@@ -7774,15 +7773,15 @@ msgstr "添加标记"
 
 #: editor_ops.cc:1990
 msgid "cue %1"
-msgstr ""
+msgstr "cue %1"
 
 #: editor_ops.cc:1992
 msgid "section"
-msgstr ""
+msgstr "区块"
 
 #: editor_ops.cc:1994
 msgid "cd trk"
-msgstr ""
+msgstr "CD 音轨"
 
 #: editor_ops.cc:1996
 msgid "mark"
@@ -7794,7 +7793,7 @@ msgstr "设置会话起点"
 
 #: editor_ops.cc:2062
 msgid "Set session end"
-msgstr ""
+msgstr "设置工程结尾"
 
 #: editor_ops.cc:2149
 msgid "add markers"
@@ -7806,7 +7805,7 @@ msgstr "清除标记"
 
 #: editor_ops.cc:2293
 msgid "clear xrun markers"
-msgstr ""
+msgstr "清除欠载标记"
 
 #: editor_ops.cc:2313
 msgid "clear ranges"
@@ -7814,7 +7813,7 @@ msgstr "清除范围"
 
 #: editor_ops.cc:2335
 msgid "clear cues"
-msgstr ""
+msgstr "清除 Cue"
 
 #: editor_ops.cc:2353 editor_ops.cc:2369
 msgid "clear locations"
@@ -7828,15 +7827,15 @@ msgstr "插入区域"
 msgid ""
 "Cut/Copy Section does not yet correctly include tempo/meter changes\n"
 "Do you still want to proceed?"
-msgstr ""
+msgstr "剪切/复制区块尚未正确包含速度/拍号变化\n仍要继续吗？"
 
 #: editor_ops.cc:2468
 msgid "Cut/Copy Tempo Map"
-msgstr ""
+msgstr "剪切/复制速度图"
 
 #: editor_ops.cc:2469
 msgid "Do not show this dialog again."
-msgstr ""
+msgstr "不再显示此对话框。"
 
 #: editor_ops.cc:2716
 msgid "raise regions"
@@ -7881,11 +7880,11 @@ msgstr "重命名失败。 请检查字符，例如“/”或“:”"
 
 #: editor_ops.cc:2885
 msgid "group regions"
-msgstr ""
+msgstr "编组区域"
 
 #: editor_ops.cc:2903
 msgid "ungroup regions"
-msgstr ""
+msgstr "取消编组区域"
 
 #: editor_ops.cc:3141
 msgid "separate"
@@ -8020,11 +8019,11 @@ msgstr "无法欢跳弹奏"
 
 #: editor_ops.cc:4104
 msgid "Name for Bounced Range:"
-msgstr ""
+msgstr "合并渲染范围的名称:"
 
 #: editor_ops.cc:4152
 msgid "Bounced Range will appear in the Source list"
-msgstr ""
+msgstr "合并渲染的范围将出现在源列表中"
 
 #: editor_ops.cc:4243
 msgid "bounce range"
@@ -8032,7 +8031,7 @@ msgstr "欢跳弹奏范围"
 
 #: editor_ops.cc:4303
 msgid "delete control points"
-msgstr ""
+msgstr "删除控制点"
 
 #: editor_ops.cc:4344 pianoroll.cc:2482
 msgid "delete"
@@ -8064,7 +8063,7 @@ msgstr "恢复区域"
 
 #: editor_ops.cc:4701
 msgid "remove regions"
-msgstr ""
+msgstr "移除区域"
 
 #: editor_ops.cc:5312
 msgid "duplicate range selection"
@@ -8079,7 +8078,7 @@ msgid ""
 "Do you really want to remove the last capture?\n"
 "(This is destructive, deletes recorded files,\n"
 "and cannot be undone)"
-msgstr ""
+msgstr "确定要移除最后一次录音吗？\n（此操作具有破坏性，会删除录音文件，\n且无法撤销）"
 
 #: editor_ops.cc:5424 editor_ops.cc:8018 editor_regions.cc:279
 #: editor_snapshots.cc:194 editor_sources.cc:189 vca_master_strip.cc:540
@@ -8125,7 +8124,7 @@ msgstr "分解区域"
 
 #: editor_ops.cc:6056
 msgid "de-interlace midi"
-msgstr ""
+msgstr "MIDI 去交织"
 
 #: editor_ops.cc:6116
 msgid "reset region gain"
@@ -8133,7 +8132,7 @@ msgstr "重置区域增益"
 
 #: editor_ops.cc:6175
 msgid "region polarity invert"
-msgstr ""
+msgstr "区域极性反转"
 
 #: editor_ops.cc:6209
 msgid "region gain envelope active"
@@ -8141,11 +8140,11 @@ msgstr "区域增益封装激活"
 
 #: editor_ops.cc:6234
 msgid "region lock"
-msgstr ""
+msgstr "区域锁定"
 
 #: editor_ops.cc:6258
 msgid "region unlock"
-msgstr ""
+msgstr "区域解锁"
 
 #: editor_ops.cc:6282
 msgid "toggle region lock"
@@ -8237,7 +8236,7 @@ msgstr "从区域设置切换范围"
 
 #: editor_ops.cc:7194
 msgid "region"
-msgstr ""
+msgstr "区域"
 
 #: editor_ops.cc:7248
 msgid "Add new marker"
@@ -8257,7 +8256,7 @@ msgstr "您是否要设置全局节奏或者添加一个新的节奏标志？"
 
 #: editor_ops.cc:7279
 msgid "set tempo from %1"
-msgstr ""
+msgstr "从 %1 设置速度"
 
 #: editor_ops.cc:7303
 msgid "split regions"
@@ -8385,7 +8384,7 @@ msgstr "您是否真的要移除 %1 %2 ？"
 
 #: editor_ops.cc:8013
 msgid "You may also lose the playlists associated with the %1"
-msgstr ""
+msgstr "你可能还会丢失与 %1 关联的播放列表"
 
 #: editor_ops.cc:8016
 msgid "This action cannot be undone, and the session file will be overwritten!"
@@ -8476,51 +8475,51 @@ msgstr "新建 Cue 标记名称"
 
 #: editor_ops.cc:8953
 msgid "add cue marker"
-msgstr ""
+msgstr "添加 Cue 标记"
 
 #: editor_ops.cc:8995
 msgid "remove cue marker"
-msgstr ""
+msgstr "移除 Cue 标记"
 
 #: editor_ops.cc:9055
 msgid "clear cue markers"
-msgstr ""
+msgstr "清除 Cue 标记"
 
 #: editor_ops.cc:9107
 msgid "region markers -> global markers"
-msgstr ""
+msgstr "区域标记 -> 全局标记"
 
 #: editor_ops.cc:9119
 msgid "Smallest gap size to remove (seconds):"
-msgstr ""
+msgstr "要移除的最小间隙（秒）:"
 
 #: editor_ops.cc:9128
 msgid "Leave a gap of(seconds):"
-msgstr ""
+msgstr "保留间隙（秒）:"
 
 #: editor_ops.cc:9136
 msgid "Shift global markers too"
-msgstr ""
+msgstr "同时移动全局标记"
 
 #: editor_ops.cc:9159
 msgid "The threshold value you entered is not a number"
-msgstr ""
+msgstr "你输入的阈值不是数字"
 
 #: editor_ops.cc:9165 editor_ops.cc:9181
 msgid "The threshold value must be larger than or equal to zero"
-msgstr ""
+msgstr "阈值必须大于或等于零"
 
 #: editor_ops.cc:9175
 msgid "The leave-gap value you entered is not a number"
-msgstr ""
+msgstr "你输入的保留间隙值不是数字"
 
 #: editor_ops.cc:9245
 msgid "remove gaps"
-msgstr ""
+msgstr "移除间隙"
 
 #: editor_ops.cc:9583
 msgid "Find Track/Bus"
-msgstr ""
+msgstr "查找音轨/总线"
 
 #: editor_regions.cc:66 editor_sources.cc:87 trigger_region_list.cc:28
 #: trigger_source_list.cc:31
@@ -8534,11 +8533,11 @@ msgstr "# 声道在区域中"
 
 #: editor_regions.cc:67
 msgid "# Fx"
-msgstr ""
+msgstr "# 效果器"
 
 #: editor_regions.cc:67
 msgid "# Region effects"
-msgstr ""
+msgstr "# 区域效果"
 
 #: editor_regions.cc:79 editor_sections.cc:59 midi_list_editor.cc:105
 #: region_list_base.cc:588 time_info_box.cc:92
@@ -8590,17 +8589,17 @@ msgstr "区域同步点的位置，与区域起点相关"
 msgid ""
 "Length of region fade-in (unit: secondary clock, enclosed in parenthesis if "
 "the fade is disabled)"
-msgstr ""
+msgstr "区域淡入长度（单位: 副时钟，淡变禁用时用括号括起）"
 
 #: editor_regions.cc:103
 msgid "Fade out"
-msgstr ""
+msgstr "淡出"
 
 #: editor_regions.cc:103
 msgid ""
 "Length of region fade-out (unit: secondary clock, enclosed in parenthesis if "
 "the fade is disabled)"
-msgstr ""
+msgstr "区域淡出长度（单位: 副时钟，淡变禁用时用括号括起）"
 
 #: editor_regions.cc:276
 msgid ""
@@ -8624,11 +8623,11 @@ msgstr "音轨/总线可见？"
 
 #: editor_routes.cc:32 route_list_base.cc:85 trigger_route_list.cc:32
 msgid "Cues|C"
-msgstr ""
+msgstr "C"
 
 #: editor_routes.cc:32 route_list_base.cc:85 trigger_route_list.cc:32
 msgid "Visible on Cues window ?"
-msgstr ""
+msgstr "在 Cues 窗口可见？"
 
 #: editor_routes.cc:33 route_list_base.cc:86 trigger_route_list.cc:33
 msgid "Track/Bus active ?"
@@ -8636,55 +8635,55 @@ msgstr "音轨/总线启用？"
 
 #: editor_routes.cc:41 route_list_base.cc:87
 msgid "RTA|RA"
-msgstr ""
+msgstr "RTA"
 
 #: editor_routes.cc:41 route_list_base.cc:87
 msgid "Realtime Analyzer active?"
-msgstr ""
+msgstr "实时分析仪已激活？"
 
 #: editor_rulers.cc:252
 msgid "Add New Tempo"
-msgstr ""
+msgstr "添加新速度"
 
 #: editor_rulers.cc:254
 msgid "Clear All Tempos"
-msgstr ""
+msgstr "清除所有速度"
 
 #: editor_rulers.cc:256
 msgid "Clear All Earlier Tempos"
-msgstr ""
+msgstr "清除所有较早的速度"
 
 #: editor_rulers.cc:257
 msgid "Clear All Later Tempos"
-msgstr ""
+msgstr "清除所有较晚的速度"
 
 #: editor_rulers.cc:259
 msgid "Clear All Earlier Tempos (w/BBT markers)"
-msgstr ""
+msgstr "清除所有较早的速度（含 BBT 标记）"
 
 #: editor_rulers.cc:260
 msgid "Clear All Later Tempos (w/BBT markers)"
-msgstr ""
+msgstr "清除所有较晚的速度（含 BBT 标记）"
 
 #: editor_rulers.cc:264 tempo_dialog.cc:625
 msgid "New Time Signature"
-msgstr ""
+msgstr "新拍号"
 
 #: editor_rulers.cc:308
 msgid "Add BBT Marker"
-msgstr ""
+msgstr "添加 BBT 标记"
 
 #: editor_rulers.cc:316
 msgid "Location Marker"
-msgstr ""
+msgstr "位置标记"
 
 #: editor_rulers.cc:317
 msgid "Arrangement Marker"
-msgstr ""
+msgstr "编排标记"
 
 #: editor_rulers.cc:318
 msgid "CD Track Marker"
-msgstr ""
+msgstr "CD 音轨标记"
 
 #: editor_rulers.cc:319
 msgid "Cue Marker..."
@@ -8692,11 +8691,11 @@ msgstr "Cue 标记..."
 
 #: editor_rulers.cc:323
 msgid "Stop All Cues"
-msgstr ""
+msgstr "停止所有 Cue"
 
 #: editor_rulers.cc:325
 msgid "Cue %1"
-msgstr ""
+msgstr "Cue %1"
 
 #: editor_rulers.cc:331 export_timespan_selector.cc:404
 #: export_timespan_selector.cc:524 virtual_keyboard_window.cc:174
@@ -8705,43 +8704,43 @@ msgstr "范围"
 
 #: editor_rulers.cc:333
 msgid "Punch Range"
-msgstr ""
+msgstr "穿入范围"
 
 #: editor_rulers.cc:340
 msgid "All Locations"
-msgstr ""
+msgstr "所有位置"
 
 #: editor_rulers.cc:342
 msgid "All Cues"
-msgstr ""
+msgstr "所有 Cue"
 
 #: editor_rulers.cc:343
 msgid "All Xruns"
-msgstr ""
+msgstr "所有欠载"
 
 #: editor_rulers.cc:344
 msgid "All (MIDI) Scenes"
-msgstr ""
+msgstr "所有（MIDI）场景"
 
 #: editor_rulers.cc:373
 msgid "Show Locations..."
-msgstr ""
+msgstr "显示位置..."
 
 #: editor_rulers.cc:385
 msgid "Show Ranges..."
-msgstr ""
+msgstr "显示范围..."
 
 #: editor_sections.cc:507
 msgid "Rename the selected Section"
-msgstr ""
+msgstr "重命名所选区块"
 
 #: editor_sections.cc:509
 msgid "Remove the selected Section"
-msgstr ""
+msgstr "移除所选区块"
 
 #: editor_snapshots.cc:56
 msgid "Snapshot (dbl-click to load)"
-msgstr ""
+msgstr "快照（双击加载）"
 
 #: editor_snapshots.cc:57
 msgid "Modified Date"
@@ -8749,15 +8748,15 @@ msgstr "修改日期"
 
 #: editor_snapshots.cc:121
 msgid "Load Snapshot?"
-msgstr ""
+msgstr "加载快照？"
 
 #: editor_snapshots.cc:122
 msgid "Do you want to load this snapshot?"
-msgstr ""
+msgstr "要加载此快照吗？"
 
 #: editor_snapshots.cc:125
 msgid "Yes, Load It"
-msgstr ""
+msgstr "是，加载"
 
 #: editor_snapshots.cc:172
 msgid "Rename Snapshot"
@@ -8789,11 +8788,11 @@ msgstr "原始的音轨已录制在此"
 
 #: editor_sources.cc:89 trigger_source_list.cc:34
 msgid "# Xruns"
-msgstr ""
+msgstr "# 欠载"
 
 #: editor_sources.cc:89 trigger_source_list.cc:34
 msgid "Number of dropouts that occurred during recording"
-msgstr ""
+msgstr "录音期间发生的欠载（dropout）次数"
 
 #: editor_sources.cc:93 trigger_source_list.cc:35
 msgid "Take ID"
@@ -8825,7 +8824,7 @@ msgid ""
 "This operation cannot be undone.\n"
 "The source files will not actually be deleted until you execute Session -> "
 "Cleanup."
-msgstr ""
+msgstr "要移除所选的源吗？\n此操作无法撤销。\n在执行 工程 -> 清理 之前，源文件不会被真正删除。"
 
 #: editor_sources.cc:190
 msgid "Only remove the Regions that use these Sources."
@@ -8853,11 +8852,11 @@ msgstr "添加"
 
 #: editor_tempodisplay.cc:476
 msgid "add time signature"
-msgstr ""
+msgstr "添加拍号"
 
 #: editor_tempodisplay.cc:526
 msgid "add BBT marker"
-msgstr ""
+msgstr "添加 BBT 标记"
 
 #: editor_tempodisplay.cc:573 editor_tempodisplay.cc:675
 msgid "done"
@@ -8865,27 +8864,27 @@ msgstr "完成"
 
 #: editor_tempodisplay.cc:601
 msgid "edit BBT meter"
-msgstr ""
+msgstr "编辑 BBT 拍号"
 
 #: editor_tempodisplay.cc:634
 msgid "edit time signature"
-msgstr ""
+msgstr "编辑拍号"
 
 #: editor_tempodisplay.cc:659 editor_tempodisplay.cc:734
 msgid "edit tempo"
-msgstr ""
+msgstr "编辑速度"
 
 #: editor_tempodisplay.cc:701
 msgid "edit BBT tempo"
-msgstr ""
+msgstr "编辑 BBT 速度"
 
 #: editor_tempodisplay.cc:763
 msgid "remove BBT marker"
-msgstr ""
+msgstr "移除 BBT 标记"
 
 #: editor_tempodisplay.cc:771
 msgid "remove tempo change"
-msgstr ""
+msgstr "移除速度变化"
 
 #: editor_tempodisplay.cc:783
 msgid ""
@@ -8898,11 +8897,11 @@ msgstr "移除节奏标记"
 
 #: editor_tempodisplay.cc:982 editor_tempodisplay.cc:985
 msgid "clear earlier tempos"
-msgstr ""
+msgstr "清除较早的速度"
 
 #: editor_tempodisplay.cc:1003 editor_tempodisplay.cc:1006
 msgid "clear later tempos"
-msgstr ""
+msgstr "清除较晚的速度"
 
 #: editor_timefx.cc:72
 msgid "stretch/shrink"
@@ -8971,7 +8970,7 @@ msgstr "硬件输出延迟："
 
 #: engine_dialog.cc:102
 msgid "Record Monitoring Handled by:"
-msgstr ""
+msgstr "录音监听由以下处理:"
 
 #: engine_dialog.cc:104 engine_dialog.cc:105
 msgid "samples"
@@ -9029,11 +9028,11 @@ msgstr ""
 
 #: engine_dialog.cc:166 rc_option_editor.cc:4640
 msgid "Audio Hardware"
-msgstr ""
+msgstr "音频硬件"
 
 #: engine_dialog.cc:171 rc_option_editor.cc:4635
 msgid "Audio Driver"
-msgstr ""
+msgstr "音频驱动"
 
 #: engine_dialog.cc:213
 msgid "Latency Measurement Tool"
@@ -9051,17 +9050,17 @@ msgstr "选择下面两个声道并且使用线条连接它们。"
 
 #: engine_dialog.cc:231
 msgid "Playback channel:"
-msgstr ""
+msgstr "播放通道:"
 
 #: engine_dialog.cc:241
 msgid "Capture channel:"
-msgstr ""
+msgstr "录音通道:"
 
 #: engine_dialog.cc:260
 msgid ""
 "Once the channels are connected, click the \"Measure\" button.\n"
 "When satisfied with the results, click the \"Use results\" button."
-msgstr ""
+msgstr "通道连接好后，点击\"测量\"按钮。\n对结果满意后，点击\"使用结果\"按钮。"
 
 #: engine_dialog.cc:265 engine_dialog.cc:3352 engine_dialog.cc:3362
 msgid "No measurement results yet"
@@ -9218,11 +9217,11 @@ msgstr "系统延迟： "
 
 #: engine_dialog.cc:3039
 msgid "Large measurement deviation. Invalid result."
-msgstr ""
+msgstr "测量偏差过大。结果无效。"
 
 #: engine_dialog.cc:3048
 msgid "Signal polarity inverted (bad wiring)."
-msgstr ""
+msgstr "信号极性反转（接线错误）。"
 
 #: engine_dialog.cc:3094
 msgid "(averaging)"
@@ -9266,24 +9265,24 @@ msgstr "已停止"
 
 #: export_analysis_graphs.cc:213
 msgid "-36"
-msgstr ""
+msgstr "-36"
 
 #: export_analysis_graphs.cc:214 export_analysis_graphs.cc:218
 #: export_analysis_graphs.cc:224 export_analysis_graphs.cc:227
 msgid "-18"
-msgstr ""
+msgstr "-18"
 
 #: export_analysis_graphs.cc:215 export_analysis_graphs.cc:219
 #: export_analysis_graphs.cc:225 export_analysis_graphs.cc:228
 #: export_analysis_graphs.cc:231 export_analysis_graphs.cc:232
 msgid "-9"
-msgstr ""
+msgstr "-9"
 
 #: export_analysis_graphs.cc:216 export_analysis_graphs.cc:220
 #: export_analysis_graphs.cc:226 export_analysis_graphs.cc:229
 #: export_analysis_graphs.cc:233 export_analysis_graphs.cc:234
 msgid "-3"
-msgstr ""
+msgstr "-3"
 
 #: export_analysis_graphs.cc:285
 msgid "Hz"
@@ -9291,23 +9290,23 @@ msgstr "Hz（赫兹）"
 
 #: export_analysis_graphs.cc:300 export_report.cc:255
 msgid "100"
-msgstr ""
+msgstr "100"
 
 #: export_analysis_graphs.cc:301
 msgid "500"
-msgstr ""
+msgstr "500"
 
 #: export_analysis_graphs.cc:302
 msgid "1K"
-msgstr ""
+msgstr "1K"
 
 #: export_analysis_graphs.cc:303
 msgid "5K"
-msgstr ""
+msgstr "5K"
 
 #: export_analysis_graphs.cc:304
 msgid "10K"
-msgstr ""
+msgstr "10K"
 
 #: export_analysis_graphs.cc:402
 msgid ""
@@ -9370,11 +9369,11 @@ msgstr "选择全部音轨"
 
 #: export_channel_selector.cc:588
 msgid "Select audio tracks"
-msgstr ""
+msgstr "选择音频音轨"
 
 #: export_channel_selector.cc:589
 msgid "Select MIDI tracks"
-msgstr ""
+msgstr "选择 MIDI 音轨"
 
 #: export_channel_selector.cc:590
 msgid "Select busses"
@@ -9408,7 +9407,7 @@ msgstr "列表文件"
 
 #: export_dialog.cc:158
 msgid "Only Analyze"
-msgstr ""
+msgstr "仅分析"
 
 #: export_dialog.cc:188
 msgid "File format"
@@ -9457,7 +9456,7 @@ msgstr "正在复制混音器屏幕截图：%1。"
 
 #: export_dialog.cc:462
 msgid "There have been %1 dropouts during realtime-export."
-msgstr ""
+msgstr "实时导出期间发生了 %1 次欠载。"
 
 #: export_dialog.cc:470 export_report.cc:56
 msgid "Export Report/Analysis"
@@ -9469,11 +9468,11 @@ msgstr "导出"
 
 #: export_dialog.cc:502
 msgid "Export for Analysis '%3' (timespan %1 of %2)"
-msgstr ""
+msgstr "导出用于分析 '%3'（时间段 %1/%2）"
 
 #: export_dialog.cc:507
 msgid "Analyzing '%3' (timespan %1 of %2)"
-msgstr ""
+msgstr "正在分析 '%3'（时间段 %1/%2）"
 
 #: export_dialog.cc:516 simple_export_dialog.cc:371
 msgid "Exporting '%3' (timespan %1 of %2)"
@@ -9550,7 +9549,7 @@ msgstr "分析已导出的音频"
 
 #: export_file_notebook.cc:225
 msgid "Re-Import Exported Audio"
-msgstr ""
+msgstr "重新导入导出的音频"
 
 #: export_file_notebook.cc:318
 msgid "No format!"
@@ -9680,7 +9679,7 @@ msgid ""
 "Command to run post-export\n"
 "(%f=file path, %d=directory, %b=basename; see tooltip for more,\n"
 "don't add quotes around arguments):"
-msgstr ""
+msgstr "导出后运行的命令\n（%f=文件路径, %d=目录, %b=文件名；详见工具提示，\n参数两侧不要加引号）:"
 
 #: export_format_dialog.cc:76
 msgid "Compatibility"
@@ -9692,7 +9691,7 @@ msgstr "质量"
 
 #: export_format_dialog.cc:81
 msgid "Sample Rate Conversion Quality:"
-msgstr ""
+msgstr "采样率转换质量:"
 
 #: export_format_dialog.cc:84
 msgid "Preview / Watermark"
@@ -9729,11 +9728,11 @@ msgstr "会话元数据的标签文件"
 
 #: export_format_dialog.cc:118
 msgid "limit to"
-msgstr ""
+msgstr "限制到"
 
 #: export_format_dialog.cc:119
 msgid "constrain to"
-msgstr ""
+msgstr "约束到"
 
 #: export_format_dialog.cc:140
 msgid ""
@@ -9848,7 +9847,7 @@ msgid ""
 "for preview but watermarked. White noise is injected after analysis, right "
 "before the sample-format conversion or encoding. The first noise burst "
 "happens at 1/3 of the interval. Note: there is currently no limiter."
-msgstr ""
+msgstr "此选项允许添加噪声，将完整混音发送给客户预览但带有水印。白噪声会在分析之后、采样格式转换或编码之前注入。第一次噪声爆发发生在区间的 1/3 处。注意: 目前没有限制器。"
 
 #: export_format_dialog.cc:1161
 msgid "Linear encoding options"
@@ -9860,7 +9859,7 @@ msgstr "Ogg Vorbis 选项"
 
 #: export_format_dialog.cc:1188
 msgid "OPUS options"
-msgstr ""
+msgstr "OPUS 选项"
 
 #: export_format_dialog.cc:1198
 msgid "FLAC options"
@@ -9872,7 +9871,7 @@ msgstr "广播 Wave 选项"
 
 #: export_format_dialog.cc:1230
 msgid "Variable bit rate quality"
-msgstr ""
+msgstr "可变码率质量"
 
 #: export_format_dialog.cc:1241
 msgid "FFMPEG/MP3 options"
@@ -9928,7 +9927,7 @@ msgstr "（集成时间太短）"
 
 #: export_report.cc:228
 msgid "-888"
-msgstr ""
+msgstr "-888"
 
 #: export_report.cc:233 export_report.cc:384 loudness_dialog.cc:72
 msgid "Peak:"
@@ -9971,7 +9970,7 @@ msgstr "响度范围："
 #: export_report.cc:243 export_report.cc:511 loudness_dialog.cc:762
 #: loudness_dialog.cc:763 loudness_dialog.cc:764
 msgid "%1 LU"
-msgstr ""
+msgstr "%1 LU"
 
 #: export_report.cc:244 export_report.cc:480 export_report.cc:517
 msgid "Max Short/Momentary:"
@@ -9988,7 +9987,7 @@ msgstr "%1 dB（分贝）"
 
 #: export_report.cc:469
 msgid "Not available"
-msgstr ""
+msgstr "不可用"
 
 #: export_report.cc:559
 msgid "Logscale|Lg"
@@ -10010,7 +10009,7 @@ msgstr "已矫正"
 msgid ""
 "Conformity\n"
 "Analysis"
-msgstr ""
+msgstr "一致性\n分析"
 
 #: export_report.cc:827
 msgid "Writing Export Analysis Image: %1."
@@ -10162,15 +10161,15 @@ msgstr "回旋错误 %1 (%2)"
 msgid ""
 "Please log in to Freesound in the browser window that's just been opened, "
 "and paste the authorization code here"
-msgstr ""
+msgstr "请在刚打开的浏览器窗口中登录 Freesound，并将授权码粘贴到此处"
 
 #: sfdb_freesound_mootcher.cc:265
 msgid "Authorization Code"
-msgstr ""
+msgstr "授权码"
 
 #: sfdb_freesound_mootcher.cc:311
 msgid "Fetching Access Token (auth_code="
-msgstr ""
+msgstr "正在获取访问令牌 (auth_code="
 
 #: sfdb_freesound_mootcher.cc:397
 msgid "getSoundResourceFile: There is no valid root in the xml file"
@@ -10178,15 +10177,15 @@ msgstr "获取声音资源文件：在 xml 文件里没有正确的根"
 
 #: sfdb_freesound_mootcher.cc:402
 msgid "getSoundResourceFile: root = %1, != \"root\""
-msgstr ""
+msgstr "getSoundResourceFile: root = %1, != \"root\""
 
 #: sfdb_freesound_mootcher.cc:467
 msgid "programming error: %1\n"
-msgstr ""
+msgstr "程序错误: %1\n"
 
 #: sfdb_freesound_mootcher.cc:588 rc_option_editor.cc:4639
 msgid "%1"
-msgstr ""
+msgstr "%1"
 
 #: gain_meter.cc:110
 msgid "pre"
@@ -10194,7 +10193,7 @@ msgstr "前置"
 
 #: gain_meter.cc:158 gain_meter.cc:578 gain_meter.cc:905 gain_meter.cc:916
 msgid "-inf"
-msgstr ""
+msgstr "-inf"
 
 #: gain_meter.cc:172 gain_meter.cc:1000
 msgid "Fader automation mode"
@@ -10423,15 +10422,15 @@ msgstr "单程时间："
 
 #: input_port_monitor.cc:68
 msgid "5 second history waveform"
-msgstr ""
+msgstr "5 秒历史波形"
 
 #: input_port_monitor.cc:87
 msgid "Highlight incoming MIDI data per MIDI channel"
-msgstr ""
+msgstr "按 MIDI 通道高亮传入的 MIDI 数据"
 
 #: input_port_monitor.cc:88
 msgid "Display most recently received MIDI messages"
-msgstr ""
+msgstr "显示最近接收的 MIDI 消息"
 
 #: insert_remove_time_dialog.cc:61
 msgid "Remove Time starting at:"
@@ -10481,7 +10480,7 @@ msgstr "移动被锁定的标记"
 msgid ""
 "Move tempo and time signature changes\n"
 "<i>(may cause oddities in the tempo map)</i>"
-msgstr ""
+msgstr "移动速度和拍号变化\n<i>（可能导致速度图异常）</i>"
 
 #: insert_remove_time_dialog.cc:117
 msgid "Remove time"
@@ -10546,24 +10545,24 @@ msgstr "路由网格"
 
 #: io_plugin_window.cc:64
 msgid "Pre-Process"
-msgstr ""
+msgstr "预处理"
 
 #: io_plugin_window.cc:77
 msgid "Post-Process"
-msgstr ""
+msgstr "后处理"
 
 #: io_plugin_window.cc:149
 msgid ""
 "Right-click or Double-click here\n"
 "to add I/O Plugins"
-msgstr ""
+msgstr "在此处右键点击或双击\n可添加 I/O 插件"
 
 #: io_plugin_window.cc:283 region_editor.cc:1145
 msgid ""
 "<b>%1</b>\n"
 "Double-click to show GUI.\n"
 "%2+double-click to show generic GUI."
-msgstr ""
+msgstr "<b>%1</b>\n双击显示图形界面。\n%2+双击显示通用界面。"
 
 #: io_plugin_window.cc:285 processor_box.cc:562 processor_box.cc:1808
 msgid ""
@@ -10575,7 +10574,7 @@ msgstr ""
 
 #: io_plugin_window.cc:339
 msgid "Rename I/O Plugin"
-msgstr ""
+msgstr "重命名 I/O 插件"
 
 #: io_plugin_window.cc:388 processor_box.cc:4288 region_editor.cc:737
 msgid "Edit with generic controls..."
@@ -10661,11 +10660,11 @@ msgstr "区域列表"
 
 #: library_download_dialog.cc:44
 msgid "Loop Download Manager"
-msgstr ""
+msgstr "循环下载管理器"
 
 #: library_download_dialog.cc:56
 msgid "Author"
-msgstr ""
+msgstr "作者"
 
 #: library_download_dialog.cc:57 sfdb_ui.cc:843
 msgid "License"
@@ -10679,24 +10678,24 @@ msgstr "尺寸大小"
 msgid ""
 "Failed to download library index.\n"
 "Please check your internet connection."
-msgstr ""
+msgstr "下载库索引失败。\n请检查你的互联网连接。"
 
 #: library_download_dialog.cc:167 library_download_dialog.cc:223
 msgid "Installed"
-msgstr ""
+msgstr "已安装"
 
 #: library_download_dialog.cc:169 library_download_dialog.cc:227
 #: library_download_dialog.cc:291 library_download_dialog.cc:329
 msgid "Install"
-msgstr ""
+msgstr "安装"
 
 #: library_download_dialog.cc:254 plugin_manager_ui.cc:371
 msgid "Error"
-msgstr ""
+msgstr "错误"
 
 #: library_download_dialog.cc:294
 msgid "Installing"
-msgstr ""
+msgstr "正在安装"
 
 #: location_ui.cc:61 location_ui.cc:64
 msgid "Use PH"
@@ -10708,7 +10707,7 @@ msgstr "跳到"
 
 #: location_ui.cc:68
 msgid "Arrangement|Arr."
-msgstr ""
+msgstr "编"
 
 #: location_ui.cc:97
 msgid "Performer:"
@@ -10796,7 +10795,7 @@ msgstr "实时"
 
 #: loudness_dialog.cc:79
 msgid "Analysis Report"
-msgstr ""
+msgstr "分析报告"
 
 #: loudness_dialog.cc:80
 msgid "Custom Amplifier Position"
@@ -10882,7 +10881,7 @@ msgstr "输出响度报告"
 
 #: loudness_dialog.cc:524
 msgid "Save Loudness Preset"
-msgstr ""
+msgstr "保存响度预设"
 
 #: loudness_dialog.cc:690
 msgid ""
@@ -11166,7 +11165,7 @@ msgstr " 和 GCC 版本 "
 
 #: main.cc:401
 msgid "Copyright (C) 1999-2026 Paul Davis"
-msgstr ""
+msgstr "Copyright (C) 1999-2026 Paul Davis"
 
 #: main.cc:402
 msgid ""
@@ -11193,7 +11192,7 @@ msgstr "在一定条件下；请参阅复制协议的源文件。"
 
 #: main.cc:415
 msgid "%1 is already running."
-msgstr ""
+msgstr "%1 已在运行。"
 
 #: main.cc:457
 msgid "could not initialize %1."
@@ -11209,15 +11208,15 @@ msgstr ""
 
 #: main.cc:468
 msgid "Cannot install SIGPIPE error handler"
-msgstr ""
+msgstr "无法安装 SIGPIPE 错误处理器"
 
 #: main.cc:475
 msgid "Cannot install SIGUSR1 error handler"
-msgstr ""
+msgstr "无法安装 SIGUSR1 错误处理器"
 
 #: main.cc:477
 msgid "Installed SIGUSR1 debug handler"
-msgstr ""
+msgstr "已安装 SIGUSR1 调试处理器"
 
 #: main.cc:487
 msgid "Could not complete pre-GUI initialization"
@@ -11245,7 +11244,7 @@ msgstr "编辑节奏"
 
 #: main_clock.cc:122 tempo_dialog.cc:634
 msgid "Edit Time Signature"
-msgstr ""
+msgstr "编辑拍号"
 
 #: main_clock.cc:123
 msgid "Insert Tempo Change"
@@ -11253,7 +11252,7 @@ msgstr "插入节奏变换"
 
 #: main_clock.cc:124
 msgid "Insert Time Signature Change"
-msgstr ""
+msgstr "插入拍号变化"
 
 #: marker.cc:363 mini_timeline.cc:143 tempo_curve.cc:84 tempo_curve.cc:85
 msgid "MarkerText"
@@ -11261,7 +11260,7 @@ msgstr "标记文本"
 
 #: mergeable_line.cc:103
 msgid "draw automation"
-msgstr ""
+msgstr "绘制自动化"
 
 #: midi_channel_selector.cc:164 midi_channel_selector.cc:396
 #: midi_channel_selector.cc:435 rc_option_editor.cc:2893 recorder_ui.cc:84
@@ -11363,11 +11362,11 @@ msgstr "导出 MIDI ：%1"
 
 #: midi_inspector.cc:34
 msgid "Chord Editing"
-msgstr ""
+msgstr "和弦编辑"
 
 #: midi_inspector.cc:36 region_editor_window.cc:28
 msgid "Region Properties"
-msgstr ""
+msgstr "区域属性"
 
 #: midi_list_editor.cc:57 trigger_ui.cc:734
 msgid "Whole"
@@ -11455,11 +11454,11 @@ msgstr "改变音符长度"
 
 #: midi_trigger_properties_box.cc:57 slot_properties_box.cc:252
 msgid "Send Patches"
-msgstr ""
+msgstr "发送音色（Patches）"
 
 #: midi_trigger_properties_box.cc:63
 msgid "Send CCs"
-msgstr ""
+msgstr "发送控制器（CC）"
 
 #: midi_streamview.cc:210
 msgid "attempt to display MIDI region with no source"
@@ -11483,7 +11482,7 @@ msgstr "外部设备模式"
 
 #: midi_time_axis.cc:276
 msgid "MIDNAM Channel Display"
-msgstr ""
+msgstr "MIDNAM 通道显示"
 
 #: midi_time_axis.cc:325 midi_time_axis.cc:330 midi_view.cc:4537
 msgid "Channel "
@@ -11512,7 +11511,7 @@ msgstr "音符模式"
 
 #: midi_time_axis.cc:734
 msgid "MIDNAM Selector..."
-msgstr ""
+msgstr "MIDNAM 选择器..."
 
 #: midi_time_axis.cc:737
 msgid "Channel Selector..."
@@ -11525,7 +11524,7 @@ msgstr "音色选择器…"
 
 #: midi_time_axis.cc:743
 msgid "Restore Patch"
-msgstr ""
+msgstr "恢复音色"
 
 #: midi_time_axis.cc:748
 msgid "Color Mode"
@@ -11533,11 +11532,11 @@ msgstr "颜色模式"
 
 #: midi_time_axis.cc:759
 msgid "Key Enforcement"
-msgstr ""
+msgstr "调性强制"
 
 #: midi_time_axis.cc:797
 msgid "MIDNAM Selector for %1"
-msgstr ""
+msgstr "%1 的 MIDNAM 选择器"
 
 #: midi_time_axis.cc:843
 msgid "Bender"
@@ -11581,7 +11580,7 @@ msgstr "声道颜色"
 
 #: midi_time_axis.cc:1161
 msgid "Pitch Colors"
-msgstr ""
+msgstr "音高颜色"
 
 #: midi_time_axis.cc:1168
 msgid "Track Color"
@@ -11605,7 +11604,7 @@ msgid ""
 "not including other MIDI controls. Showing all will add more than 2000 "
 "automation lanes which is not generally useful. This will take some time and "
 "also slow down the GUI significantly."
-msgstr ""
+msgstr "共有 16 个 MIDI 通道乘以 128 个控制变更（CC）参数，还不包括其他 MIDI 控制器。全部显示将增加 2000 多条自动化通道，通常并不实用。这会耗费时间，也会明显拖慢界面。"
 
 #: midi_tracer.cc:53
 msgid "Line history: "
@@ -11633,7 +11632,7 @@ msgstr "端口："
 
 #: midi_tracer.cc:208
 msgid "HW: %1"
-msgstr ""
+msgstr "硬件: %1"
 
 #: midi_util.cc:164 midi_util.cc:166
 msgid "Controller %1"
@@ -11657,7 +11656,7 @@ msgstr "力度编辑"
 
 #: midi_view.cc:974
 msgid "add chord"
-msgstr ""
+msgstr "添加和弦"
 
 #: midi_view.cc:992
 msgid "add note"
@@ -11665,23 +11664,23 @@ msgstr "添加音符"
 
 #: midi_view.cc:1044
 msgid "add interval"
-msgstr ""
+msgstr "添加音程"
 
 #: midi_view.cc:1106
 msgid "invert chord (up)"
-msgstr ""
+msgstr "和弦转位（向上）"
 
 #: midi_view.cc:1109
 msgid "invert chord (down)"
-msgstr ""
+msgstr "和弦转位（向下）"
 
 #: midi_view.cc:1147
 msgid "drop notes"
-msgstr ""
+msgstr "省略音符"
 
 #: midi_view.cc:1187
 msgid "replace chord"
-msgstr ""
+msgstr "替换和弦"
 
 #: midi_view.cc:2440
 msgid "step add"
@@ -11721,11 +11720,11 @@ msgstr "复制音符"
 
 #: midi_view.cc:4094 velocity_display.cc:410
 msgid "draw velocities"
-msgstr ""
+msgstr "绘制力度"
 
 #: midi_view.cc:4162
 msgid "set velocities"
-msgstr ""
+msgstr "设置力度"
 
 #: midi_view.cc:4204
 msgid "change velocities"
@@ -11733,7 +11732,7 @@ msgstr "改变力度"
 
 #: midi_view.cc:4277
 msgid "duplicate notes"
-msgstr ""
+msgstr "复制音符"
 
 #: midi_view.cc:4345
 msgid "transpose"
@@ -11757,55 +11756,55 @@ msgstr "粘贴"
 
 #: midi_view.cc:5433
 msgid "delete sysex"
-msgstr ""
+msgstr "删除系统专用消息"
 
 #: midi_view.cc:5725
 msgid "split notes"
-msgstr ""
+msgstr "拆分音符"
 
 #: midi_view.cc:5751
 msgid "split notes more"
-msgstr ""
+msgstr "拆分音符（更多段）"
 
 #: midi_view.cc:5781
 msgid "split notes less"
-msgstr ""
+msgstr "拆分音符（更少段）"
 
 #: midi_view.cc:5844
 msgid "join notes"
-msgstr ""
+msgstr "合并音符"
 
 #: midi_view.cc:5900
 msgid "Shift MIDI by %1"
-msgstr ""
+msgstr "按 %1 移动 MIDI"
 
 #: midi_view_background.cc:484
 msgid "Show notes-in-scale in MIDI backgrounds"
-msgstr ""
+msgstr "在 MIDI 背景中显示调内音符"
 
 #: midi_view_background.cc:489
 msgid "Don't show non-scale ghost notes while drawing/editing"
-msgstr ""
+msgstr "绘制/编辑时不显示调外幽灵音符"
 
 #: midi_view_background.cc:494
 msgid "Don't allow mouse edits to create non-scale notes"
-msgstr ""
+msgstr "不允许鼠标编辑创建调外音符"
 
 #: midi_view_background.cc:499
 msgid "No scale-based editing"
-msgstr ""
+msgstr "无调式编辑"
 
 #: midi_view_background.cc:508
 msgid "Force note edits of non-scale notes to next lower note"
-msgstr ""
+msgstr "强制将调外音符编辑收拢到下一个较低的音符"
 
 #: midi_view_background.cc:513
 msgid "Force note edits of non-scale notes to next higher note"
-msgstr ""
+msgstr "强制将调外音符编辑收拢到下一个较高的音符"
 
 #: midi_view_background.cc:518
 msgid "Force note edits of non-scale notes to nearest note"
-msgstr ""
+msgstr "强制将调外音符编辑收拢到最近的音符"
 
 #: mini_timeline.cc:80
 msgid ""
@@ -11955,25 +11954,25 @@ msgid ""
 "\n"
 "Those plugins will be replaced with inactive stubs until the session is "
 "reloaded.\n"
-msgstr ""
+msgstr "\n在重新加载工程之前，这些插件将被非活动的占位替代。\n"
 
 #: missing_plugin_dialog.cc:55
 msgid ""
 "It is recommended that you install missing, re-scan updated plugins, and re-"
 "load the session.\n"
-msgstr ""
+msgstr "建议你安装缺失的插件、重新扫描已更新的插件，然后重新加载工程。\n"
 
 #: missing_plugin_dialog.cc:57
 msgid "Third party plugins have not yet been indexed."
-msgstr ""
+msgstr "第三方插件尚未建立索引。"
 
 #: missing_plugin_dialog.cc:58
 msgid "Scan %1 plugins now?"
-msgstr ""
+msgstr "现在扫描 %1 个插件吗？"
 
 #: missing_plugin_dialog.cc:60 plugin_selector.cc:1258
 msgid "AudioUnit and VST"
-msgstr ""
+msgstr "AudioUnit 和 VST"
 
 #: missing_plugin_dialog.cc:62 plugin_selector.cc:1252 plugin_selector.cc:1260
 #: rc_option_editor.cc:4398
@@ -11982,11 +11981,11 @@ msgstr "VST 虚拟工作室技术（Virtual Studio Technology）"
 
 #: missing_plugin_dialog.cc:66
 msgid "Yes"
-msgstr ""
+msgstr "是"
 
 #: missing_plugin_dialog.cc:67
 msgid "No"
-msgstr ""
+msgstr "否"
 
 #: mixer_strip.cc:198
 msgid "Click to toggle the width of this mixer strip."
@@ -12029,7 +12028,7 @@ msgid ""
 "Realtime Analyzer\n"
 "Left-click to toggle track analysis\n"
 "Right-click to toggle RTA window visibility"
-msgstr ""
+msgstr "实时分析仪\n左键点击切换音轨分析\n右键点击切换 RTA 窗口可见性"
 
 #: mixer_strip.cc:305
 msgid "Trim: "
@@ -12039,7 +12038,7 @@ msgstr "修剪： "
 msgid ""
 "Double-click to edit the route color.\n"
 "Right-click to show the route operations context menu."
-msgstr ""
+msgstr "双击编辑音轨颜色。\n右键点击显示音轨操作上下文菜单。"
 
 #: mixer_strip.cc:358
 msgid "Enable/Disable MIDI input"
@@ -12063,7 +12062,7 @@ msgstr "VCA （电压控制放大器）指定"
 
 #: mixer_strip.cc:415
 msgid "Trigger Master"
-msgstr ""
+msgstr "触发主控"
 
 #: mixer_strip.cc:585
 msgid "Show/Hide Monitoring Section"
@@ -12091,7 +12090,7 @@ msgstr "分组"
 
 #: mixer_strip.cc:1057
 msgid "~G"
-msgstr ""
+msgstr "~G"
 
 #: mixer_strip.cc:1097 route_time_axis.cc:678 track_record_axis.cc:503
 #: trigger_strip.cc:313
@@ -12108,7 +12107,7 @@ msgstr "接口连接…"
 
 #: mixer_strip.cc:1164 route_ui.cc:229
 msgid "RTA"
-msgstr ""
+msgstr "RTA"
 
 #: mixer_strip.cc:1184
 msgid "Record Pre-Fader"
@@ -12144,23 +12143,23 @@ msgstr "定制线路Amp（安培放大器）位置"
 
 #: mixer_strip.cc:1546
 msgid "MeterWide|In"
-msgstr ""
+msgstr "入"
 
 #: mixer_strip.cc:1550
 msgid "MeterWide|Pre"
-msgstr ""
+msgstr "前"
 
 #: mixer_strip.cc:1554
 msgid "MeterWide|Post"
-msgstr ""
+msgstr "后"
 
 #: mixer_strip.cc:1558
 msgid "MeterWide|Out"
-msgstr ""
+msgstr "出"
 
 #: mixer_strip.cc:1563
 msgid "MeterWide|Custom"
-msgstr ""
+msgstr "自定义"
 
 #: mixer_strip.cc:1570
 msgid "Meter|In"
@@ -12185,12 +12184,12 @@ msgstr "C"
 #: mixer_strip.cc:1740 route_ui.cc:251 track_record_axis.cc:263
 #: trigger_strip.cc:415
 msgid "Monitor|In"
-msgstr ""
+msgstr "输入"
 
 #: mixer_strip.cc:1741 route_ui.cc:257 track_record_axis.cc:264
 #: trigger_strip.cc:416
 msgid "Monitor|Disk"
-msgstr ""
+msgstr "磁盘"
 
 #: mixer_strip.cc:1743 mixer_strip.cc:1777
 msgid "Mon"
@@ -12237,7 +12236,7 @@ msgstr "改变相同音轨类型的到 %1"
 msgid ""
 "Right-click or Double-click here\n"
 "to add Track, Bus, or VCA channels"
-msgstr ""
+msgstr "在此处右键点击或双击\n可添加音轨、总线或 VCA 通道"
 
 #: mixer_ui.cc:217 route_time_axis.cc:270 route_time_axis.cc:867
 msgid "Group"
@@ -12249,23 +12248,23 @@ msgstr "收藏夹插件"
 
 #: mixer_ui.cc:359
 msgid "Mixer Scenes (F1..F8 to recall)"
-msgstr ""
+msgstr "混音场景（按 F1..F8 调用）"
 
 #: mixer_ui.cc:372 mixer_ui.cc:377
 msgid "Favorite"
-msgstr ""
+msgstr "收藏"
 
 #: mixer_ui.cc:373 mixer_ui.cc:378
 msgid "Recent"
-msgstr ""
+msgstr "最近"
 
 #: mixer_ui.cc:373 mixer_ui.cc:378
 msgid "Recently Used Plugins"
-msgstr ""
+msgstr "最近使用的插件"
 
 #: mixer_ui.cc:374 mixer_ui.cc:379
 msgid "Top-10"
-msgstr ""
+msgstr "前 10 名"
 
 #: mixer_ui.cc:374 mixer_ui.cc:379
 msgid "Top-10 Plugins"
@@ -12278,19 +12277,19 @@ msgstr "搜索"
 
 #: mixer_ui.cc:375 mixer_ui.cc:380
 msgid "Search All Plugins"
-msgstr ""
+msgstr "搜索全部插件"
 
 #: mixer_ui.cc:382
 msgid "Track & Bus Visibility"
-msgstr ""
+msgstr "音轨与总线可见性"
 
 #: mixer_ui.cc:384
 msgid "Strip FX"
-msgstr ""
+msgstr "条效果器"
 
 #: mixer_ui.cc:384
 msgid "Channel Strip / Track Templates"
-msgstr ""
+msgstr "通道条 / 音轨模板"
 
 #: mixer_ui.cc:753
 msgid "Error adding GUI elements for new tracks/busses %1"
@@ -12386,29 +12385,29 @@ msgstr "删除预置"
 
 #: mixer_ui.cc:3813
 msgid "Apply to Selected Strips"
-msgstr ""
+msgstr "应用到所选通道条"
 
 #: mixer_ui.cc:3817
 msgid "Manage Templates"
-msgstr ""
+msgstr "管理模板"
 
 #: mixer_ui.cc:3833 processor_box.cc:2148
 msgid "Could not understand state file \"%1\""
-msgstr ""
+msgstr "无法解析状态文件 \"%1\""
 
 #: mixer_ui.cc:3837 processor_box.cc:2152
 msgid "Invalid route template file \"%1\""
-msgstr ""
+msgstr "无效的音轨模板文件 \"%1\""
 
 #: mixer_ui.cc:3843
 msgid "Route template file \"%1\" is unnamed"
-msgstr ""
+msgstr "音轨模板文件 \"%1\" 没有名称"
 
 #: mixer_ui.cc:3852
 msgid ""
 "Apply Strip Template \"%1\" to selected track(s)?\n"
 "This operation cannot be undone."
-msgstr ""
+msgstr "将通道条模板 \"%1\" 应用到所选音轨？\n此操作无法撤销。"
 
 #: mixer_ui.cc:3938
 msgid "Toggle Solo on Mixer-Selected Tracks/Busses"
@@ -12512,7 +12511,7 @@ msgstr "Atmos 环绕声母版"
 
 #: mixer_ui.cc:3995
 msgid "Surround Master"
-msgstr ""
+msgstr "环绕声主控"
 
 #: mixer_ui.cc:3998
 msgid "Mixer: Show Foldback Strip"
@@ -12528,69 +12527,69 @@ msgstr "切换输入监控"
 
 #: mixer_ui.cc:4005
 msgid "Store Mixer Scene #%1"
-msgstr ""
+msgstr "存储混音场景 #%1"
 
 #: mixer_ui.cc:4010
 msgid "Recall Mixer Scene #%1"
-msgstr ""
+msgstr "调用混音场景 #%1"
 
 #: mixer_ui.cc:4015
 msgid "Clear Mixer Scene #%1"
-msgstr ""
+msgstr "清除混音场景 #%1"
 
 #: mixer_ui.cc:4239
 msgid "Scene is already set. Overwrite it?"
-msgstr ""
+msgstr "场景已被设置。覆盖吗？"
 
 #: mixer_ui.cc:4255
 msgid "Store Scene"
-msgstr ""
+msgstr "存储场景"
 
 #: mixer_ui.cc:4256 mixer_ui.cc:4388
 msgid "Scene name:"
-msgstr ""
+msgstr "场景名称:"
 
 #: mixer_ui.cc:4258 mixer_ui.cc:4420
 msgid "Store"
-msgstr ""
+msgstr "存储"
 
 #: mixer_ui.cc:4297
 msgid ""
 "Recall mixer scene \"%1\"?\n"
 "This will overwrite your mixer settings!\n"
 "This operation cannot be undone."
-msgstr ""
+msgstr "调用混音场景 \"%1\"？\n这将覆盖你的混音器设置！\n此操作无法撤销。"
 
 #: mixer_ui.cc:4343
 msgid ""
 "Clear mixer scene \"%1\"?\n"
 "This operation cannot be undone."
-msgstr ""
+msgstr "清除混音场景 \"%1\"？\n此操作无法撤销。"
 
 #: mixer_ui.cc:4387
 msgid "Rename Scene"
-msgstr ""
+msgstr "重命名场景"
 
 #: mixer_ui.cc:4426
 msgid "Restore for selected tracks"
-msgstr ""
+msgstr "为所选音轨恢复"
 
 #: mixer_ui.cc:4509
 msgid ""
 "Click to recall this mixer scene\n"
 "%1 for Momentary Restore\n"
 "Right-Click for Context menu"
-msgstr ""
+msgstr "点击调用此混音场景\n%1 瞬时恢复\n右键打开上下文菜单"
 
 #: mixer_ui.cc:4530
 msgid "(Right-Click to Store)"
-msgstr ""
+msgstr "（右键存储）"
 
 #: mixer_ui.cc:4673
 msgid ""
 "Disabling surround master will delete all existing surround panner state.\n"
 "This cannot be undone. Proceed anyway?"
-msgstr ""
+msgstr "禁用环绕声主控将删除所有现有的环绕声声像状态。\n此操作无法撤销。仍要继续吗？"
 
 #: meter_strip.cc:171
 msgid "Reset Peak"
@@ -12663,11 +12662,11 @@ msgstr "K12/RMS（均方根）"
 
 #: meter_patterns.cc:115
 msgid "VU"
-msgstr ""
+msgstr "VU"
 
 #: monitor_section.cc:89
 msgid "SiP"
-msgstr ""
+msgstr "SiP"
 
 #: monitor_section.cc:120 route_group_dialog.cc:53
 msgid "Soloing"
@@ -12817,7 +12816,7 @@ msgstr "监控"
 
 #: monitor_section.cc:779
 msgid "Some per channel monitor buttons will not work due to missing actions"
-msgstr ""
+msgstr "由于缺少动作，部分按通道监听按钮将无法使用"
 
 #: monitor_section.cc:942
 msgid "Use Monitor Section"
@@ -12887,7 +12886,7 @@ msgstr "单声道声相器"
 #: mono_panner_editor.cc:47 mono_panner_editor.cc:52 stereo_panner_editor.cc:47
 #: stereo_panner_editor.cc:52
 msgid "%"
-msgstr ""
+msgstr "%"
 
 #: nag.cc:41
 msgid "Support %1 Development"
@@ -12978,11 +12977,11 @@ msgid ""
 "\n"
 "There are a few things that need to be configured before you start using the "
 "program.</span> "
-msgstr ""
+msgstr "<span size=\"larger\">%1 是一款数字音频工作站。\n\n你可以用 %1 录制管弦乐团、用音频/MIDI 循环进行创作、编辑完美的人声录音、为现场演出混音加效果、为视频配音，以及为数字发行母带处理你的音轨。\n\n开始使用本程序前需要先配置一些内容。</span> "
 
 #: new_user_wizard.cc:148
 msgid "<span size=\"larger\">GUI and Font scaling:</span>"
-msgstr ""
+msgstr "<span size=\"larger\">界面与字体缩放:</span>"
 
 #: new_user_wizard.cc:151
 msgid ""
@@ -12997,7 +12996,7 @@ msgstr "100%"
 
 #: new_user_wizard.cc:154
 msgid "150%"
-msgstr ""
+msgstr "150%"
 
 #: new_user_wizard.cc:155 rc_option_editor.cc:1122
 msgid "200%"
@@ -13005,7 +13004,7 @@ msgstr "200%"
 
 #: new_user_wizard.cc:156
 msgid "250%"
-msgstr ""
+msgstr "250%"
 
 #: new_user_wizard.cc:195
 msgid "Welcome to %1"
@@ -13024,11 +13023,11 @@ msgid ""
 "Where would you like new %1 sessions to be stored by default?\n"
 "\n"
 "<i>(You can put new sessions anywhere, this is just a default)</i></span>"
-msgstr ""
+msgstr "<span size=\"larger\">你用 %1 制作的每个工程都有自己独立的文件夹。\n如果录制音频，可能需要大量磁盘空间。\n\n你希望新的 %1 工程默认存放在哪里？\n\n<i>（新建工程可以放在任何地方，这里只是默认值）</i></span>"
 
 #: new_user_wizard.cc:262
 msgid "Default Session Location"
-msgstr ""
+msgstr "默认工程位置"
 
 #: new_user_wizard.cc:270
 msgid "Default folder for new sessions"
@@ -13036,7 +13035,7 @@ msgstr "新会话的默认文件夹"
 
 #: new_user_wizard.cc:282
 msgid "Default folder where %1 should look for samples"
-msgstr ""
+msgstr "%1 查找采样文件的默认文件夹"
 
 #: new_user_wizard.cc:290
 msgid ""
@@ -13049,15 +13048,15 @@ msgid ""
 "\n"
 "<i>(You can store samples anywhere you want, this is just an initial "
 "default)</i></span>"
-msgstr ""
+msgstr "<span size=\"larger\">如果你已有采样文件集合，告诉 %1\n它们的位置，在程序中查找会更方便。\n\n你希望 %1 默认在哪里查找采样？如果\n没有采样文件，保持此设置不变即可。\n\n<i>（采样文件可以存放在任何位置，这里只是初始默认值）</i></span>"
 
 #: new_user_wizard.cc:313
 msgid "Default sample library location"
-msgstr ""
+msgstr "默认采样库位置"
 
 #: new_user_wizard.cc:321
 msgid "Default Sample Library Location"
-msgstr ""
+msgstr "默认采样库位置"
 
 #: normalize_dialog.cc:45
 msgid "Normalize regions"
@@ -13073,7 +13072,7 @@ msgstr "约束 RMS 到："
 
 #: normalize_dialog.cc:68
 msgid "Constrain LUFS to:"
-msgstr ""
+msgstr "LUFS 约束到:"
 
 #: normalize_dialog.cc:81
 msgid "Normalize to:"
@@ -13097,7 +13096,7 @@ msgstr "选择音符"
 
 #: option_editor.cc:829 option_editor.cc:861
 msgid "Search here..."
-msgstr ""
+msgstr "在此搜索..."
 
 #: opts.cc:70
 msgid "Usage: "
@@ -13111,7 +13110,7 @@ msgstr " [ 选项 ] [ 会话名称 ]"
 msgid ""
 "%1 is a digital audio workstation, used for multitrack recording, nonlinear, "
 "nondestructive editing and much more."
-msgstr ""
+msgstr "%1 是一款数字音频工作站，用于多轨录音、非线性无损编辑等多种用途。"
 
 #: opts.cc:74
 msgid "Options:\n"
@@ -13172,7 +13171,7 @@ msgstr "  -n, --no-splash             不显示闪屏\n"
 #: opts.cc:88
 msgid ""
 "  -N, --new <session-name>    Create a new session from the command line\n"
-msgstr ""
+msgstr "  -N, --new <工程名>    从命令行创建新工程\n"
 
 #: opts.cc:89
 msgid "  -O, --no-hw-optimizations   Disable h/w specific optimizations\n"
@@ -13184,7 +13183,7 @@ msgstr "  -P, --no-connect-ports     在启动时不连接任何端口\n"
 
 #: opts.cc:91
 msgid "  -s, --no-strobe             Avoid \"strobe-like\" effects in GUI\n"
-msgstr ""
+msgstr "  -s, --no-strobe             避免界面中的\"频闪\"效果\n"
 
 #: opts.cc:92
 msgid "  -S, --sync                  Draw the GUI synchronously\n"
@@ -13232,7 +13231,7 @@ msgstr "链接发送端和主声相器"
 
 #: patch_change_widget.cc:137 patch_change_widget.cc:197
 msgid "%1 (Pgm-%2)"
-msgstr ""
+msgstr "%1 (程序-%2)"
 
 #: patch_change_widget.cc:157 patch_change_widget.cc:182
 msgid "Bank %1"
@@ -13240,11 +13239,11 @@ msgstr "库 %1"
 
 #: patch_change_widget.cc:210
 msgid "Pgm-%1"
-msgstr ""
+msgstr "程序-%1"
 
 #: patch_change_widget.cc:243
 msgid "Override Patch Changes"
-msgstr ""
+msgstr "覆盖音色切换"
 
 #: patch_change_widget.cc:253 patch_change_widget.cc:413
 msgid "Bank:"
@@ -13278,15 +13277,15 @@ msgstr "终点音符："
 
 #: patch_change_widget.cc:836 patch_change_widget.cc:855
 msgid "Trigger Patch Select"
-msgstr ""
+msgstr "触发音色选择"
 
 #: patch_change_widget.cc:840
 msgid "Chn %1"
-msgstr ""
+msgstr "通道 %1"
 
 #: patch_change_widget.cc:870
 msgid "Select Patch for \"%1\" - \"%2\""
-msgstr ""
+msgstr "为 \"%1\" - \"%2\" 选择音色"
 
 #: patch_change_widget.cc:915 patch_change_widget.cc:928
 msgid "Select Patch for \"%1\""
@@ -13296,7 +13295,7 @@ msgstr "为 \"%1\" 选择音色"
 msgid ""
 "Left-button to play a note, left-button-drag to play a series of notes\n"
 "%1-left-button to select or extend selection to all notes with this pitch\n"
-msgstr ""
+msgstr "左键点击弹奏一个音符，左键拖动弹奏一系列音符\n%1+左键点击可选择或扩展选择所有此音高的音符\n"
 
 #: pianoroll.cc:91 vca_master_strip.cc:366
 msgid "A"
@@ -13304,395 +13303,395 @@ msgstr "自"
 
 #: pianoroll.cc:103
 msgid "<"
-msgstr ""
+msgstr "<"
 
 #: pianoroll.cc:122 pianoroll.cc:274
 msgid "All Regions"
-msgstr ""
+msgstr "所有区域"
 
 #: pianoroll.cc:123 pianoroll.cc:277
 msgid "Active Region"
-msgstr ""
+msgstr "活动区域"
 
 #: pianoroll.cc:131
 msgid "Setup"
-msgstr ""
+msgstr "设置"
 
 #: pianoroll.cc:133
 msgid "Color Scheme for MIDI events"
-msgstr ""
+msgstr "MIDI 事件的配色方案"
 
 #: pianoroll.cc:143
 msgid "Expand/Collapse MIDI tools"
-msgstr ""
+msgstr "展开/折叠 MIDI 工具"
 
 #: pianoroll.cc:449
 msgid "Select visible MIDI automation"
-msgstr ""
+msgstr "选择可见的 MIDI 自动化"
 
 #: pianoroll.cc:1909
 msgid "Attempt to set pianoroll region that was not added!"
-msgstr ""
+msgstr "试图设置未添加的钢琴卷帘区域！"
 
 #: pianoroll.cc:2460
 msgid "paste %1"
-msgstr ""
+msgstr "粘贴 %1"
 
 #: pianoroll.cc:3308
 msgid "Modulation"
-msgstr ""
+msgstr "调制"
 
 #: pianoroll.cc:3309
 msgid "Breath Ctrlr"
-msgstr ""
+msgstr "气息控制器"
 
 #: pianoroll.cc:3310
 msgid "Foot Ctrlr"
-msgstr ""
+msgstr "脚踏控制器"
 
 #: pianoroll.cc:3311
 msgid "Portamento Time"
-msgstr ""
+msgstr "滑音时间"
 
 #: pianoroll.cc:3312
 msgid "Data Entry MSB"
-msgstr ""
+msgstr "数据输入 MSB"
 
 #: pianoroll.cc:3313
 msgid "Channel Volume"
-msgstr ""
+msgstr "通道音量"
 
 #: pianoroll.cc:3314
 msgid "Expression Ctrlr"
-msgstr ""
+msgstr "表情控制器"
 
 #: pianoroll.cc:3315
 msgid "Effect Control 1"
-msgstr ""
+msgstr "效果控制 1"
 
 #: pianoroll.cc:3316
 msgid "Effect Control 2"
-msgstr ""
+msgstr "效果控制 2"
 
 #: pianoroll.cc:3317
 msgid "Gen. Ctrlr 1"
-msgstr ""
+msgstr "通用控制器 1"
 
 #: pianoroll.cc:3318
 msgid "Gen. Ctrlr 2"
-msgstr ""
+msgstr "通用控制器 2"
 
 #: pianoroll.cc:3319
 msgid "Gen. Ctrlr 3"
-msgstr ""
+msgstr "通用控制器 3"
 
 #: pianoroll.cc:3320
 msgid "Gen. Ctrlr 4"
-msgstr ""
+msgstr "通用控制器 4"
 
 #: pianoroll.cc:3321
 msgid "CC 0 LSB"
-msgstr ""
+msgstr "CC 0 LSB"
 
 #: pianoroll.cc:3322
 msgid "Modulation LSB"
-msgstr ""
+msgstr "调制 LSB"
 
 #: pianoroll.cc:3323
 msgid "Breath LSB"
-msgstr ""
+msgstr "气息 LSB"
 
 #: pianoroll.cc:3324
 msgid "CC 3 LSB"
-msgstr ""
+msgstr "CC 3 LSB"
 
 #: pianoroll.cc:3325
 msgid "Foot LSB"
-msgstr ""
+msgstr "脚踏 LSB"
 
 #: pianoroll.cc:3326
 msgid "Portamento LSB"
-msgstr ""
+msgstr "滑音 LSB"
 
 #: pianoroll.cc:3327
 msgid "Data LSB"
-msgstr ""
+msgstr "数据 LSB"
 
 #: pianoroll.cc:3328
 msgid "Chn. Vol LSB"
-msgstr ""
+msgstr "通道音量 LSB"
 
 #: pianoroll.cc:3329
 msgid "Balance LSB"
-msgstr ""
+msgstr "平衡 LSB"
 
 #: pianoroll.cc:3330
 msgid "CC 9 LSB"
-msgstr ""
+msgstr "CC 9 LSB"
 
 #: pianoroll.cc:3331
 msgid "CC 10 LSB"
-msgstr ""
+msgstr "CC 10 LSB"
 
 #: pianoroll.cc:3332
 msgid "CC 11 LSB"
-msgstr ""
+msgstr "CC 11 LSB"
 
 #: pianoroll.cc:3333
 msgid "CC 12 LSB"
-msgstr ""
+msgstr "CC 12 LSB"
 
 #: pianoroll.cc:3334
 msgid "CC 13 LSB"
-msgstr ""
+msgstr "CC 13 LSB"
 
 #: pianoroll.cc:3335
 msgid "CC 14 LSB"
-msgstr ""
+msgstr "CC 14 LSB"
 
 #: pianoroll.cc:3336
 msgid "CC 15 LSB"
-msgstr ""
+msgstr "CC 15 LSB"
 
 #: pianoroll.cc:3337
 msgid "CC 16 LSB"
-msgstr ""
+msgstr "CC 16 LSB"
 
 #: pianoroll.cc:3338
 msgid "CC 17 LSB"
-msgstr ""
+msgstr "CC 17 LSB"
 
 #: pianoroll.cc:3339
 msgid "CC 18 LSB"
-msgstr ""
+msgstr "CC 18 LSB"
 
 #: pianoroll.cc:3340
 msgid "CC 19 LSB"
-msgstr ""
+msgstr "CC 19 LSB"
 
 #: pianoroll.cc:3341
 msgid "CC 20 LSB"
-msgstr ""
+msgstr "CC 20 LSB"
 
 #: pianoroll.cc:3342
 msgid "CC 21 LSB"
-msgstr ""
+msgstr "CC 21 LSB"
 
 #: pianoroll.cc:3343
 msgid "CC 22 LSB"
-msgstr ""
+msgstr "CC 22 LSB"
 
 #: pianoroll.cc:3344
 msgid "CC 23 LSB"
-msgstr ""
+msgstr "CC 23 LSB"
 
 #: pianoroll.cc:3345
 msgid "CC 24 LSB"
-msgstr ""
+msgstr "CC 24 LSB"
 
 #: pianoroll.cc:3346
 msgid "CC 25 LSB"
-msgstr ""
+msgstr "CC 25 LSB"
 
 #: pianoroll.cc:3347
 msgid "CC 26 LSB"
-msgstr ""
+msgstr "CC 26 LSB"
 
 #: pianoroll.cc:3348
 msgid "CC 27 LSB"
-msgstr ""
+msgstr "CC 27 LSB"
 
 #: pianoroll.cc:3349
 msgid "CC 28 LSB"
-msgstr ""
+msgstr "CC 28 LSB"
 
 #: pianoroll.cc:3350
 msgid "CC 29 LSB"
-msgstr ""
+msgstr "CC 29 LSB"
 
 #: pianoroll.cc:3351
 msgid "CC 30 LSB"
-msgstr ""
+msgstr "CC 30 LSB"
 
 #: pianoroll.cc:3352
 msgid "CC 31 LSB"
-msgstr ""
+msgstr "CC 31 LSB"
 
 #: pianoroll.cc:3353
 msgid "Sustain on/off"
-msgstr ""
+msgstr "延音开/关"
 
 #: pianoroll.cc:3354
 msgid "Portamento on/off"
-msgstr ""
+msgstr "滑音开/关"
 
 #: pianoroll.cc:3355
 msgid "Sostenuto on/off"
-msgstr ""
+msgstr "持续音开/关"
 
 #: pianoroll.cc:3356
 msgid "Soft Pedal on/off"
-msgstr ""
+msgstr "柔音踏板开/关"
 
 #: pianoroll.cc:3357
 msgid "Legato Footswitch"
-msgstr ""
+msgstr "连音踏板"
 
 #: pianoroll.cc:3358
 msgid "Hold 2 ≤63 off, ≥64 on"
-msgstr ""
+msgstr "Hold 2 ≤63 关, ≥64 开"
 
 #: pianoroll.cc:3359
 msgid "Sound Ctrlr 1"
-msgstr ""
+msgstr "声音控制器 1"
 
 #: pianoroll.cc:3360
 msgid "Sound Ctrlr 2"
-msgstr ""
+msgstr "声音控制器 2"
 
 #: pianoroll.cc:3361
 msgid "Sound Ctrlr 3"
-msgstr ""
+msgstr "声音控制器 3"
 
 #: pianoroll.cc:3362
 msgid "Sound Ctrlr 4"
-msgstr ""
+msgstr "声音控制器 4"
 
 #: pianoroll.cc:3363
 msgid "Sound Ctrlr 5"
-msgstr ""
+msgstr "声音控制器 5"
 
 #: pianoroll.cc:3364
 msgid "Sound Ctrlr 6"
-msgstr ""
+msgstr "声音控制器 6"
 
 #: pianoroll.cc:3365
 msgid "Sound Ctrlr 7"
-msgstr ""
+msgstr "声音控制器 7"
 
 #: pianoroll.cc:3366
 msgid "Sound Ctrlr 8"
-msgstr ""
+msgstr "声音控制器 8"
 
 #: pianoroll.cc:3367
 msgid "Sound Ctrlr 9"
-msgstr ""
+msgstr "声音控制器 9"
 
 #: pianoroll.cc:3368
 msgid "Sound Ctrlr 10"
-msgstr ""
+msgstr "声音控制器 10"
 
 #: pianoroll.cc:3369
 msgid "Gen. Ctrlr 5 LSB"
-msgstr ""
+msgstr "通用控制器 5 LSB"
 
 #: pianoroll.cc:3370
 msgid "Gen. Ctrlr 6 LSB"
-msgstr ""
+msgstr "通用控制器 6 LSB"
 
 #: pianoroll.cc:3371
 msgid "Gen. Ctrlr 7 LSB"
-msgstr ""
+msgstr "通用控制器 7 LSB"
 
 #: pianoroll.cc:3372
 msgid "Gen. Ctrlr 8 LSB"
-msgstr ""
+msgstr "通用控制器 8 LSB"
 
 #: pianoroll.cc:3373
 msgid "Portamento (Fine)"
-msgstr ""
+msgstr "滑音（精细）"
 
 #: pianoroll.cc:3374
 msgid "Hi-Res Velo. Prefix"
-msgstr ""
+msgstr "高分辨率力度前缀"
 
 #: pianoroll.cc:3375
 msgid "Effects 1 Depth"
-msgstr ""
+msgstr "效果 1 深度"
 
 #: pianoroll.cc:3376
 msgid "Data Increment"
-msgstr ""
+msgstr "数据递增"
 
 #: pianoroll.cc:3377
 msgid "Data Decrement"
-msgstr ""
+msgstr "数据递减"
 
 #: pianoroll.cc:3378
 msgid "NRPN LSB"
-msgstr ""
+msgstr "NRPN LSB"
 
 #: pianoroll.cc:3379
 msgid "NPRN MSB"
-msgstr ""
+msgstr "NPRN MSB"
 
 #: pianoroll.cc:3380
 msgid "RPN LSB"
-msgstr ""
+msgstr "RPN LSB"
 
 #: pianoroll.cc:3381
 msgid "RPN MSB"
-msgstr ""
+msgstr "RPN MSB"
 
 #: pianoroll_midi_view.cc:524
 msgid "Clear automation"
-msgstr ""
+msgstr "清除自动化"
 
 #: pianoroll_window.cc:75
 msgid "%1 Pianoroll: %2"
-msgstr ""
+msgstr "%1 钢琴卷帘: %2"
 
 #: pitch_color_dialog.cc:38
 msgid "Pitch Color Dialog"
-msgstr ""
+msgstr "音高颜色对话框"
 
 #: pitch_color_dialog.cc:42
 msgid "Note Cycle"
-msgstr ""
+msgstr "音符循环"
 
 #: playlist_selector.cc:65
 msgid "Group ID"
-msgstr ""
+msgstr "组 ID"
 
 #: playlist_selector.cc:80
 msgid "Scope: "
-msgstr ""
+msgstr "范围: "
 
 #: playlist_selector.cc:83
 msgid "Only this track/group"
-msgstr ""
+msgstr "仅此音轨/编组"
 
 #: playlist_selector.cc:84
 msgid "Rec-armed tracks"
-msgstr ""
+msgstr "已录音使能的音轨"
 
 #: playlist_selector.cc:85
 msgid "ALL tracks"
-msgstr ""
+msgstr "所有音轨"
 
 #: playlist_selector.cc:113
 msgid "New Playlist(s)"
-msgstr ""
+msgstr "新建播放列表"
 
 #: playlist_selector.cc:117
 msgid "Copy Playlist(s)"
-msgstr ""
+msgstr "复制播放列表"
 
 #: playlist_selector.cc:215
 msgid "Select a Playlist for: %1"
-msgstr ""
+msgstr "为 %1 选择播放列表"
 
 #: playlist_selector.cc:218
 msgid "Copy a Playlist for: %1"
-msgstr ""
+msgstr "为 %1 复制播放列表"
 
 #: playlist_selector.cc:221
 msgid "Share a Playlist for: %1"
-msgstr ""
+msgstr "为 %1 共享播放列表"
 
 #: playlist_selector.cc:224
 msgid "Steal a Playlist for: %1"
-msgstr ""
+msgstr "为 %1 独占播放列表"
 
 #: playlist_selector.cc:250
 msgid "unassigned"
@@ -13704,7 +13703,7 @@ msgstr "已导入"
 
 #: playlist_selector.cc:434 route_ui.cc:2786
 msgid "Switch Playlist for track %1"
-msgstr ""
+msgstr "切换音轨 %1 的播放列表"
 
 #: plugin_eq_gui.cc:124 export_video_dialog.cc:159
 msgid "Range:"
@@ -13736,31 +13735,31 @@ msgstr "显示相位"
 
 #: plugin_manager_ui.cc:53
 msgid "Update Index Only"
-msgstr ""
+msgstr "仅更新索引"
 
 #: plugin_manager_ui.cc:54
 msgid "Discover New/Updated"
-msgstr ""
+msgstr "发现新/更新的插件"
 
 #: plugin_manager_ui.cc:55
 msgid "Re-scan All"
-msgstr ""
+msgstr "重新扫描全部"
 
 #: plugin_manager_ui.cc:56
 msgid "Re-scan Faulty"
-msgstr ""
+msgstr "重新扫描故障项"
 
 #: plugin_manager_ui.cc:57
 msgid "Re-scan Selected"
-msgstr ""
+msgstr "重新扫描所选"
 
 #: plugin_manager_ui.cc:58
 msgid "Clear Stale Scan Log"
-msgstr ""
+msgstr "清除过期的扫描日志"
 
 #: plugin_manager_ui.cc:59
 msgid "Show Plugin Prefs"
-msgstr ""
+msgstr "显示插件首选项"
 
 #: plugin_manager_ui.cc:61 plugin_manager_ui.cc:116 plugin_manager_ui.cc:612
 #: plugin_selector.cc:123 scale_dialog.cc:65 transport_masters_dialog.cc:81
@@ -13775,51 +13774,51 @@ msgstr "标签"
 
 #: plugin_manager_ui.cc:63
 msgid "Maker"
-msgstr ""
+msgstr "制造商"
 
 #: plugin_manager_ui.cc:112
 msgid "Status"
-msgstr ""
+msgstr "状态"
 
 #: plugin_manager_ui.cc:112
 msgid "Plugin Scan Result"
-msgstr ""
+msgstr "插件扫描结果"
 
 #: plugin_manager_ui.cc:113
 msgid "Ignore|Ign"
-msgstr ""
+msgstr "忽略"
 
 #: plugin_manager_ui.cc:113
 msgid "Ignore this plugin (and others that are loaded in the same file)"
-msgstr ""
+msgstr "忽略此插件（以及从同一文件加载的其他插件）"
 
 #: plugin_manager_ui.cc:114 plugin_selector.cc:110
 msgid "Favorite|Fav"
-msgstr ""
+msgstr "收藏"
 
 #: plugin_manager_ui.cc:114
 msgid "Add this plugin to the favorite list"
-msgstr ""
+msgstr "将此插件加入收藏列表"
 
 #: plugin_manager_ui.cc:115
 msgid "Hide this plugin in the plugin-selector"
-msgstr ""
+msgstr "在插件选择器中隐藏此插件"
 
 #: plugin_manager_ui.cc:116
 msgid "Plugin standard"
-msgstr ""
+msgstr "插件标准"
 
 #: plugin_manager_ui.cc:117
 msgid "File/ID"
-msgstr ""
+msgstr "文件/ID"
 
 #: plugin_manager_ui.cc:117
 msgid "The plugin file (VST) or unique ID (AU, LV2)"
-msgstr ""
+msgstr "插件文件（VST）或唯一 ID（AU、LV2）"
 
 #: plugin_manager_ui.cc:118
 msgid "Name of the plugin"
-msgstr ""
+msgstr "插件名称"
 
 #: plugin_manager_ui.cc:119 plugin_selector.cc:122
 msgid "Creator"
@@ -13827,120 +13826,120 @@ msgstr "创建者"
 
 #: plugin_manager_ui.cc:119
 msgid "The plugin's vendor"
-msgstr ""
+msgstr "插件厂商"
 
 #: plugin_manager_ui.cc:120
 msgid "Meta data: category and tags"
-msgstr ""
+msgstr "元数据: 类别和标签"
 
 #: plugin_manager_ui.cc:172
 msgid "Plugin Count"
-msgstr ""
+msgstr "插件数量"
 
 #: plugin_manager_ui.cc:175
 msgid "Scan Actions"
-msgstr ""
+msgstr "扫描操作"
 
 #: plugin_manager_ui.cc:239
 msgid "Linux VST2 Path"
-msgstr ""
+msgstr "Linux VST2 路径"
 
 #: plugin_manager_ui.cc:240 plugin_manager_ui.cc:246
 msgid "Configure where to look for VST2 plugins."
-msgstr ""
+msgstr "配置查找 VST2 插件的位置。"
 
 #: plugin_manager_ui.cc:245
 msgid "Windows VST2 Path"
-msgstr ""
+msgstr "Windows VST2 路径"
 
 #: plugin_manager_ui.cc:251
 msgid "VST3 Path"
-msgstr ""
+msgstr "VST3 路径"
 
 #: plugin_manager_ui.cc:252
 msgid ""
 "Configure where to look for VST3 plugins in addition to the default VST3 "
 "locations."
-msgstr ""
+msgstr "配置在默认 VST3 位置之外查找 VST3 插件的位置。"
 
 #: plugin_manager_ui.cc:262
 msgid "Only update plugin index, do not discover new plugins."
-msgstr ""
+msgstr "仅更新插件索引，不发现新插件。"
 
 #: plugin_manager_ui.cc:263
 msgid "Update Index and scan newly installed or updated plugins."
-msgstr ""
+msgstr "更新索引并扫描新安装或更新的插件。"
 
 #: plugin_manager_ui.cc:264
 msgid ""
 "Scans all plugins, regardless if they have already been successfully "
 "scanned.\n"
 "Depending on the number of plugins installed this can take a long time."
-msgstr ""
+msgstr "扫描所有插件，无论之前是否已成功扫描。\n根据已安装插件的数量，这可能耗时较长。"
 
 #: plugin_manager_ui.cc:265
 msgid "Scans plugins that have not yet been successfully scanned."
-msgstr ""
+msgstr "扫描尚未成功扫描的插件。"
 
 #: plugin_manager_ui.cc:266
 msgid "Scans the selected plugin."
-msgstr ""
+msgstr "扫描所选插件。"
 
 #: plugin_manager_ui.cc:267
 msgid "Forget about plugins that have been removed from the system."
-msgstr ""
+msgstr "忘记已从系统中移除的插件。"
 
 #: plugin_manager_ui.cc:268
 msgid "Open preference window"
-msgstr ""
+msgstr "打开首选项窗口"
 
 #: plugin_manager_ui.cc:270
 msgid "Match plugin name"
-msgstr ""
+msgstr "匹配插件名称"
 
 #: plugin_manager_ui.cc:271
 msgid "Match plugin type"
-msgstr ""
+msgstr "匹配插件类型"
 
 #: plugin_manager_ui.cc:272
 msgid "Match any tag"
-msgstr ""
+msgstr "匹配任意标签"
 
 #: plugin_manager_ui.cc:273
 msgid "Match plugin vendor"
-msgstr ""
+msgstr "匹配插件厂商"
 
 #: plugin_manager_ui.cc:274
 msgid "Match File/ID"
-msgstr ""
+msgstr "匹配文件/ID"
 
 #: plugin_manager_ui.cc:275
 msgid "Match complete file install path on disk"
-msgstr ""
+msgstr "匹配磁盘上完整的文件安装路径"
 
 #: plugin_manager_ui.cc:355
 msgid "Concealed"
-msgstr ""
+msgstr "已隐藏"
 
 #: plugin_manager_ui.cc:368
 msgid "Updated"
-msgstr ""
+msgstr "已更新"
 
 #: plugin_manager_ui.cc:374
 msgid "Incompatible"
-msgstr ""
+msgstr "不兼容"
 
 #: plugin_manager_ui.cc:613
 msgid "Total"
-msgstr ""
+msgstr "总计"
 
 #: plugin_manager_ui.cc:617
 msgid "Err"
-msgstr ""
+msgstr "错误"
 
 #: plugin_manager_ui.cc:621
 msgid "Mis"
-msgstr ""
+msgstr "缺失"
 
 #: plugin_manager_ui.cc:746 rc_option_editor.cc:5532
 msgid "Re-scan Plugins now?"
@@ -13960,17 +13959,17 @@ msgstr "设置 Linux VST3（虚拟工作室技术）搜索路径"
 
 #: plugin_manager_ui.cc:795
 msgid "Are you sure you want to rescan all plugins?"
-msgstr ""
+msgstr "确定要重新扫描所有插件吗？"
 
 #: plugin_manager_ui.cc:796
 msgid "Rescan Plugins"
-msgstr ""
+msgstr "重新扫描插件"
 
 #: plugin_manager_ui.cc:797
 msgid ""
 "This starts a fresh scan, dropping all cached plugin data and ignorelist. "
 "Depending on the number of plugins installed this can take a long time."
-msgstr ""
+msgstr "这将开始全新扫描，丢弃所有缓存的插件数据和忽略列表。根据已安装插件的数量，这可能耗时较长。"
 
 #: plugin_pin_dialog.cc:63
 msgid "Manual Config"
@@ -13984,28 +13983,28 @@ msgstr "侧链"
 #: plugin_pin_dialog.cc:71 plugin_pin_dialog.cc:73 step_entry.cc:87
 #: step_entry.cc:90
 msgid "+"
-msgstr ""
+msgstr "+"
 
 #: plugin_pin_dialog.cc:66 plugin_pin_dialog.cc:68 plugin_pin_dialog.cc:70
 #: plugin_pin_dialog.cc:72 plugin_pin_dialog.cc:74
 msgid "-"
-msgstr ""
+msgstr "-"
 
 #: plugin_pin_dialog.cc:117
 msgid "Reset to default"
-msgstr ""
+msgstr "恢复默认"
 
 #: plugin_pin_dialog.cc:119
 msgid "Disconnect Inputs"
-msgstr ""
+msgstr "断开输入连接"
 
 #: plugin_pin_dialog.cc:120
 msgid "Disconnect Outputs"
-msgstr ""
+msgstr "断开输出连接"
 
 #: plugin_pin_dialog.cc:121
 msgid "Disconnect All"
-msgstr ""
+msgstr "断开全部连接"
 
 #: plugin_pin_dialog.cc:160
 msgid "Audio Input Pins"
@@ -14099,7 +14098,7 @@ msgstr "无法建立新的发送端： %1"
 
 #: plugin_pin_dialog.cc:1851
 msgid "SC %1 (%2)"
-msgstr ""
+msgstr "场景 %1 (%2)"
 
 #: plugin_pin_dialog.cc:2121 plugin_pin_dialog.cc:2133
 #: plugin_pin_dialog.cc:2208 plugin_pin_dialog.cc:2216
@@ -14133,56 +14132,56 @@ msgstr "正在扫描插件"
 
 #: plugin_scan_dialog.cc:48
 msgid "Auto skip unresponsive plugins"
-msgstr ""
+msgstr "自动跳过无响应的插件"
 
 #: plugin_scan_dialog.cc:49
 msgid "Abort scanning (for all plugins)"
-msgstr ""
+msgstr "中止扫描（所有插件）"
 
 #: plugin_scan_dialog.cc:50
 msgid "Skip this plugin"
-msgstr ""
+msgstr "跳过此插件"
 
 #: plugin_scan_dialog.cc:58
 msgid ""
 "Scan is taking a long time.\n"
 "Please check for popup dialogs."
-msgstr ""
+msgstr "扫描耗时较长。\n请检查是否有弹出对话框。"
 
 #: plugin_scan_dialog.cc:109
 msgid ""
 "Cancel Scanning all plugins, and close this dialog.  Your plugin list might "
 "be incomplete."
-msgstr ""
+msgstr "取消扫描所有插件并关闭此对话框。你的插件列表可能不完整。"
 
 #: plugin_scan_dialog.cc:110
 msgid "Cancel Scanning this plugin.  It will be Ignored in the plugin list."
-msgstr ""
+msgstr "取消扫描此插件。它将在插件列表中被忽略。"
 
 #: plugin_scan_dialog.cc:111
 msgid "When enabled, scan will ignore plugins that take a long time to scan."
-msgstr ""
+msgstr "启用后，扫描将忽略耗时较长的插件。"
 
 #: plugin_scan_dialog.cc:219 plugin_scan_dialog.cc:221
 #: plugin_scan_dialog.cc:224
 msgid "seconds|s"
-msgstr ""
+msgstr "秒"
 
 #: plugin_scan_dialog.cc:250
 msgid "Scan timeout %1"
-msgstr ""
+msgstr "扫描超时 %1"
 
 #: plugin_scan_dialog.cc:252
 msgid "Scanning"
-msgstr ""
+msgstr "正在扫描"
 
 #: plugin_scan_dialog.cc:261
 msgid "Scanning since %1"
-msgstr ""
+msgstr "自 %1 起正在扫描"
 
 #: plugin_scan_dialog.cc:317
 msgid "Scanning: "
-msgstr ""
+msgstr "正在扫描: "
 
 #: plugin_setup_dialog.cc:32
 msgid "Plugin Setup"
@@ -14218,11 +14217,11 @@ msgstr "输出配置"
 
 #: plugin_setup_dialog.cc:142
 msgid "Current (%1)"
-msgstr ""
+msgstr "当前 (%1)"
 
 #: plugin_setup_dialog.cc:147
 msgid "All (%1)"
-msgstr ""
+msgstr "全部 (%1)"
 
 #: plugin_setup_dialog.cc:239
 msgid "%1 Channel"
@@ -14349,19 +14348,19 @@ msgstr "按标签"
 
 #: plugin_selector.cc:1242
 msgid "Scan VST2/3 and AudioUnit plugins now?"
-msgstr ""
+msgstr "现在扫描 VST2/3 和 AudioUnit 插件吗？"
 
 #: plugin_selector.cc:1244
 msgid "Scan VST2/3 Plugins now?"
-msgstr ""
+msgstr "现在扫描 VST2/3 插件吗？"
 
 #: plugin_selector.cc:1248
 msgid "Discover %1 Plugins?"
-msgstr ""
+msgstr "发现 %1 个插件？"
 
 #: plugin_selector.cc:1250
 msgid "VST/AU"
-msgstr ""
+msgstr "VST/AU"
 
 #: plugin_selector.cc:1256
 msgid ""
@@ -14369,7 +14368,7 @@ msgid ""
 "before they can be used. This can also be done manually from Window > Plugin "
 "Manager. Depending on the number of installed plugins the process can take "
 "several minutes."
-msgstr ""
+msgstr "第三方插件尚未建立索引。需先扫描 %1 个插件才能使用。也可以从 窗口 > 插件管理器 手动扫描。根据已安装插件的数量，此过程可能需要数分钟。"
 
 #: plugin_ui.cc:148
 msgid "Eh? LADSPA plugins don't have editors!"
@@ -14472,7 +14471,7 @@ msgstr "编辑插件延迟/延迟补偿"
 
 #: plugin_ui.cc:561
 msgid "Edit Plugin tail time"
-msgstr ""
+msgstr "编辑插件尾音时间"
 
 #: plugin_ui.cc:623 plugin_ui.cc:938
 msgid ""
@@ -14490,7 +14489,7 @@ msgstr "编辑延迟"
 
 #: plugin_ui.cc:774
 msgid "Edit Tail Time"
-msgstr ""
+msgstr "编辑尾音时间"
 
 #: plugin_ui.cc:818 processor_box.cc:859
 msgid "New Preset"
@@ -14547,11 +14546,11 @@ msgstr "按最坏情况负载排序"
 
 #: plugin_dspload_window.cc:196 port_group.cc:362
 msgid "I/O Pre"
-msgstr ""
+msgstr "I/O 前"
 
 #: plugin_dspload_window.cc:196 port_group.cc:363
 msgid "I/O Post"
-msgstr ""
+msgstr "I/O 后"
 
 #: plugin_dspload_window.cc:200
 msgid "No Plugins"
@@ -14563,11 +14562,11 @@ msgstr "%1: %2（通过 %3）[%4]"
 
 #: port_group.cc:359
 msgid "Busses"
-msgstr ""
+msgstr "总线"
 
 #: port_group.cc:361
 msgid "Sidechains"
-msgstr ""
+msgstr "侧链"
 
 #: port_group.cc:364
 msgid "Hardware"
@@ -14579,7 +14578,7 @@ msgstr "%1 杂项"
 
 #: port_group.cc:366
 msgid "External"
-msgstr ""
+msgstr "外部"
 
 # 纵向时间码（LTC，Longitidinal time code）
 #: port_group.cc:488 port_group.cc:489
@@ -14588,7 +14587,7 @@ msgstr "LTC（线性时间码）输出"
 
 #: port_group.cc:526 rc_option_editor.cc:1516
 msgid "Control Surface"
-msgstr ""
+msgstr "控制界面"
 
 #: port_group.cc:573
 msgid "MMC in"
@@ -14620,11 +14619,11 @@ msgstr "返回/输入"
 
 #: port_insert_ui.cc:113 route_ui.cc:2216 send_ui.cc:71
 msgid "Click to invert polarity of all send channels"
-msgstr ""
+msgstr "点击反转所有发送通道的极性"
 
 #: port_insert_ui.cc:114
 msgid "Edit Latency, manually override measured or I/O reported latency"
-msgstr ""
+msgstr "编辑延迟，手动覆盖测量到的或 I/O 报告的延迟"
 
 #: port_insert_ui.cc:115
 msgid ""
@@ -14632,7 +14631,7 @@ msgid ""
 "(note that gain is not applied during measurement).\n"
 "Right-click to forget previous measurements,\n"
 "and revert to use default port latency."
-msgstr ""
+msgstr "使用每个方向的首个端口测量延迟\n（注意测量期间不应用增益）。\n右键点击可忘记之前的测量，\n恢复使用默认端口延迟。"
 
 #: port_insert_ui.cc:203
 msgid "No signal detected"
@@ -14640,31 +14639,31 @@ msgstr "未检测到信号"
 
 #: port_insert_ui.cc:269
 msgid "Measured:"
-msgstr ""
+msgstr "已测量:"
 
 #: port_insert_ui.cc:269
 msgid "Previously measured:"
-msgstr ""
+msgstr "之前测量:"
 
 #: port_insert_ui.cc:272
 msgid " (err)"
-msgstr ""
+msgstr " (错误)"
 
 #: port_insert_ui.cc:273
 msgid " (inv)"
-msgstr ""
+msgstr " (反转)"
 
 #: port_insert_ui.cc:274
 msgid " (set)"
-msgstr ""
+msgstr " (已设)"
 
 #: port_insert_ui.cc:308
 msgid "Forget previous measurement"
-msgstr ""
+msgstr "忘记之前的测量"
 
 #: port_insert_ui.cc:337 port_insert_ui.cc:347
 msgid "Port Insert: %1"
-msgstr ""
+msgstr "端口插入: %1"
 
 #: port_matrix.cc:355 port_matrix.cc:381
 msgid "<b>Sources</b>"
@@ -14797,11 +14796,11 @@ msgstr "隐藏所有控制"
 
 #: processor_box.cc:909
 msgid "New Preset..."
-msgstr ""
+msgstr "新预设..."
 
 #: processor_box.cc:914
 msgid "Reset Plugin"
-msgstr ""
+msgstr "重置插件"
 
 #: processor_box.cc:964
 msgid "Link panner controls"
@@ -14831,7 +14830,7 @@ msgstr ""
 
 #: processor_box.cc:2854
 msgid "Cannot add plugin while recording"
-msgstr ""
+msgstr "录音期间无法添加插件"
 
 #: processor_box.cc:2902 processor_box.cc:3437
 msgid "Plugin Incompatibility"
@@ -14901,7 +14900,7 @@ msgstr "重命名处理器"
 
 #: processor_box.cc:3663
 msgid "Rename Plugin"
-msgstr ""
+msgstr "重命名插件"
 
 #: processor_box.cc:3713
 msgid "At least 100 IO objects exist with a name like %1 - name not changed"
@@ -15227,11 +15226,11 @@ msgstr "复制项目使用："
 
 #: rc_option_editor.cc:577
 msgid "<b>Recommended Setting: %1-%2</b>%3"
-msgstr ""
+msgstr "<b>推荐设置: %1-%2</b>%3"
 
 #: rc_option_editor.cc:579
 msgid "Slip Contents using:"
-msgstr ""
+msgstr "滑动内容使用:"
 
 #: rc_option_editor.cc:600
 msgid "Constrain drag using:"
@@ -15301,25 +15300,25 @@ msgstr "扫描超时"
 
 #: rc_option_editor.cc:1162
 msgid "1 sec"
-msgstr ""
+msgstr "1 秒"
 
 #: rc_option_editor.cc:1163
 msgid "15 sec"
-msgstr ""
+msgstr "15 秒"
 
 #: rc_option_editor.cc:1165
 msgid "45 sec"
-msgstr ""
+msgstr "45 秒"
 
 #: rc_option_editor.cc:1167
 msgid "1'30\""
-msgstr ""
+msgstr "1分30秒"
 
 #: rc_option_editor.cc:1170
 msgid ""
 "Specify the default timeout for plugin instantiation. Plugins that require "
 "more time to load will be ignored. A value of 0 disables the timeout."
-msgstr ""
+msgstr "指定插件实例化的默认超时。加载耗时过长的插件将被忽略。设为 0 则禁用超时。"
 
 #: rc_option_editor.cc:1179
 msgid "Waveform Clip Level (dBFS)"
@@ -15355,15 +15354,15 @@ msgstr "程序设计错误：未知的缓冲预设字符串，索引 = %1"
 
 #: rc_option_editor.cc:1439
 msgid "TriggerBoxes will be connected to this port when it is set."
-msgstr ""
+msgstr "设置后，触发盒（TriggerBoxes）将连接到此端口。"
 
 #: rc_option_editor.cc:1441
 msgid "Default trigger input:"
-msgstr ""
+msgstr "默认触发输入:"
 
 #: rc_option_editor.cc:1497
 msgid "Active Surfaces"
-msgstr ""
+msgstr "活动表面"
 
 #: rc_option_editor.cc:1515
 msgid "Enable"
@@ -15456,11 +15455,11 @@ msgstr "MIDI 输出"
 
 #: rc_option_editor.cc:2182
 msgid "No MIDI Input (capture) devices found."
-msgstr ""
+msgstr "未找到 MIDI 输入（录音）设备。"
 
 #: rc_option_editor.cc:2183
 msgid "No MIDI Output (playback) devices found."
-msgstr ""
+msgstr "未找到 MIDI 输出（播放）设备。"
 
 #: rc_option_editor.cc:2313
 msgid "Name (click twice to edit)"
@@ -15520,11 +15519,11 @@ msgid ""
 "When opening an existing session, if the most recent audio engine is "
 "available and can open the session's sample rate, the audio engine dialog "
 "may be skipped."
-msgstr ""
+msgstr "打开现有工程时，如果最近使用的音频引擎可用且能打开工程的采样率，可跳过音频引擎对话框。"
 
 #: rc_option_editor.cc:2533
 msgid "Options|Editor Undo"
-msgstr ""
+msgstr "编辑器撤销"
 
 #: rc_option_editor.cc:2540
 msgid "Verify removal of last capture"
@@ -15548,14 +15547,14 @@ msgstr "当前会话的最大数量"
 
 #: rc_option_editor.cc:2575
 msgid "Group operations on selected tracks"
-msgstr ""
+msgstr "对所选音轨进行编组操作"
 
 #: rc_option_editor.cc:2580
 msgid ""
 "<b>When enabled</b> all selected tracks are assumed to be in a group. "
 "Operations like toggling solo, mute or changing gain are synchronized in the "
 "Mixer GUI (control surfaces are not affected)."
-msgstr ""
+msgstr "<b>启用后</b>，所有所选音轨被视为同一编组。独奏/静音切换、增益更改等操作将在混音器界面中同步（控制界面不受影响）。"
 
 #: rc_option_editor.cc:2589
 msgid "Drag and drop import always copies files to session"
@@ -15563,7 +15562,7 @@ msgstr "拖放导入总是将文件复制到会话"
 
 #: rc_option_editor.cc:2598
 msgid "Cache Folder for downloaded Freesound clips:"
-msgstr ""
+msgstr "下载的 Freesound 素材的缓存文件夹:"
 
 #: rc_option_editor.cc:2608
 msgid "Save loudness analysis as image file after export"
@@ -15585,7 +15584,7 @@ msgstr "在应用程序启动时检查公告"
 msgid ""
 "An anonymous request is performed to query announcements by contacting\n"
 "%1"
-msgstr ""
+msgstr "通过匿名请求联系\n%1 来查询公告"
 
 #: rc_option_editor.cc:2637
 msgid "GUI Lock"
@@ -15996,7 +15995,7 @@ msgid ""
 "begins.\n"
 "Larger values require more movement to start a drag, smaller values will "
 "make them begin after much less movement"
-msgstr ""
+msgstr "控制拖动操作开始前需要移动鼠标/触摸板多远的距离。\n数值越大，开始拖动需要移动的距离越大；数值越小，拖动开始得越快"
 
 #: rc_option_editor.cc:3163 rc_option_editor.cc:3164 rc_option_editor.cc:3165
 #: rc_option_editor.cc:3177 rc_option_editor.cc:3189 rc_option_editor.cc:3202
@@ -16017,7 +16016,7 @@ msgid ""
 "palette in round-robin fashion.\n"
 "<b>When disabled</b> all new Tracks will use the FIRST color from the "
 "stripable-color-palette."
-msgstr ""
+msgstr "<b>启用后</b>，新建音轨将按轮询方式从可条对象调色板中分配颜色。\n<b>禁用时</b>，所有新建音轨都将使用调色板中的第一个颜色。"
 
 #: rc_option_editor.cc:3181
 msgid "Use color-palette to assign color for new Busses"
@@ -16029,7 +16028,7 @@ msgid ""
 "palette in round-robin fashion.\n"
 "<b>When disabled</b> all new Buses will use the FIRST color from the "
 "stripable-color-palette."
-msgstr ""
+msgstr "<b>启用后</b>，新建总线将按轮询方式从可条对象调色板中分配颜色。\n<b>禁用时</b>，所有新建总线都将使用调色板中的第一个颜色。"
 
 #: rc_option_editor.cc:3194
 msgid "Use color-palette to assign color for new VCA"
@@ -16040,7 +16039,7 @@ msgid ""
 "<b>When enabled</b> newly created VCAs are assigned a color from the "
 "stripable-color-palette in round-robin fashion.\n"
 "<b>When disabled</b> all new VCAs will have a neutral color from the theme."
-msgstr ""
+msgstr "<b>启用后</b>，新建 VCA 将按轮询方式从可条对象调色板中分配颜色。\n<b>禁用时</b>，所有新建 VCA 将使用主题中的中性颜色。"
 
 #: rc_option_editor.cc:3206
 msgid "Various Workarounds for Windowing Systems"
@@ -16236,7 +16235,7 @@ msgstr "仅在描绘和内部编辑模式内"
 
 #: rc_option_editor.cc:3389
 msgid "Scroll and Zoom Behaviors"
-msgstr ""
+msgstr "滚动与缩放行为"
 
 #: rc_option_editor.cc:3396
 msgid "Zoom to mouse position when zooming with scroll wheel"
@@ -16264,23 +16263,23 @@ msgstr "当拖动指针时，自动滚动速度"
 
 #: rc_option_editor.cc:3440
 msgid "5%"
-msgstr ""
+msgstr "5%"
 
 #: rc_option_editor.cc:3441
 msgid "10%"
-msgstr ""
+msgstr "10%"
 
 #: rc_option_editor.cc:3442
 msgid "25%"
-msgstr ""
+msgstr "25%"
 
 #: rc_option_editor.cc:3443
 msgid "50%"
-msgstr ""
+msgstr "50%"
 
 #: rc_option_editor.cc:3450
 msgid "Limit zoom & summary view beyond session extents to"
-msgstr ""
+msgstr "缩放和总览视图超出工程范围时限制到"
 
 #: rc_option_editor.cc:3454
 msgid "1 minute"
@@ -16316,21 +16315,21 @@ msgstr "当音频区域移动时，也移动相关的自动化"
 
 #: rc_option_editor.cc:3475
 msgid "Move region automation and envelope when audio content is shifted"
-msgstr ""
+msgstr "移动音频内容时同时移动区域自动化和包络"
 
 #: rc_option_editor.cc:3483
 msgid "Ignore Y-axis when adding new automation-points"
-msgstr ""
+msgstr "添加新自动化点时忽略 Y 轴"
 
 #: rc_option_editor.cc:3489
 msgid ""
 "<b>When enabled</b> new points drawn in any automation lane will be placed "
 "on the existing line, regardless of mouse y-axis position."
-msgstr ""
+msgstr "<b>启用后</b>，在任何自动化通道中绘制的新点都将放置在现有线上，与鼠标 Y 轴位置无关。"
 
 #: rc_option_editor.cc:3493
 msgid "Automation edit cancels auto hide"
-msgstr ""
+msgstr "自动化编辑取消自动隐藏"
 
 #: rc_option_editor.cc:3499
 msgid ""
@@ -16339,7 +16338,7 @@ msgid ""
 "<b>When disabled</b>, spilled automation lanes are unconditionally hidden "
 "when a different control is touched.\n"
 "This setting only has effect if 'Show Automation Lane on Touch' is used."
-msgstr ""
+msgstr "<b>启用后</b>，如果自动化通道中有事件添加，自动显示的通道将保持可见。\n<b>禁用时</b>，触碰其他控件时，溢出显示的自动化通道将无条件隐藏。\n此设置仅在启用\"触摸时显示自动化通道\"时生效。"
 
 #: rc_option_editor.cc:3506
 msgid "Default fade shape"
@@ -16359,11 +16358,11 @@ msgstr "如果其中一个包含另一个"
 
 #: rc_option_editor.cc:3532
 msgid "if they have identical length, position and origin"
-msgstr ""
+msgstr "如果长度、位置和起点完全相同"
 
 #: rc_option_editor.cc:3533
 msgid "if they have identical length, position and layer"
-msgstr ""
+msgstr "如果长度、位置和图层完全相同"
 
 #: rc_option_editor.cc:3540
 msgid "Layering model"
@@ -16391,7 +16390,7 @@ msgstr "保留范围已选择部分"
 
 #: rc_option_editor.cc:3559
 msgid "Select the regions under the range."
-msgstr ""
+msgstr "选择范围下的区域。"
 
 #: rc_option_editor.cc:3565
 msgid "After a Split operation, in Object mode"
@@ -16403,7 +16402,7 @@ msgstr "清除区域已选择部分"
 
 #: rc_option_editor.cc:3571
 msgid "Select the newly-created regions BEFORE the split point"
-msgstr ""
+msgstr "选择拆分点之前新建的区域"
 
 #: rc_option_editor.cc:3572
 msgid "Select only the newly-created regions AFTER the split point"
@@ -16415,19 +16414,19 @@ msgstr "选择新创建的区域"
 
 #: rc_option_editor.cc:3575
 msgid "unmodified regions in the existing selection"
-msgstr ""
+msgstr "现有选择中未修改的区域"
 
 #: rc_option_editor.cc:3576
 msgid "existing selection and newly-created regions before the split"
-msgstr ""
+msgstr "现有选择加上拆分点之前新建的区域"
 
 #: rc_option_editor.cc:3577
 msgid "existing selection and newly-created regions after the split"
-msgstr ""
+msgstr "现有选择加上拆分点之后新建的区域"
 
 #: rc_option_editor.cc:3579
 msgid "Preserve existing selection, and select newly-created regions"
-msgstr ""
+msgstr "保留现有选择，并选择新建的区域"
 
 #: rc_option_editor.cc:3584
 msgid "General Snap options:"
@@ -16439,31 +16438,31 @@ msgstr "吸附临界值（像素）"
 
 #: rc_option_editor.cc:3599
 msgid "Approximate Grid/Ruler granularity (pixels)"
-msgstr ""
+msgstr "网格/标尺粒度近似值（像素）"
 
 #: rc_option_editor.cc:3606
 msgid "Region Editing"
-msgstr ""
+msgstr "区域编辑"
 
 #: rc_option_editor.cc:3609
 msgid "Region Editing Preference"
-msgstr ""
+msgstr "区域编辑首选项"
 
 #: rc_option_editor.cc:3616
 msgid "Only ever use the bottom pane"
-msgstr ""
+msgstr "始终使用底部面板"
 
 #: rc_option_editor.cc:3617
 msgid "Open bottom pane, if necessary"
-msgstr ""
+msgstr "必要时打开底部面板"
 
 #: rc_option_editor.cc:3618
 msgid "Use bottom pane if visible, or own window"
-msgstr ""
+msgstr "底部面板可见时使用，否则使用独立窗口"
 
 #: rc_option_editor.cc:3619
 msgid "Always use a separate window"
-msgstr ""
+msgstr "始终使用独立窗口"
 
 #: rc_option_editor.cc:3626
 msgid "Show \"snapped cursor\""
@@ -16479,7 +16478,7 @@ msgstr "网格切换到内部编辑工具的交替已选择部分"
 
 #: rc_option_editor.cc:3650
 msgid "Grid mode selection may change ruler visibility"
-msgstr ""
+msgstr "网格模式选择可能改变标尺可见性"
 
 #: rc_option_editor.cc:3659
 msgid "Rulers automatically change to follow the Grid mode selection"
@@ -16487,23 +16486,23 @@ msgstr "标尺自动更改以遵循网格模式已选择部分"
 
 #: rc_option_editor.cc:3664
 msgid "Snap Target Mode:"
-msgstr ""
+msgstr "吸附目标模式:"
 
 #: rc_option_editor.cc:3668
 msgid "When the Grid is enabled, snap to"
-msgstr ""
+msgstr "启用网格时，吸附到"
 
 #: rc_option_editor.cc:3673
 msgid "Snap Targets"
-msgstr ""
+msgstr "吸附目标"
 
 #: rc_option_editor.cc:3674
 msgid "Both the Grid and Snap Targets"
-msgstr ""
+msgstr "网格和吸附目标"
 
 #: rc_option_editor.cc:3677
 msgid "Snap Targets:"
-msgstr ""
+msgstr "吸附目标:"
 
 #: rc_option_editor.cc:3698
 msgid "Region Sync Points"
@@ -16531,7 +16530,7 @@ msgstr "初始程序改变"
 
 #: rc_option_editor.cc:3737
 msgid "Editing"
-msgstr ""
+msgstr "编辑"
 
 #: rc_option_editor.cc:3742
 msgid "Show velocity horizontally inside notes"
@@ -16539,37 +16538,37 @@ msgstr "在音符内水平显示力度"
 
 #: rc_option_editor.cc:3750
 msgid "Use cross-cursor when editing MIDI"
-msgstr ""
+msgstr "编辑 MIDI 时使用十字光标"
 
 #: rc_option_editor.cc:3757
 msgid "Default MIDI note colors"
-msgstr ""
+msgstr "默认 MIDI 音符颜色"
 
 #: rc_option_editor.cc:3771
 msgid "When drawing new notes, select only the last drawn note"
-msgstr ""
+msgstr "绘制新音符时，仅选中最后绘制的音符"
 
 #: rc_option_editor.cc:3779
 msgid "Scroll wheel use when editing MIDI adjusts selected note velocity"
-msgstr ""
+msgstr "编辑 MIDI 时滚轮调整所选音符的力度"
 
 #: rc_option_editor.cc:3784
 msgid "MIDI Chase"
-msgstr ""
+msgstr "MIDI 追赶"
 
 #: rc_option_editor.cc:3788
 msgid "When locating, track sustained MIDI notes and play them when rolling"
-msgstr ""
+msgstr "定位时追踪持续的 MIDI 音符并在播放时演奏"
 
 #: rc_option_editor.cc:3793
 msgid "Output Port Panic"
-msgstr ""
+msgstr "输出端口panic"
 
 #: rc_option_editor.cc:3797
 msgid ""
 "MIDI output ports should send panic message at end of a timeline (transport) "
 "loop"
-msgstr ""
+msgstr "MIDI 输出端口应在时间线（走带）循环结束时发送 panic 消息"
 
 #: rc_option_editor.cc:3807
 msgid "Sound MIDI notes as they are selected in the editor"
@@ -16609,19 +16608,19 @@ msgstr "QWERTZ（东欧及德语键盘）独用"
 
 #: rc_option_editor.cc:3831
 msgid "Default Visible Note Range"
-msgstr ""
+msgstr "默认可见音符范围"
 
 #: rc_option_editor.cc:3833
 msgid "Default lower visible MIDI note"
-msgstr ""
+msgstr "默认可见 MIDI 音符下限"
 
 #: rc_option_editor.cc:3839
 msgid "Default upper visible MIDI note"
-msgstr ""
+msgstr "默认可见 MIDI 音符上限"
 
 #: rc_option_editor.cc:3845
 msgid "Maximum note height"
-msgstr ""
+msgstr "音符最大高度"
 
 #: rc_option_editor.cc:3852
 msgid "MIDI Port Options"
@@ -16645,7 +16644,7 @@ msgid ""
 "its name to be set as it is created.\n"
 "\n"
 "You can always rename markers by right-clicking on them."
-msgstr ""
+msgstr "<b>启用后</b>，创建新标记时会弹出对话框，允许在创建时设置名称。\n\n你始终可以通过右键点击标记来重命名。"
 
 #: rc_option_editor.cc:3883
 msgid "Stop at the end of the session"
@@ -16659,7 +16658,7 @@ msgid ""
 "\n"
 "<b>When disabled</b> %1 will continue to roll past the session end marker at "
 "all times"
-msgstr ""
+msgstr "<b>启用后</b>，如果 %1 <b>未在录音</b>，且<b>所有触发槽都未使用</b>，走带到达工程结尾标记时将停止\n\n<b>禁用时</b>，%1 将始终越过工程结尾标记继续播放"
 
 #: rc_option_editor.cc:3897
 msgid "Keep record-enable engaged on stop"
@@ -16714,7 +16713,7 @@ msgstr ""
 
 #: rc_option_editor.cc:3938
 msgid "Rewind/Fast-forward buttons change direction immediately"
-msgstr ""
+msgstr "倒带/快进按钮立即改变方向"
 
 #: rc_option_editor.cc:3943
 msgid ""
@@ -16723,11 +16722,11 @@ msgid ""
 "\n"
 "<b>When disabled</b> rewind/ffwd controls will gradually speed up/slow down "
 "playback"
-msgstr ""
+msgstr "<b>启用后</b>，倒带/快进控件将在适当时候立即改变播放方向。\n\n<b>禁用时</b>，倒带/快进控件将逐渐加速/减速播放"
 
 #: rc_option_editor.cc:3950
 msgid "Allow auto-return after rewind/ffwd operations"
-msgstr ""
+msgstr "允许倒带/快进操作后自动返回"
 
 #: rc_option_editor.cc:3955
 msgid ""
@@ -16736,7 +16735,7 @@ msgid ""
 "\n"
 "<b>When disabled</b> the playhead will never auto-return after rewind/ffwd "
 "operations"
-msgstr ""
+msgstr "<b>启用后</b>，如果启用了自动返回，播放头将在倒带/快进操作后自动返回\n\n<b>禁用时</b>，播放头在倒带/快进操作后从不自动返回"
 
 #: rc_option_editor.cc:3963
 msgid "Preroll"
@@ -16792,29 +16791,29 @@ msgstr "2.0 秒"
 
 #: rc_option_editor.cc:3982
 msgid "Create a marker when a MIDI program change is received (and RECORDING)"
-msgstr ""
+msgstr "收到 MIDI 程序切换时创建标记（且正在录音）"
 
 #: rc_option_editor.cc:3989
 msgid ""
 "Locate to the next matching scene marker when a MIDI program change is "
 "received (and NOT recording)"
-msgstr ""
+msgstr "收到 MIDI 程序切换时定位到下一个匹配的场景标记（且未在录音）"
 
 #: rc_option_editor.cc:3997
 msgid "Marker Locate Priority"
-msgstr ""
+msgstr "标记定位优先级"
 
 #: rc_option_editor.cc:4003
 msgid "Next"
-msgstr ""
+msgstr "下一个"
 
 #: rc_option_editor.cc:4005
 msgid "Options for locating to program change/snapshot markers"
-msgstr ""
+msgstr "定位到程序切换/快照标记的选项"
 
 #: rc_option_editor.cc:4008
 msgid "Stop transport using the current grid (if any)"
-msgstr ""
+msgstr "使用当前网格停止走带（如有）"
 
 #: rc_option_editor.cc:4014
 msgid "Looping"
@@ -16880,13 +16879,13 @@ msgstr "在 xrun（缓存溢出）出现时创建标记"
 
 #: rc_option_editor.cc:4063
 msgid "Reset xrun counter when starting to record"
-msgstr ""
+msgstr "开始录音时重置欠载计数器"
 
 #: rc_option_editor.cc:4069 rc_option_editor.cc:4071 rc_option_editor.cc:4079
 #: rc_option_editor.cc:4097 rc_option_editor.cc:4099 rc_option_editor.cc:4101
 #: rc_option_editor.cc:4118 rc_option_editor.cc:4134 rc_option_editor.cc:4135
 msgid "Transport/Chase"
-msgstr ""
+msgstr "走带/追赶"
 
 #: rc_option_editor.cc:4069 rc_option_editor.cc:4191
 msgid "MIDI Machine Control (MMC)"
@@ -16902,23 +16901,23 @@ msgstr "进场的 MMC（MIDI 机器控制）设备 ID"
 
 #: rc_option_editor.cc:4090
 msgid "MMC Fast-wind behavior"
-msgstr ""
+msgstr "MMC 快进快退行为"
 
 #: rc_option_editor.cc:4094
 msgid "Off (MMC fast-forward+rewind are ignored)"
-msgstr ""
+msgstr "关闭（忽略 MMC 快进+快退）"
 
 #: rc_option_editor.cc:4095 varispeed_dialog.cc:33
 msgid "Varispeed"
-msgstr ""
+msgstr "变速"
 
 #: rc_option_editor.cc:4096
 msgid "Marker Locate (MMC ffwd/rewd jumps to next/prior marker)"
-msgstr ""
+msgstr "标记定位（MMC 快进/快退跳转到下一个/上一个标记）"
 
 #: rc_option_editor.cc:4102
 msgid "Show Transport Masters Window"
-msgstr ""
+msgstr "显示走带主控窗口"
 
 #: rc_option_editor.cc:4107
 msgid "Match session video frame rate to external timecode"
@@ -16946,11 +16945,11 @@ msgstr ""
 
 #: rc_option_editor.cc:4122
 msgid "BPM Resolution for incoming MIDI Clock"
-msgstr ""
+msgstr "传入 MIDI 时钟的 BPM 分辨率"
 
 #: rc_option_editor.cc:4125
 msgid "quarters"
-msgstr ""
+msgstr "四分音符"
 
 #: rc_option_editor.cc:4129
 msgid ""
@@ -16965,18 +16964,18 @@ msgid ""
 "\n"
 "If you are using a MIDI clock source that quantizes to some fraction of a "
 "quarter note then adjust this setting to reflect that."
-msgstr ""
+msgstr "此选项可将传入的 MIDI 时钟量化为整（或若干分之一）四分音符。\n\n设为零将禁用任何量化，这可能导致对传入 MIDI 时钟的响应相当抖动。\n\n设为 1.0 将量化为整（整数）BPM 值，这是默认值。\n\n如果你使用的 MIDI 时钟源按四分音符的某个分数量化，请相应调整此设置。"
 
 #: rc_option_editor.cc:4134
 msgid "MIDI Clock"
-msgstr ""
+msgstr "MIDI 时钟"
 
 #: rc_option_editor.cc:4137 rc_option_editor.cc:4139 rc_option_editor.cc:4156
 #: rc_option_editor.cc:4168 rc_option_editor.cc:4170 rc_option_editor.cc:4172
 #: rc_option_editor.cc:4189 rc_option_editor.cc:4191 rc_option_editor.cc:4193
 #: rc_option_editor.cc:4201 rc_option_editor.cc:4210 rc_option_editor.cc:4212
 msgid "Transport/Generate"
-msgstr ""
+msgstr "走带/生成"
 
 #: rc_option_editor.cc:4137
 msgid "Linear Timecode (LTC) Generator"
@@ -17019,11 +17018,11 @@ msgstr "启用 MIDI 时间码生成器"
 
 #: rc_option_editor.cc:4183
 msgid "Max MTC varispeed (%)"
-msgstr ""
+msgstr "MTC 最大变速 (%)"
 
 #: rc_option_editor.cc:4188
 msgid "Percentage either side of normal transport speed to transmit MTC."
-msgstr ""
+msgstr "在正常走带速度两侧发送 MTC 的百分比。"
 
 #: rc_option_editor.cc:4196
 msgid "Send MMC commands"
@@ -17067,14 +17066,14 @@ msgstr "扫描插件"
 
 #: rc_option_editor.cc:4249
 msgid "Scan for [New] Plugins on Application Start"
-msgstr ""
+msgstr "应用启动时扫描[新]插件"
 
 #: rc_option_editor.cc:4255
 msgid ""
 "<b>When enabled</b> new plugins are searched, tested and added to the cache "
 "index on application start. When disabled new plugins will only be available "
 "after triggering a 'Scan' manually"
-msgstr ""
+msgstr "<b>启用后</b>，应用启动时会搜索、测试新插件并将其添加到缓存索引。禁用时，新插件只有手动触发\"扫描\"后才可用"
 
 #: rc_option_editor.cc:4259
 msgid "Always Display Plugin Scan Progress"
@@ -17096,18 +17095,18 @@ msgstr "冗长的插件扫描"
 msgid ""
 "<b>When enabled</b> additional information for every plugin is shown to the "
 "Plugin Manager Log."
-msgstr ""
+msgstr "<b>启用后</b>，每个插件的附加信息将显示到插件管理器日志。"
 
 #: rc_option_editor.cc:4280
 msgid "Open Plugin Manager window when missing plugins are found"
-msgstr ""
+msgstr "发现缺失插件时打开插件管理器窗口"
 
 #: rc_option_editor.cc:4286
 msgid ""
 "<b>When enabled</b> the Plugin Manager is display at session load if the "
 "session contains any plugins that are missing, or plugins have been updated "
 "and require a rescan."
-msgstr ""
+msgstr "<b>启用后</b>，如果工程包含缺失的插件，或插件已更新需要重新扫描，加载工程时将显示插件管理器。"
 
 #: rc_option_editor.cc:4290
 msgid "Make new plugins active"
@@ -17119,11 +17118,11 @@ msgid ""
 "busses.\n"
 "<b>When disabled</b> plugins will be left inactive when they are added to "
 "tracks/busses"
-msgstr ""
+msgstr "<b>启用后</b>，插件添加到音轨/总线时将被激活。\n<b>禁用时</b>，插件添加到音轨/总线时保持非活动状态"
 
 #: rc_option_editor.cc:4300
 msgid "Setup Sidechain ports when loading plugin with aux inputs"
-msgstr ""
+msgstr "加载带辅助输入的插件时设置侧链端口"
 
 #: rc_option_editor.cc:4306
 msgid ""
@@ -17132,7 +17131,7 @@ msgid ""
 "have to be manually connected, so while the plugin pins are connected they "
 "are initially fed with silence.\n"
 "<b>When disabled</b> sidechain input pins will remain unconnected."
-msgstr ""
+msgstr "<b>启用后</b>，如果插件有侧链输入，实例化时会为其创建侧链端口。注意端口本身需要手动连接，因此虽然插件引脚已连接，但最初输入的是静音。\n<b>禁用时</b>，侧链输入引脚将保持未连接状态。"
 
 #: rc_option_editor.cc:4308 rc_option_editor.cc:4309 rc_option_editor.cc:4317
 #: rc_option_editor.cc:4331 rc_option_editor.cc:4345 rc_option_editor.cc:4349
@@ -17152,7 +17151,7 @@ msgstr "添加新的插件时自动打开插件图形用户界面"
 #: rc_option_editor.cc:4320
 msgid ""
 "Automatically open instrument plugin GUI when adding a new MIDI Track/Bus"
-msgstr ""
+msgstr "添加新 MIDI 音轨/总线时自动打开乐器插件界面"
 
 #: rc_option_editor.cc:4327
 msgid "Show only one plugin window at a time"
@@ -17163,7 +17162,7 @@ msgid ""
 "<b>When enabled</b> at most one plugin GUI window can be on-screen at a "
 "time. <b>When disabled</b>, the number of visible plugin GUI windows is "
 "unlimited"
-msgstr ""
+msgstr "<b>启用后</b>，屏幕上同时最多只能显示一个插件界面窗口。<b>禁用时</b>，可见的插件界面窗口数量不受限制"
 
 #: rc_option_editor.cc:4337
 msgid "Closing a Plugin GUI Window"
@@ -17192,15 +17191,15 @@ msgid ""
 "However some plugins do consume significant CPU and GPU resources even when "
 "they are not currently displayed. This option allows one to work around the "
 "issue."
-msgstr ""
+msgstr "关闭插件窗口通常只是隐藏它，这样之后重新打开同一插件界面会更快。\n\n大多数插件界面在不显示时不活动，不消耗 CPU 资源。\n\n但有些插件即使未显示也会消耗大量 CPU 和 GPU 资源。此选项可用于规避此问题。"
 
 #: rc_option_editor.cc:4349
 msgid "Mixer Strip Inline Display"
-msgstr ""
+msgstr "混音器通道条内嵌显示"
 
 #: rc_option_editor.cc:4353
 msgid "Show Plugin Inline Display on Mixer Strip by default"
-msgstr ""
+msgstr "默认在混音器通道条上显示插件内嵌显示"
 
 #: rc_option_editor.cc:4360
 msgid ""
@@ -17210,37 +17209,37 @@ msgstr "当插件有一个内联显示模式时，不要自动打开插件 GUI�
 
 #: rc_option_editor.cc:4368
 msgid "VST3 UI"
-msgstr ""
+msgstr "VST3 界面"
 
 #: rc_option_editor.cc:4373
 msgid "Automatically show 'Micro Edit' tagged controls on the mixer-strip"
-msgstr ""
+msgstr "自动在混音器通道条上显示标记为'Micro Edit'的控件"
 
 #: rc_option_editor.cc:4380
 msgid "VST3 Knob Mode"
-msgstr ""
+msgstr "VST3 旋钮模式"
 
 #: rc_option_editor.cc:4385
 msgid "Plugin Default"
-msgstr ""
+msgstr "插件默认"
 
 #: rc_option_editor.cc:4386
 msgid "Circular with jump to clicked position (discouraged)"
-msgstr ""
+msgstr "圆形，跳到点击位置（不推荐）"
 
 #: rc_option_editor.cc:4387
 msgid "Circular without jump to clicked position"
-msgstr ""
+msgstr "圆形，不跳到点击位置"
 
 #: rc_option_editor.cc:4388
 msgid "Linear: depending on vertical movement"
-msgstr ""
+msgstr "线性: 取决于垂直移动"
 
 #: rc_option_editor.cc:4390
 msgid ""
 "These settings apply to new VST3 plugin instances only.\n"
 "Already loaded plugins retain the previous setting."
-msgstr ""
+msgstr "这些设置仅适用于新建的 VST3 插件实例。\n已加载的插件保留之前的设置。"
 
 #: rc_option_editor.cc:4398 rc_option_editor.cc:4400 rc_option_editor.cc:4412
 #: rc_option_editor.cc:4424 rc_option_editor.cc:4434 rc_option_editor.cc:4444
@@ -17254,19 +17253,19 @@ msgstr "插件/VST（虚拟工作室技术）"
 
 #: rc_option_editor.cc:4408
 msgid "Enable Mac VST2 support (requires restart or re-scan)"
-msgstr ""
+msgstr "启用 Mac VST2 支持（需重启或重新扫描）"
 
 #: rc_option_editor.cc:4420
 msgid "Enable Windows VST2 support (requires restart or re-scan)"
-msgstr ""
+msgstr "启用 Windows VST2 支持（需重启或重新扫描）"
 
 #: rc_option_editor.cc:4430
 msgid "Enable Linux VST2 support (requires restart or re-scan)"
-msgstr ""
+msgstr "启用 Linux VST2 支持（需重启或重新扫描）"
 
 #: rc_option_editor.cc:4440
 msgid "Enable VST3 support (requires restart or re-scan)"
-msgstr ""
+msgstr "启用 VST3 支持（需重启或重新扫描）"
 
 #: rc_option_editor.cc:4450
 msgid "VST 2.x"
@@ -17278,7 +17277,7 @@ msgstr "VST 2（虚拟工作室技术）缓存："
 
 #: rc_option_editor.cc:4460
 msgid "VST 2 Ignorelist:"
-msgstr ""
+msgstr "VST 2 忽略列表:"
 
 #: rc_option_editor.cc:4472
 msgid "Linux VST2 Path:"
@@ -17302,7 +17301,7 @@ msgstr "VST 3（虚拟工作室技术）缓存："
 
 #: rc_option_editor.cc:4511
 msgid "VST 3 Ignorelist:"
-msgstr ""
+msgstr "VST 3 忽略列表:"
 
 #: rc_option_editor.cc:4521
 msgid "Additional VST3 Path:"
@@ -17315,7 +17314,7 @@ msgid ""
 "Technical+Documentation/Locations+Format/"
 "Plugin+Locations.html\">specification</a> are always searched, and need not "
 "be explicitly set."
-msgstr ""
+msgstr "不建议自定义 VST3 路径。注意，按<a href=\"https://steinbergmedia.github.io/vst3_dev_portal/pages/Technical+Documentation/Locations+Format/Plugin+Locations.html\">规范</a>定义的默认 VST3 路径始终会被搜索，无需显式设置。"
 
 #: rc_option_editor.cc:4529
 msgid "VST2/VST3"
@@ -17336,7 +17335,7 @@ msgstr "音频单元"
 
 #: rc_option_editor.cc:4552
 msgid "Enable Audio Unit support (requires restart or re-scan)"
-msgstr ""
+msgstr "启用 Audio Unit 支持（需重启或重新扫描）"
 
 #: rc_option_editor.cc:4561
 msgid "AU Cache:"
@@ -17344,11 +17343,11 @@ msgstr "AU 缓存："
 
 #: rc_option_editor.cc:4566
 msgid "AU Ignorelist:"
-msgstr ""
+msgstr "AU 忽略列表:"
 
 #: rc_option_editor.cc:4569
 msgid "LV1/LV2"
-msgstr ""
+msgstr "LV1/LV2"
 
 #: rc_option_editor.cc:4573
 msgid "Conceal LADSPA (LV1) Plugins if matching LV2 exists"
@@ -17401,7 +17400,7 @@ msgstr "自动输入会“对讲”"
 msgid ""
 "<b>When enabled</b>, and Transport -> Auto-Input is enabled, %1 will always "
 "monitor audio inputs when transport is stopped, even if tracks aren't armed."
-msgstr ""
+msgstr "<b>启用后</b>，且走带 -> 自动输入启用时，%1 将在走带停止时始终监听音频输入，即使音轨未录音使能。"
 
 #: rc_option_editor.cc:4659
 msgid "Solo controls are Listen controls"
@@ -17469,43 +17468,43 @@ msgstr "启用主控总线输出增益控制"
 
 #: rc_option_editor.cc:4747
 msgid "I/O Resampler (vari-speed) quality"
-msgstr ""
+msgstr "I/O 重采样器（变速）质量"
 
 #: rc_option_editor.cc:4752
 msgid "Off (no vari-speed)"
-msgstr ""
+msgstr "关闭（无变速）"
 
 #: rc_option_editor.cc:4753
 msgid "Low (16 samples latency)"
-msgstr ""
+msgstr "低（16 样本延迟）"
 
 #: rc_option_editor.cc:4754
 msgid "Moderate (32 samples latency), default"
-msgstr ""
+msgstr "中低（32 样本延迟），默认"
 
 #: rc_option_editor.cc:4755
 msgid "Medium (64 samples latency)"
-msgstr ""
+msgstr "中（64 样本延迟）"
 
 #: rc_option_editor.cc:4756
 msgid "High (96 samples latency)"
-msgstr ""
+msgstr "高（96 样本延迟）"
 
 #: rc_option_editor.cc:4757
 msgid "Very High (128 samples latency)"
-msgstr ""
+msgstr "很高（128 样本延迟）"
 
 #: rc_option_editor.cc:4758
 msgid "Extreme (184 samples latency)"
-msgstr ""
+msgstr "极高（184 样本延迟）"
 
 #: rc_option_editor.cc:4770
 msgid "Custom (%1 samples latency)"
-msgstr ""
+msgstr "自定义（%1 样本延迟）"
 
 #: rc_option_editor.cc:4773
 msgid "This setting will only take effect when the Audio Engine is restarted."
-msgstr ""
+msgstr "此设置仅在重启音频引擎后生效。"
 
 #: rc_option_editor.cc:4774
 msgid ""
@@ -17518,7 +17517,7 @@ msgid ""
 "- Except if the audio-engine runs at a different sample-rate than the "
 "session, the quality is set to be at least 'Very High' (128 samples round-"
 "trip latency)"
-msgstr ""
+msgstr "为支持变速播放/录音，音频会被重采样以改变音高和速度。这会引入取决于质量的延迟。为保持一致，即使不进行变速，此延迟也存在（即使没有发生重采样）。\n\n可以禁用此功能，但这也会禁用变速。——除非音频引擎以不同于工程的采样率运行，此时质量将被设置为至少'很高'（128 样本往返延迟）"
 
 #: rc_option_editor.cc:4778
 msgid "Default Track / Bus Muting Options"
@@ -17550,7 +17549,7 @@ msgstr "链接带有默认主要声相器辅助和外部发送端的声相器"
 
 #: rc_option_editor.cc:4822
 msgid "Audio Regions"
-msgstr ""
+msgstr "音频区域"
 
 #: rc_option_editor.cc:4827
 msgid "Replicate missing region channels"
@@ -17604,18 +17603,18 @@ msgstr "为新的音轨或总线使用“精确-输入/输出”"
 
 #: rc_option_editor.cc:4887
 msgid "Hardware Patchbay"
-msgstr ""
+msgstr "硬件跳线盘"
 
 #: rc_option_editor.cc:4891
 msgid "Restore hardware to hardware connections"
-msgstr ""
+msgstr "恢复硬件到硬件连接"
 
 #: rc_option_editor.cc:4898
 msgid ""
 "When enabled, external per session hardware to hardware connections are "
 "restored on session load. This applies to internal backends (ALSA, Portaudio/"
 "ASIO, CoreAudio) only."
-msgstr ""
+msgstr "启用后，加载工程时会恢复每个工程的外部硬件到硬件连接。仅适用于内部后端（ALSA、Portaudio/ASIO、CoreAudio）。"
 
 #: rc_option_editor.cc:4910
 msgid "Allow non quarter-note pulse"
@@ -17652,7 +17651,7 @@ msgstr "计量"
 
 #: rc_option_editor.cc:4941
 msgid "Meterbridge meters"
-msgstr ""
+msgstr "桥接电平表"
 
 #: rc_option_editor.cc:4948
 msgid "Peak hold time"
@@ -17752,7 +17751,7 @@ msgstr "0VU = +4dBu （标准）"
 
 #: rc_option_editor.cc:5019
 msgid "0VU = +8dBu"
-msgstr ""
+msgstr "0VU = +8dBu"
 
 #: rc_option_editor.cc:5024
 msgid "Peak indicator threshold [dBFS]"
@@ -17789,7 +17788,7 @@ msgstr "音轨的默认节拍类型"
 
 #: rc_option_editor.cc:5095
 msgid "Region Analysis"
-msgstr ""
+msgstr "区域分析"
 
 #: rc_option_editor.cc:5100
 msgid "Enable automatic analysis of audio"
@@ -17797,35 +17796,35 @@ msgstr "启用音频自动分析"
 
 #: rc_option_editor.cc:5105
 msgid "Realtime Analyzer"
-msgstr ""
+msgstr "实时分析仪"
 
 #: rc_option_editor.cc:5109
 msgid "Limit concurrent RTA spectra"
-msgstr ""
+msgstr "限制并发 RTA 频谱数"
 
 #: rc_option_editor.cc:5113
 msgid "4"
-msgstr ""
+msgstr "4"
 
 #: rc_option_editor.cc:5114
 msgid "8"
-msgstr ""
+msgstr "8"
 
 #: rc_option_editor.cc:5115
 msgid "12"
-msgstr ""
+msgstr "12"
 
 #: rc_option_editor.cc:5116
 msgid "16 (fast CPUs)"
-msgstr ""
+msgstr "16（快速 CPU）"
 
 #: rc_option_editor.cc:5117
 msgid "20 (very fast CPUs)"
-msgstr ""
+msgstr "20（超快 CPU）"
 
 #: rc_option_editor.cc:5118
 msgid "No Limit"
-msgstr ""
+msgstr "无限制"
 
 #: rc_option_editor.cc:5127 rc_option_editor.cc:5145 rc_option_editor.cc:5196
 #: rc_option_editor.cc:5202 rc_option_editor.cc:5204 rc_option_editor.cc:5251
@@ -17867,26 +17866,26 @@ msgstr "电源管理, CPU DMA 延迟"
 
 #: rc_option_editor.cc:5184
 msgid "Lowest (prevent CPU sleep states)"
-msgstr ""
+msgstr "最低（防止 CPU 休眠）"
 
 #: rc_option_editor.cc:5187
 msgid "%1 usec"
-msgstr ""
+msgstr "%1 微秒"
 
 #: rc_option_editor.cc:5190
 msgid ""
 "This setting sets the maximum tolerable CPU DMA latency. This prevents the "
 "CPU from entering power-save states which can be beneficial for reliable low "
 "latency."
-msgstr ""
+msgstr "此设置用于设置最大可容忍的 CPU DMA 延迟。这可防止 CPU 进入省电状态，有利于可靠的低延迟。"
 
 #: rc_option_editor.cc:5193
 msgid "This setting requires write access to `/dev/cpu_dma_latency'."
-msgstr ""
+msgstr "此设置需要对 '/dev/cpu_dma_latency' 的写权限。"
 
 #: rc_option_editor.cc:5202
 msgid "CPU/FPU Denormals"
-msgstr ""
+msgstr "CPU/FPU 非规格化数"
 
 #: rc_option_editor.cc:5207
 msgid "Use DC bias to protect against denormals"
@@ -17918,31 +17917,31 @@ msgstr "在重新启动音频引擎之前，更改可能不会生效。"
 
 #: rc_option_editor.cc:5254
 msgid "Disk I/O Buffering"
-msgstr ""
+msgstr "磁盘 I/O 缓冲"
 
 #: rc_option_editor.cc:5261
 msgid "Disk I/O threads"
-msgstr ""
+msgstr "磁盘 I/O 线程"
 
 #: rc_option_editor.cc:5266
 msgid "all but two processor"
-msgstr ""
+msgstr "除两个处理器外的全部"
 
 #: rc_option_editor.cc:5281
 msgid "Disk I/O thread scheduling policy"
-msgstr ""
+msgstr "磁盘 I/O 线程调度策略"
 
 #: rc_option_editor.cc:5285
 msgid "No priority"
-msgstr ""
+msgstr "无优先级"
 
 #: rc_option_editor.cc:5286
 msgid "Realtime (FIFO)"
-msgstr ""
+msgstr "实时（FIFO）"
 
 #: rc_option_editor.cc:5287
 msgid "Realtime (Round Robin)"
-msgstr ""
+msgstr "实时（轮询调度）"
 
 #: rc_option_editor.cc:5293
 msgid "Memory Usage"
@@ -17968,7 +17967,7 @@ msgstr "自动化样本间隔（毫秒）"
 
 #: rc_option_editor.cc:5327
 msgid "Automatables"
-msgstr ""
+msgstr "可自动化项"
 
 #: rc_option_editor.cc:5331
 msgid "Limit automatable parameters per plugin"
@@ -17997,7 +17996,7 @@ msgid ""
 "\n"
 "Note: This only affects newly added plugins and is applied to plugin on "
 "session-reload. Already automated parameters are retained."
-msgstr ""
+msgstr "某些插件暴露了不合理的控制输入数量。此选项限制列为可自动化的参数数量，但不限制控件总数。\n\n这可减少界面卡顿，缩短拥有大量控制端口的插件过长的下拉列表。\n\n注意: 此设置仅影响新添加的插件，并在重新加载工程时应用。已自动化的参数会保留。"
 
 #: rc_option_editor.cc:5346 rc_option_editor.cc:5347
 msgid "Video"
@@ -18010,7 +18009,7 @@ msgstr "视频服务器"
 #: rc_option_editor.cc:5351 rc_option_editor.cc:5358 rc_option_editor.cc:5359
 #: rc_option_editor.cc:5362 rc_option_editor.cc:5364 rc_option_editor.cc:5371
 msgid "Triggering"
-msgstr ""
+msgstr "触发"
 
 #: rc_option_editor.cc:5355
 msgid ""
@@ -18021,35 +18020,35 @@ msgid ""
 "2 or Novation Launchpad)\n"
 "or a regular MIDI device capable of sending sequential note numbers (like a "
 "typical keyboard)"
-msgstr ""
+msgstr "如果设置，将标识自动连接到触发盒的输入 MIDI 端口。\n\n该端口用于连接 NxN 打击垫设备（如 Ableton Push 2 或 Novation Launchpad），\n或能发送连续音符编号的普通 MIDI 设备（如典型键盘）"
 
 #: rc_option_editor.cc:5360
 msgid "Clear all custom trigger MIDI bindings"
-msgstr ""
+msgstr "清除所有自定义触发 MIDI 绑定"
 
 #: rc_option_editor.cc:5362
 msgid "Clip Library"
-msgstr ""
+msgstr "剪辑库"
 
 #: rc_option_editor.cc:5366
 msgid "User writable Clip Library:"
-msgstr ""
+msgstr "用户可写的剪辑库:"
 
 #: rc_option_editor.cc:5372
 msgid "Reset Clip Library Dir"
-msgstr ""
+msgstr "重置剪辑库目录"
 
 #: rec_info_box.cc:289
 msgid "Disk Space:"
-msgstr ""
+msgstr "磁盘空间:"
 
 #: recorder_ui.cc:85
 msgid "Discard Last Take"
-msgstr ""
+msgstr "丢弃最后一次录音"
 
 #: recorder_ui.cc:86
 msgid "Reset Peak Hold"
-msgstr ""
+msgstr "重置峰值保持"
 
 #: recorder_ui.cc:89
 msgid "New Playlist for All Tracks"
@@ -18057,7 +18056,7 @@ msgstr "为所有音轨新建播放列表"
 
 #: recorder_ui.cc:90
 msgid "New Playlist for Rec-Armed"
-msgstr ""
+msgstr "为录音使能音轨新建播放列表"
 
 #: recorder_ui.cc:91
 msgid "Auto-Input"
@@ -18065,25 +18064,25 @@ msgstr "自动输入"
 
 #: recorder_ui.cc:115
 msgid "Arm Tracks:"
-msgstr ""
+msgstr "音轨录音使能:"
 
 #: recorder_ui.cc:167
 msgid ""
 "Right-click or Double-click here\n"
 "to add Tracks"
-msgstr ""
+msgstr "在此处右键点击或双击\n可添加音轨"
 
 #: recorder_ui.cc:245
 msgid "Record enable all tracks"
-msgstr ""
+msgstr "所有音轨录音使能"
 
 #: recorder_ui.cc:246
 msgid "Disable recording of all tracks"
-msgstr ""
+msgstr "禁用所有音轨的录音"
 
 #: recorder_ui.cc:247
 msgid "Reset peak-hold indicator of all input meters"
-msgstr ""
+msgstr "重置所有输入电平表的峰值保持指示"
 
 #: recorder_ui.cc:248
 msgid "Track Input Monitoring automatically follows transport state"
@@ -18103,121 +18102,121 @@ msgstr "强制所有音轨转到监控硬盘，除非它们已明确被设置转
 
 #: recorder_ui.cc:251
 msgid "Create a new playlist for all tracks and switch to it."
-msgstr ""
+msgstr "为所有音轨创建新播放列表并切换过去。"
 
 #: recorder_ui.cc:252
 msgid "Create a new playlist for all rec-armed tracks"
-msgstr ""
+msgstr "为所有录音使能的音轨创建新播放列表"
 
 #: recorder_ui.cc:253
 msgid ""
 "X-runs: Soundcard buffer under- or over-run occurrences in the last "
 "recording take"
-msgstr ""
+msgstr "欠载: 最后一次录音中声卡缓冲区欠载或过载的次数"
 
 #: recorder_ui.cc:254
 msgid ""
 "Remaining Time:  Recording time available on the current disk with currently "
 "armed tracks"
-msgstr ""
+msgstr "剩余时间: 按当前已使能音轨计算，当前磁盘上可用的录音时间"
 
 #: recorder_ui.cc:255
 msgid "Duration: Length of the most recent (or current) recording take"
-msgstr ""
+msgstr "时长: 最近一次（或当前）录音的长度"
 
 #: recorder_ui.cc:256
 msgid "Delete the region AND the audio files of the last recording take"
-msgstr ""
+msgstr "删除最后一次录音的区域和音频文件"
 
 #: recorder_ui.cc:257
 msgid ""
 "Auto-input: when enabled, track input monitoring automatically follows "
 "transport state"
-msgstr ""
+msgstr "自动输入: 启用后，音轨输入监听自动跟随走带状态"
 
 #: recorder_ui.cc:385
 msgid "Reset Input Peak Hold"
-msgstr ""
+msgstr "重置输入峰值保持"
 
 #: recorder_ui.cc:386
 msgid "Record Arm All Tracks"
-msgstr ""
+msgstr "所有音轨录音使能"
 
 #: recorder_ui.cc:387
 msgid "Disable Record Arm of All Tracks"
-msgstr ""
+msgstr "禁用所有音轨的录音使能"
 
 #: recorder_ui.cc:388
 msgid "Undo"
-msgstr ""
+msgstr "撤销"
 
 #: recorder_ui.cc:469 recorder_ui.cc:474
 msgid "Window|Recorder"
-msgstr ""
+msgstr "录音"
 
 #: recorder_ui.cc:776
 msgid "I/O Plugin Audio %1"
-msgstr ""
+msgstr "I/O 插件音频 %1"
 
 #: recorder_ui.cc:779
 msgid "I/O Plugin MIDI %1"
-msgstr ""
+msgstr "I/O 插件 MIDI %1"
 
 #: recorder_ui.cc:785
 msgid "Audio Input %1"
-msgstr ""
+msgstr "音频输入 %1"
 
 #: recorder_ui.cc:788
 msgid "MIDI Input %1"
-msgstr ""
+msgstr "MIDI 输入 %1"
 
 #: recorder_ui.cc:1238
 msgid "Create track for input"
-msgstr ""
+msgstr "为输入创建音轨"
 
 #: recorder_ui.cc:1261
 msgid "Create new track connected to port '%1'"
-msgstr ""
+msgstr "创建连接到端口 '%1' 的新音轨"
 
 #: recorder_ui.cc:1265
 msgid "Track name:"
-msgstr ""
+msgstr "音轨名称:"
 
 #: recorder_ui.cc:1280
 msgid "Strict I/O:"
-msgstr ""
+msgstr "严格 I/O:"
 
 #: recorder_ui.cc:1432
 msgid "Solo/Listen to this input"
-msgstr ""
+msgstr "独奏/监听此输入"
 
 #: recorder_ui.cc:1437
 msgid "Add a track for this input port"
-msgstr ""
+msgstr "为此输入端口添加音轨"
 
 #: recorder_ui.cc:1585
 msgid "This port feeds %1 tracks. Click to show them"
-msgstr ""
+msgstr "此端口连接到 %1 个音轨。点击显示"
 
 #: recorder_ui.cc:1589
 msgid "This port is not feeding any tracks"
-msgstr ""
+msgstr "此端口未连接任何音轨"
 
 #: recorder_ui.cc:1607
 msgid "I/O Plugin input port '%1'"
-msgstr ""
+msgstr "I/O 插件输入端口 '%1'"
 
 #: recorder_ui.cc:1609
 msgid "Set or edit the custom name for input port '%1'"
-msgstr ""
+msgstr "设置或编辑输入端口 '%1' 的自定义名称"
 
 #: recorder_ui.cc:1623
 msgid "Customize port name"
-msgstr ""
+msgstr "自定义端口名称"
 
 #: recorder_ui.cc:1624
 msgid "Port name"
-msgstr ""
+msgstr "端口名称"
 
 #: region_editor.cc:112
 msgid "audition this region"
@@ -18225,27 +18224,27 @@ msgstr "监听此区域"
 
 #: region_editor.cc:127
 msgid "Sync point (relative to region)"
-msgstr ""
+msgstr "同步点（相对区域）"
 
 #: region_editor.cc:129
 msgid "Sync point (absolute)"
-msgstr ""
+msgstr "同步点（绝对）"
 
 #: region_editor.cc:131
 msgid "File start"
-msgstr ""
+msgstr "文件起点"
 
 #: region_editor.cc:133
 msgid "Region Effects"
-msgstr ""
+msgstr "区域效果"
 
 #: region_editor.cc:136
 msgid "Region Tempo (bpm)"
-msgstr ""
+msgstr "区域速度 (bpm)"
 
 #: region_editor.cc:138
 msgid "Region Meter"
-msgstr ""
+msgstr "区域电平表"
 
 #: region_editor.cc:141
 msgid "Sources:"
@@ -18257,7 +18256,7 @@ msgstr "来源："
 
 #: region_editor.cc:335 region_editor.cc:343
 msgid "undefined"
-msgstr ""
+msgstr "未定义"
 
 #: region_editor.cc:404
 msgid "change region start position"
@@ -18277,25 +18276,25 @@ msgstr "改变区域同步点"
 
 #: region_editor.cc:772
 msgid "Automation Enable"
-msgstr ""
+msgstr "自动化启用"
 
 #: region_editor.cc:773
 msgid "Clear All Automation"
-msgstr ""
+msgstr "清除所有自动化"
 
 #: region_editor.cc:902
 msgid "Clear region fx automation"
-msgstr ""
+msgstr "清除区域效果自动化"
 
 #: region_editor.cc:944
 msgid "Failed to load Region Effect Plugin"
-msgstr ""
+msgstr "加载区域效果插件失败"
 
 #: region_editor.cc:1147
 msgid ""
 "<b>%1</b>\n"
 "Double-click to show generic GUI."
-msgstr ""
+msgstr "<b>%1</b>\n双击显示通用界面。"
 
 #: region_layering_order_editor.cc:44
 msgid "RegionLayeringOrderEditor"
@@ -18319,7 +18318,7 @@ msgstr "缺失 "
 
 #: region_ui_settings.cc:216
 msgid "Could not save region GUI settings to %1"
-msgstr ""
+msgstr "无法保存区域界面设置到 %1"
 
 #: region_view.cc:337
 msgid "SilenceText"
@@ -18456,11 +18455,11 @@ msgstr "拆分区域（节奏探测）"
 
 #: route_comment_editor.cc:71
 msgid "Show this comment on next session load"
-msgstr ""
+msgstr "下次加载工程时显示此注释"
 
 #: route_comment_editor.cc:119
 msgid "Comment Editor"
-msgstr ""
+msgstr "注释编辑器"
 
 #: route_group_dialog.cc:46
 msgid "Track/bus Group"
@@ -18480,7 +18479,7 @@ msgstr "启用录制"
 
 #: route_group_dialog.cc:55
 msgid "Surround Send enable"
-msgstr ""
+msgstr "环绕声发送启用"
 
 #: route_group_dialog.cc:57
 msgid "Active state"
@@ -18584,7 +18583,7 @@ msgstr "没有音轨或总线被选中"
 
 #: route_properties_box.cc:97
 msgid "Collapse"
-msgstr ""
+msgstr "折叠"
 
 #: route_time_axis.cc:114
 msgid "RTAV|G"
@@ -18612,11 +18611,11 @@ msgstr "MIDI 控制器和自动化"
 
 #: route_time_axis.cc:434
 msgid "%1 (double click to edit)"
-msgstr ""
+msgstr "%1（双击编辑）"
 
 #: route_time_axis.cc:439
 msgid "%1 (Inactive, right click to activate)"
-msgstr ""
+msgstr "%1（非活动，右键激活）"
 
 #: route_time_axis.cc:563 vca_time_axis.cc:495
 msgid "Show Existing Automation"
@@ -18636,7 +18635,7 @@ msgstr "淡化器"
 
 #: route_time_axis.cc:593 vca_time_axis.cc:510
 msgid "Gain|Trim"
-msgstr ""
+msgstr "微调"
 
 #: route_time_axis.cc:611
 msgid "Pan"
@@ -18685,27 +18684,27 @@ msgstr "播放列表"
 
 #: route_time_axis.cc:831
 msgid "Scale..."
-msgstr ""
+msgstr "缩放..."
 
 #: route_time_axis.cc:837
 msgid "Chase MIDI notes"
-msgstr ""
+msgstr "追赶 MIDI 音符"
 
 #: route_time_axis.cc:903 session_option_editor.cc:424
 msgid "Audio (wallclock) time"
-msgstr ""
+msgstr "音频（实际）时间"
 
 #: route_time_axis.cc:911
 msgid "Musical (beat) time"
-msgstr ""
+msgstr "音乐（拍）时间"
 
 #: route_time_axis.cc:919
 msgid "Follow Session time domain"
-msgstr ""
+msgstr "跟随工程时间域"
 
 #: route_time_axis.cc:927
 msgid "Time Domain"
-msgstr ""
+msgstr "时间域"
 
 #: route_time_axis.cc:1326
 msgid "The name \"%1\" is reserved for %2"
@@ -18721,7 +18720,7 @@ msgstr "程序设计错误： "
 
 #: route_time_axis.cc:2111 route_time_axis.cc:2138
 msgid "Parameters %1 - %2"
-msgstr ""
+msgstr "参数 %1 - %2"
 
 #: route_time_axis.cc:2459 vca_master_strip.cc:235 vca_time_axis.cc:275
 msgid "After-fade listen (AFL)"
@@ -18738,7 +18737,7 @@ msgid ""
 "%1+%3+Click to toggle ALL tracks\n"
 "%4 for Momentary mute\n"
 "Right-Click for Context menu"
-msgstr ""
+msgstr "静音此音轨\n%2+点击覆盖编组\n%1+%3+点击切换所有音轨\n%4 瞬时静音\n右键打开上下文菜单"
 
 #: route_ui.cc:234
 msgid ""
@@ -18746,7 +18745,7 @@ msgid ""
 "%2+Click to Override group\n"
 "%1+%3+Click to toggle ALL tracks\n"
 "Right-Click for Context menu"
-msgstr ""
+msgstr "在此音轨上启用录音\n%2+点击覆盖编组\n%1+%3+点击切换所有音轨\n右键打开上下文菜单"
 
 #: route_ui.cc:247
 msgid "Show the strips that send to this bus, and control them from the faders"
@@ -18834,13 +18833,13 @@ msgstr "主要输出"
 
 #: route_ui.cc:1539
 msgid "Surround Send"
-msgstr ""
+msgstr "环绕声发送"
 
 #: route_ui.cc:1762
 msgid ""
 "The name includes special characters (<>:\"/\\|?*) which is discouraged in "
 "track and bus names, due to filename restrictions on some systems.\n"
-msgstr ""
+msgstr "名称包含特殊字符（<>:\"/\\|?*），由于某些系统的文件名限制，不建议在音轨和总线名称中使用。\n"
 
 #: route_ui.cc:1777
 msgid "Rename Track"
@@ -18861,7 +18860,7 @@ msgid ""
 "%1+%3+Click to toggle ALL tracks\n"
 "%4 for Momentary listen\n"
 "Right-Click for Context menu"
-msgstr ""
+msgstr "监听此音轨\n%2+点击覆盖编组\n%1+%3+点击切换所有音轨\n%4 瞬时监听\n右键打开上下文菜单"
 
 #: route_ui.cc:2055
 msgid ""
@@ -18871,7 +18870,7 @@ msgid ""
 "%1+%3+Click to toggle ALL tracks\n"
 "%4 for Momentary solo\n"
 "Right-Click for Context menu"
-msgstr ""
+msgstr "独奏此音轨\n%2+点击覆盖编组\n%1+%5+点击独占独奏\n%1+%3+点击切换所有音轨\n%4 瞬时独奏\n右键打开上下文菜单"
 
 #: route_ui.cc:2218
 msgid ""
@@ -18885,27 +18884,27 @@ msgstr "点击显示反转两极的声道菜单"
 
 #: route_ui.cc:2617
 msgid "New Playlist for track %1"
-msgstr ""
+msgstr "为音轨 %1 新建播放列表"
 
 #: route_ui.cc:2682
 msgid "Select ..."
-msgstr ""
+msgstr "选择 ..."
 
 #: route_ui.cc:2689
 msgid "New Playlist..."
-msgstr ""
+msgstr "新建播放列表..."
 
 #: route_ui.cc:2690
 msgid "Copy Playlist..."
-msgstr ""
+msgstr "复制播放列表..."
 
 #: route_ui.cc:2692
 msgid "New Playlist (for group)"
-msgstr ""
+msgstr "新建播放列表（编组）"
 
 #: route_ui.cc:2693
 msgid "Copy Playlist (for group)"
-msgstr ""
+msgstr "复制播放列表（编组）"
 
 #: route_ui.cc:2698
 msgid "Clear Current"
@@ -18913,23 +18912,23 @@ msgstr "清除当前"
 
 #: route_ui.cc:2700
 msgid "Clear Current (for group)"
-msgstr ""
+msgstr "清除当前（编组）"
 
 #: route_ui.cc:2706
 msgid "Copy from ..."
-msgstr ""
+msgstr "从 ... 复制"
 
 #: route_ui.cc:2707
 msgid "Share with ..."
-msgstr ""
+msgstr "与 ... 共享"
 
 #: route_ui.cc:2708
 msgid "Steal from ..."
-msgstr ""
+msgstr "从 ... 独占"
 
 #: route_ui.cc:2709
 msgid "Advanced"
-msgstr ""
+msgstr "高级"
 
 #: route_ui.cc:2858
 msgid "Rename Playlist"
@@ -18941,56 +18940,56 @@ msgstr "播放列表的新名称："
 
 #: rta_window.cc:47 rta_window.cc:242 rta_window.cc:247
 msgid "Realtime Perceptual Analyzer"
-msgstr ""
+msgstr "实时感知分析仪"
 
 #: rta_window.cc:77
 msgid "Rapid"
-msgstr ""
+msgstr "极快"
 
 #: rta_window.cc:79
 msgid "Moderate"
-msgstr ""
+msgstr "中速"
 
 #: rta_window.cc:81
 msgid "Noise Measurement"
-msgstr ""
+msgstr "噪声测量"
 
 #: rta_window.cc:93
 msgid "Bark"
-msgstr ""
+msgstr "Bark"
 
 #: rta_window.cc:94
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 #: rta_window.cc:95
 msgid "High"
-msgstr ""
+msgstr "高"
 
 #: rta_window.cc:104
 msgid "Speed:"
-msgstr ""
+msgstr "速度:"
 
 #: rta_window.cc:106
 msgid "Warp:"
-msgstr ""
+msgstr "频率扭曲:"
 
 #: rta_window.cc:123
 msgid "Clear current set of analyzed signals (except for the master bus)."
-msgstr ""
+msgstr "清除当前已分析的信号集（主总线除外）。"
 
 #: rta_window.cc:124
 msgid ""
 "Toggle analysis enable, pause the visual update. Left mouse press on the "
 "analysis area can temporarily freeze the display"
-msgstr ""
+msgstr "切换分析启用，暂停视觉更新。在分析区域按下鼠标左键可临时冻结显示"
 
 #: rta_window.cc:125
 msgid ""
 "Set analysis return time. Noise Measurement has a fallback time of 1dB in 2 "
 "seconds. Slow mode falls 5dB/s, Moderate 48dB/sec. Fast and Rapid mode are "
 "fast enough to be frequency dependent with Fast mode falling 96dB/s."
-msgstr ""
+msgstr "设置分析回落时间。噪声测量以每 2 秒 1dB 的速度回落。慢速模式每秒回落 5dB，中速 48dB/秒。快速和极快模式足以随频率变化，快速模式每秒回落 96dB。"
 
 #: rta_window.cc:126
 msgid ""
@@ -18998,7 +18997,7 @@ msgid ""
 "increases resolution in the low frequency range, while the Bark scale is a "
 "frequency scale on which equal distances correspond with perceptually equal "
 "distances."
-msgstr ""
+msgstr "将频谱频率扭曲以聚焦到给定范围。高扭曲系数会增加低频范围的分辨率，而 Bark 刻度是一种等距对应于感知等距的频率刻度。"
 
 #: save_as_dialog.cc:36
 msgid "Switch to newly-saved version"
@@ -19066,7 +19065,7 @@ msgstr "区域 '%1'"
 
 #: send_ui.cc:155 send_ui.cc:164
 msgid "Send: %1"
-msgstr ""
+msgstr "发送: %1"
 
 #: session_archive_dialog.cc:35
 msgid "Zip/Archive Current Session"
@@ -19126,25 +19125,25 @@ msgstr "最近的会话"
 
 #: session_dialog.cc:113
 msgid "NEW"
-msgstr ""
+msgstr "新建"
 
 #: session_dialog.cc:124
 msgid "RECENT"
-msgstr ""
+msgstr "最近"
 
 #: session_dialog.cc:132
 msgid "OPEN"
-msgstr ""
+msgstr "打开"
 
 #: session_dialog.cc:140
 msgid ""
 "DEMO\n"
 "Sessions"
-msgstr ""
+msgstr "演示\n工程"
 
 #: session_dialog.cc:148
 msgid "SETTINGS"
-msgstr ""
+msgstr "设置"
 
 #: session_dialog.cc:175
 msgid "Check the website for more..."
@@ -19177,21 +19176,21 @@ msgstr "会话档案"
 
 #: session_dialog.cc:593
 msgid "Advanced Authoring Format (AAF)"
-msgstr ""
+msgstr "高级创作格式（AAF）"
 
 #: session_dialog.cc:600 strip_import_dialog.cc:117
 msgid "All supported files"
-msgstr ""
+msgstr "所有支持的文件"
 
 #: session_dialog.cc:646 startup_fsm.cc:624 startup_fsm.cc:764
 #: startup_fsm.cc:893
 msgid "Session file %1 does not exist"
-msgstr ""
+msgstr "工程文件 %1 不存在"
 
 #: session_dialog.cc:650 startup_fsm.cc:628 startup_fsm.cc:768
 #: startup_fsm.cc:897
 msgid "Session %1 is from a newer version of %2"
-msgstr ""
+msgstr "工程 %1 来自更新版本的 %2"
 
 #: session_dialog.cc:654 startup_fsm.cc:632 startup_fsm.cc:772
 #: startup_fsm.cc:901
@@ -19204,7 +19203,7 @@ msgstr "无标题—%1"
 
 #: session_dialog.cc:772
 msgid "Delete the selected Template"
-msgstr ""
+msgstr "删除所选模板"
 
 #: session_dialog.cc:824
 msgid "Empty Template"
@@ -19234,15 +19233,15 @@ msgstr "为会话选择文件夹"
 
 #: session_dialog.cc:885
 msgid "Default Time Domain:"
-msgstr ""
+msgstr "默认时间域:"
 
 #: session_dialog.cc:891
 msgid "Audio Time"
-msgstr ""
+msgstr "音频时间"
 
 #: session_dialog.cc:892
 msgid "Beat Time"
-msgstr ""
+msgstr "拍子时间"
 
 #: session_dialog.cc:896
 msgid ""
@@ -19257,7 +19256,7 @@ msgid ""
 "The time domain also affects which ruler lanes will be initially visible.\n"
 "\n"
 "You can change the session's timebase anytime in Session -> Properties."
-msgstr ""
+msgstr "时间域控制时间线上的某些项目如何响应速度图编辑。\n\n如果选择拍子时间，更改速度时某些项目（如标记）会移动。\n\n如果选择音频时间，这些项目不会随速度更改而移动。\n\n时间域还影响初始可见的标尺通道。\n\n你可以随时在 工程 -> 属性 中更改工程的时间基准。"
 
 #: session_dialog.cc:935
 msgid "Template"
@@ -19265,19 +19264,19 @@ msgstr "模板"
 
 #: session_dialog.cc:967
 msgid "Download Size"
-msgstr ""
+msgstr "下载大小"
 
 #: session_dialog.cc:1004
 msgid "Author:"
-msgstr ""
+msgstr "作者:"
 
 #: session_dialog.cc:1005 sfdb_ui.cc:806
 msgid "License:"
-msgstr ""
+msgstr "许可证:"
 
 #: session_dialog.cc:1006
 msgid "Extract demo session to:"
-msgstr ""
+msgstr "提取演示工程到:"
 
 #: session_dialog.cc:1199 session_dialog.cc:1257
 msgid "32-bit float"
@@ -19302,35 +19301,35 @@ msgstr "从当前列表移除会话"
 #: session_dialog.cc:1521
 msgid ""
 "Failed to retrieve demo sessions list. Please check your internet connection."
-msgstr ""
+msgstr "获取演示工程列表失败。请检查你的互联网连接。"
 
 #: session_dialog.cc:1598
 msgid "Delete Downloaded Session Archive"
-msgstr ""
+msgstr "删除已下载的工程归档"
 
 #: session_dialog.cc:1681
 msgid "Failed to initiate downloading."
-msgstr ""
+msgstr "启动下载失败。"
 
 #: session_dialog.cc:1706
 msgid "Downloading demo session failed."
-msgstr ""
+msgstr "下载演示工程失败。"
 
 #: session_dialog.cc:1715
 msgid "Failed to extract demo session archive."
-msgstr ""
+msgstr "提取演示工程归档失败。"
 
 #: session_dialog.cc:1721
 msgid "Demo Session not found."
-msgstr ""
+msgstr "未找到演示工程。"
 
 #: session_dialog.cc:1724
 msgid "Invalid Session Name."
-msgstr ""
+msgstr "无效的工程名称。"
 
 #: session_dialog.cc:1727
 msgid "Target folder for Demo Session exists."
-msgstr ""
+msgstr "演示工程的目标文件夹已存在。"
 
 # EAN 国际条形码（International Article Number）
 #: session_metadata_dialog.cc:332
@@ -19543,23 +19542,23 @@ msgstr "时间码帧数每秒"
 
 #: session_option_editor.cc:59
 msgid "23.976"
-msgstr ""
+msgstr "23.976"
 
 #: session_option_editor.cc:60
 msgid "24"
-msgstr ""
+msgstr "24"
 
 #: session_option_editor.cc:61
 msgid "24.975"
-msgstr ""
+msgstr "24.975"
 
 #: session_option_editor.cc:62
 msgid "25"
-msgstr ""
+msgstr "25"
 
 #: session_option_editor.cc:63
 msgid "29.97"
-msgstr ""
+msgstr "29.97"
 
 #: session_option_editor.cc:64
 msgid "29.97 drop"
@@ -19567,7 +19566,7 @@ msgstr "29.97 丢帧"
 
 #: session_option_editor.cc:65
 msgid "30"
-msgstr ""
+msgstr "30"
 
 #: session_option_editor.cc:66
 msgid "30 drop"
@@ -19575,11 +19574,11 @@ msgstr "30 丢帧"
 
 #: session_option_editor.cc:67
 msgid "59.94"
-msgstr ""
+msgstr "59.94"
 
 #: session_option_editor.cc:68
 msgid "60"
-msgstr ""
+msgstr "60"
 
 #: session_option_editor.cc:74
 msgid "Pull-up / pull-down"
@@ -19587,35 +19586,35 @@ msgstr "上拉 / 下拉"
 
 #: session_option_editor.cc:79
 msgid "4.1667 + 0.1%"
-msgstr ""
+msgstr "4.1667 + 0.1%"
 
 #: session_option_editor.cc:80
 msgid "4.1667"
-msgstr ""
+msgstr "4.1667"
 
 #: session_option_editor.cc:81
 msgid "4.1667 - 0.1%"
-msgstr ""
+msgstr "4.1667 - 0.1%"
 
 #: session_option_editor.cc:82
 msgid "0.1"
-msgstr ""
+msgstr "0.1"
 
 #: session_option_editor.cc:84
 msgid "-0.1"
-msgstr ""
+msgstr "-0.1"
 
 #: session_option_editor.cc:85
 msgid "-4.1667 + 0.1%"
-msgstr ""
+msgstr "-4.1667 + 0.1%"
 
 #: session_option_editor.cc:86
 msgid "-4.1667"
-msgstr ""
+msgstr "-4.1667"
 
 #: session_option_editor.cc:87
 msgid "-4.1667 - 0.1%"
-msgstr ""
+msgstr "-4.1667 - 0.1%"
 
 #: session_option_editor.cc:90
 msgid "Ext Timecode Offsets"
@@ -19706,7 +19705,7 @@ msgstr "WAVE（4GB 大小限制）"
 
 #: session_option_editor.cc:204
 msgid "WAVE-64"
-msgstr ""
+msgstr "WAVE-64"
 
 #: session_option_editor.cc:208
 msgid "RF64 (WAV compatible)"
@@ -19767,7 +19766,7 @@ msgstr "音轨输入监控自动化跟随播送状态（“自动输入”）"
 #: session_option_editor.cc:278
 msgid ""
 "Cues containing clips disables implicit (auto) disk monitoring for the track"
-msgstr ""
+msgstr "包含剪辑的 Cue 会禁用该音轨的隐式（自动）磁盘监听"
 
 #: session_option_editor.cc:285
 msgid "Use monitor section in this session"
@@ -19821,7 +19820,7 @@ msgstr "监控按钮"
 
 #: session_option_editor.cc:347
 msgid "Fader as Gain Knob"
-msgstr ""
+msgstr "推子作为增益旋钮"
 
 #: session_option_editor.cc:352
 msgid "Name Labels"
@@ -19833,7 +19832,7 @@ msgstr "音轨名称"
 
 #: session_option_editor.cc:369
 msgid "Draw tool creates opaque MIDI regions"
-msgstr ""
+msgstr "绘制工具创建不透明 MIDI 区域"
 
 #: session_option_editor.cc:376
 msgid "MIDI region copies are independent"
@@ -19871,15 +19870,15 @@ msgstr "把重叠的音符替换为一个单独音符"
 
 #: session_option_editor.cc:397 session_option_editor.cc:410
 msgid "Scale & Tuning"
-msgstr ""
+msgstr "音阶与调音"
 
 #: session_option_editor.cc:397
 msgid "Scale and Tuning"
-msgstr ""
+msgstr "音阶与调音"
 
 #: session_option_editor.cc:402
 msgid "Use this scale"
-msgstr ""
+msgstr "使用此音阶"
 
 #: session_option_editor.cc:414 session_option_editor.cc:426
 #: session_option_editor.cc:444 session_option_editor.cc:447
@@ -19891,19 +19890,19 @@ msgstr "杂项"
 
 #: session_option_editor.cc:414
 msgid "Miscellaneous Options"
-msgstr ""
+msgstr "杂项选项"
 
 #: session_option_editor.cc:419
 msgid "Default time domain"
-msgstr ""
+msgstr "默认时间域"
 
 #: session_option_editor.cc:425
 msgid "Musical (beats) time"
-msgstr ""
+msgstr "音乐（拍）时间"
 
 #: session_option_editor.cc:434
 msgid "New tracks and busses use session time"
-msgstr ""
+msgstr "新音轨和总线使用工程时间"
 
 #: session_option_editor.cc:440
 msgid ""
@@ -19915,7 +19914,7 @@ msgid ""
 "The time domain will determine what units are used for region and automation "
 "timing,\n"
 "which in turn will affect whether they will change to follow tempo map edits."
-msgstr ""
+msgstr "启用后，新音轨和总线将使用当前工程的默认时间域。\n\n禁用时，新音轨和总线将根据其主要数据类型选择时间域。\n时间域决定区域和自动化计时使用的单位，\n进而影响它们是否会随速度图编辑而移动。"
 
 #: session_option_editor.cc:451
 msgid "Always count-in when recording"
@@ -19923,11 +19922,11 @@ msgstr "当录制时总是预先数拍"
 
 #: session_option_editor.cc:456
 msgid "Project Banner"
-msgstr ""
+msgstr "工程横幅"
 
 #: session_option_editor.cc:460
 msgid "Show master bus comment window on session load"
-msgstr ""
+msgstr "加载工程时显示主总线注释窗口"
 
 #: session_option_editor.cc:465
 msgid "Defaults"
@@ -19951,55 +19950,55 @@ msgstr "32位浮点"
 
 #: scale_dialog.cc:48 scale_dialog.cc:101
 msgid "Absolute Pitch (Hz)"
-msgstr ""
+msgstr "绝对音高 (Hz)"
 
 #: scale_dialog.cc:49 scale_dialog.cc:102
 msgid "Pitch Class"
-msgstr ""
+msgstr "音高类"
 
 #: scale_dialog.cc:50
 msgid "Ratio Steps"
-msgstr ""
+msgstr "比率步长"
 
 #: scale_dialog.cc:51 scale_dialog.cc:104
 msgid "Ratios from root"
-msgstr ""
+msgstr "相对根音的比率"
 
 #: scale_dialog.cc:52 scale_dialog.cc:105
 msgid "MIDI Note Numbers"
-msgstr ""
+msgstr "MIDI 音符编号"
 
 #: scale_dialog.cc:66
 msgid "Tuning System"
-msgstr ""
+msgstr "调音系统"
 
 #: scale_dialog.cc:68
 msgid "Pitches"
-msgstr ""
+msgstr "音高"
 
 #: scale_dialog.cc:70
 msgid "Load a Scala file"
-msgstr ""
+msgstr "加载 Scala 文件"
 
 #: scale_dialog.cc:86
 msgid "Remove Scale"
-msgstr ""
+msgstr "移除音阶"
 
 #: scale_dialog.cc:103
 msgid "Ratio steps"
-msgstr ""
+msgstr "比率步长"
 
 #: scale_dialog.cc:130
 msgid "Current Scale for"
-msgstr ""
+msgstr "当前音阶:"
 
 #: scale_dialog.cc:280
 msgid "Major"
-msgstr ""
+msgstr "大调"
 
 #: scale_dialog.cc:336
 msgid "Scale Editor"
-msgstr ""
+msgstr "音阶编辑器"
 
 #: sfdb_ui.cc:105 sfdb_ui.cc:1980
 msgid "by track number"
@@ -20011,7 +20010,7 @@ msgstr "按音轨名称"
 
 #: sfdb_ui.cc:109 sfdb_ui.cc:1982
 msgid "by file and track name"
-msgstr ""
+msgstr "按文件和音轨名称"
 
 #: sfdb_ui.cc:111 sfdb_ui.cc:1983
 msgid "by instrument name"
@@ -20063,11 +20062,11 @@ msgstr "标签："
 
 #: sfdb_ui.cc:345
 msgid "Could not read file: %1."
-msgstr ""
+msgstr "无法读取文件: %1。"
 
 #: sfdb_ui.cc:349
 msgid "<b>MIDI File Information</b>"
-msgstr ""
+msgstr "<b>MIDI 文件信息</b>"
 
 #: sfdb_ui.cc:369 sfdb_ui.cc:387
 msgid "No tempo data"
@@ -20075,7 +20074,7 @@ msgstr "无节奏数据"
 
 #: sfdb_ui.cc:374
 msgid "%1/%2 ♩ = %3"
-msgstr ""
+msgstr "%1/%2 ♩ = %3"
 
 #: sfdb_ui.cc:381
 msgid "map with %1 sections"
@@ -20087,7 +20086,7 @@ msgstr "<b>文件信息</b>"
 
 #: sfdb_ui.cc:422
 msgid "Could not use confusing filename [%1] (%2)"
-msgstr ""
+msgstr "无法使用易混淆的文件名 [%1] (%2)"
 
 #: sfdb_ui.cc:646
 msgid "SoundFileBox: Could not tokenize string: "
@@ -20159,15 +20158,15 @@ msgstr "最低评价"
 
 #: sfdb_ui.cc:813
 msgid "CC-BY"
-msgstr ""
+msgstr "CC-BY"
 
 #: sfdb_ui.cc:814
 msgid "CC-BY-NC"
-msgstr ""
+msgstr "CC-BY-NC"
 
 #: sfdb_ui.cc:815
 msgid "PD"
-msgstr ""
+msgstr "PD"
 
 #: sfdb_ui.cc:822
 msgid "More"
@@ -20212,23 +20211,23 @@ msgstr "无更多结果可用"
 
 #: sfdb_ui.cc:1416
 msgid "byte|B"
-msgstr ""
+msgstr "B"
 
 #: sfdb_ui.cc:1418
 msgid "kB"
-msgstr ""
+msgstr "kB"
 
 #: sfdb_ui.cc:1420 sfdb_ui.cc:1422
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 #: sfdb_ui.cc:1424
 msgid "GB"
-msgstr ""
+msgstr "GB"
 
 #: sfdb_ui.cc:1455
 msgid "Failed to retrieve XML for file"
-msgstr ""
+msgstr "获取文件的 XML 失败"
 
 #: sfdb_ui.cc:1671 sfdb_ui.cc:1988 sfdb_ui.cc:2027 sfdb_ui.cc:2045
 msgid "one track per file"
@@ -20268,11 +20267,11 @@ msgstr ""
 
 #: sfdb_ui.cc:1889
 msgid "Use MIDI Tempo Map"
-msgstr ""
+msgstr "使用 MIDI 速度图"
 
 #: sfdb_ui.cc:1890
 msgid "Import MIDI markers"
-msgstr ""
+msgstr "导入 MIDI 标记"
 
 #: sfdb_ui.cc:1905 sfdb_ui.cc:2102
 msgid "file timestamp"
@@ -20292,47 +20291,47 @@ msgstr "会话起点"
 
 #: sfdb_ui.cc:1917
 msgid "<b>Add files:</b>"
-msgstr ""
+msgstr "<b>添加文件:</b>"
 
 #: sfdb_ui.cc:1923
 msgid "<b>Insert at:</b>"
-msgstr ""
+msgstr "<b>插入到:</b>"
 
 #: sfdb_ui.cc:1929
 msgid "<b>Mapping:</b>"
-msgstr ""
+msgstr "<b>映射:</b>"
 
 #: sfdb_ui.cc:1935
 msgid "<b>Sort order:</b>"
-msgstr ""
+msgstr "<b>排序方式:</b>"
 
 #: sfdb_ui.cc:1948
 msgid "<b>MIDI Instrument:</b>"
-msgstr ""
+msgstr "<b>MIDI 乐器:</b>"
 
 #: sfdb_ui.cc:1954
 msgid "<b>MIDI Track Names:</b>"
-msgstr ""
+msgstr "<b>MIDI 音轨名称:</b>"
 
 #: sfdb_ui.cc:1968
 msgid "<b>Audio conversion quality:</b>"
-msgstr ""
+msgstr "<b>音频转换质量:</b>"
 
 #: sfdb_ui.cc:1974
 msgid "<b>File Import:</b>"
-msgstr ""
+msgstr "<b>文件导入:</b>"
 
 #: sfdb_ui.cc:1994 sfdb_ui.cc:2269
 msgid "Copy to Session"
-msgstr ""
+msgstr "复制到工程"
 
 #: sfdb_ui.cc:1995
 msgid "External Reference"
-msgstr ""
+msgstr "外部引用"
 
 #: sfdb_ui.cc:1996 sfdb_ui.cc:2270
 msgid "Temporary Reference"
-msgstr ""
+msgstr "临时引用"
 
 #: sfdb_ui.cc:2001 sfdb_ui.cc:2118
 msgid "Best"
@@ -20348,31 +20347,31 @@ msgstr "最快"
 
 #: sfdb_ui.cc:2013 sfdb_ui.cc:2077
 msgid "by file name"
-msgstr ""
+msgstr "按文件名"
 
 #: sfdb_ui.cc:2014 sfdb_ui.cc:2079
 msgid "by modification time"
-msgstr ""
+msgstr "按修改时间"
 
 #: sfdb_ui.cc:2015 sfdb_ui.cc:2081
 msgid "by selection order"
-msgstr ""
+msgstr "按选择顺序"
 
 #: sfdb_ui.cc:2084
 msgid "programming error: unknown import sort string %1"
-msgstr ""
+msgstr "程序错误: 未知导入排序字符串 %1"
 
 #: shuttle_control.cc:77
 msgid "Speed Display (Context-click for options)"
-msgstr ""
+msgstr "速度显示（右键点击查看选项）"
 
 #: shuttle_control.cc:104
 msgid "LogestShuttle|> 888.9%"
-msgstr ""
+msgstr "> 888.9%"
 
 #: shuttle_control.cc:106
 msgid "LogestShuttle|> +00 st"
-msgstr ""
+msgstr "> +00 st"
 
 #: shuttle_control.cc:137 time_fx_dialog.cc:174
 msgid "Percent"
@@ -20384,11 +20383,11 @@ msgstr "往复速度控制（右键点击查看更多选项）"
 
 #: shuttle_control.cc:196
 msgid "Varispeed: change the default playback and recording speed"
-msgstr ""
+msgstr "变速: 更改默认播放和录音速度"
 
 #: shuttle_control.cc:199
 msgid "VariSpeed|VS"
-msgstr ""
+msgstr "VS"
 
 #: shuttle_control.cc:406
 msgid "Maximum speed"
@@ -20397,230 +20396,230 @@ msgstr "最大速度"
 #: shuttle_control.cc:725
 #, c-format
 msgid "< %+2d st"
-msgstr ""
+msgstr "< %+2d st"
 
 #: shuttle_control.cc:727
 #, c-format
 msgid "> %+2d st"
-msgstr ""
+msgstr "> %+2d st"
 
 #: simple_export_dialog.cc:48
 msgid "Surround Master Export"
-msgstr ""
+msgstr "环绕声主控导出"
 
 #: simple_export_dialog.cc:48
 msgid "Quick Audio Export"
-msgstr ""
+msgstr "快速音频导出"
 
 #: simple_export_dialog.cc:89
 msgid "Open the folder where files are exported"
-msgstr ""
+msgstr "打开文件导出所在的文件夹"
 
 #: simple_export_dialog.cc:90
 msgid "Do nothing"
-msgstr ""
+msgstr "不执行任何操作"
 
 #: simple_export_dialog.cc:96
 msgid "_Export"
-msgstr ""
+msgstr "_导出"
 
 #: simple_export_dialog.cc:174
 msgid "Using time selection"
-msgstr ""
+msgstr "使用时间选择"
 
 #: simple_export_dialog.cc:177
 msgid "%1 (selection)"
-msgstr ""
+msgstr "%1（选择）"
 
 #: simple_export_dialog.cc:182
 msgid "Session start to session end"
-msgstr ""
+msgstr "工程开头到工程结尾"
 
 #: simple_export_dialog.cc:205
 msgid "%1 - %2"
-msgstr ""
+msgstr "%1 - %2"
 
 #: simple_export_dialog.cc:282
 msgid "Error: ADM BWF files timecode cannot be past 24h."
-msgstr ""
+msgstr "错误: ADM BWF 文件的时间码不能超过 24 小时。"
 
 #: simple_export_dialog.cc:301
 msgid ""
 "Error: The file to be exported contains an illegal timecode value near the "
 "midnight boundary. Try moving the export-range earlier on the product "
 "timeline."
-msgstr ""
+msgstr "错误: 要导出的文件在午夜边界附近包含非法时间码值。请尝试将导出范围在产品时间线上提前。"
 
 #: simple_export_dialog.cc:330
 msgid "_Abort"
-msgstr ""
+msgstr "_中止"
 
 #: simple_export_dialog.cc:357
 msgid ""
 "Export has been aborted due to an error!\n"
 "See the Log window for details."
-msgstr ""
+msgstr "导出因错误而中止！\n详见日志窗口。"
 
 #: simple_export_dialog.cc:391
 msgid "Running Post-Export Command for '%1'"
-msgstr ""
+msgstr "正在为 '%1' 运行导出后命令"
 
 #: slot_properties_box.cc:72
 msgid "Slot Properties:"
-msgstr ""
+msgstr "槽属性:"
 
 #: slot_properties_box.cc:102
 msgid "Color:"
-msgstr ""
+msgstr "颜色:"
 
 #: slot_properties_box.cc:148 slot_properties_box.cc:165 trigger_ui.cc:597
 msgid "Multi..."
-msgstr ""
+msgstr "多重..."
 
 #: slot_properties_box.cc:154 slot_properties_box.cc:171 trigger_ui.cc:604
 #: trigger_ui.cc:768
 msgid "Jump"
-msgstr ""
+msgstr "跳转"
 
 #: slot_properties_box.cc:184
 msgid "Legato"
-msgstr ""
+msgstr "连音"
 
 #: slot_properties_box.cc:187
 msgid "Isolate"
-msgstr ""
+msgstr "隔离"
 
 #: slot_properties_box.cc:248
 msgid "MIDI Patches"
-msgstr ""
+msgstr "MIDI 音色"
 
 #: slot_properties_box.cc:283
 msgid "Velocity Sense:"
-msgstr ""
+msgstr "力度响应:"
 
 #: slot_properties_box.cc:287
 msgid "Launch Style:"
-msgstr ""
+msgstr "启动样式:"
 
 #: slot_properties_box.cc:291
 msgid "Launch Quantize:"
-msgstr ""
+msgstr "启动量化:"
 
 #: slot_properties_box.cc:295
 msgid "Legato:"
-msgstr ""
+msgstr "连音:"
 
 #: slot_properties_box.cc:299
 msgid "Cue Isolate:"
-msgstr ""
+msgstr "Cue 隔离:"
 
 #: slot_properties_box.cc:327
 msgid "Follow Count:"
-msgstr ""
+msgstr "跟随次数:"
 
 #: slot_properties_box.cc:334
 msgid "Follow Length:"
-msgstr ""
+msgstr "跟随长度:"
 
 #: slot_properties_box.cc:353
 msgid "Clip Properties"
-msgstr ""
+msgstr "剪辑属性"
 
 #: slot_properties_box.cc:359
 msgid "Follow Options"
-msgstr ""
+msgstr "跟随选项"
 
 #: slot_properties_box.cc:365
 msgid "Launch Options"
-msgstr ""
+msgstr "启动选项"
 
 #: slot_properties_box.cc:378
 msgid "Double-click to rename this clip"
-msgstr ""
+msgstr "双击重命名此剪辑"
 
 #: slot_properties_box.cc:379
 msgid "Adjust audio gain (or MIDI velocity) for this slot"
-msgstr ""
+msgstr "调整此槽的音频增益（或 MIDI 力度）"
 
 #: slot_properties_box.cc:380
 msgid "Load a new file into this slot"
-msgstr ""
+msgstr "加载新文件到此槽"
 
 #: slot_properties_box.cc:381
 msgid "Pick a color for this clip"
-msgstr ""
+msgstr "为此剪辑选择颜色"
 
 #: slot_properties_box.cc:382
 msgid ""
 "View and edit the programs (patches) that this MIDI clip will send to a synth"
-msgstr ""
+msgstr "查看并编辑此 MIDI 剪辑将发送到合成器的音色（patches）"
 
 #: slot_properties_box.cc:383
 msgid "Allow this slot to send MIDI patches to a synth"
-msgstr ""
+msgstr "允许此槽向合成器发送 MIDI 音色"
 
 #: slot_properties_box.cc:385
 msgid ""
 "Number of times to repeat this clip's Follow Length before triggering the "
 "Follow-Action"
-msgstr ""
+msgstr "在触发跟随动作之前，重复此剪辑跟随长度的次数"
 
 #: slot_properties_box.cc:386
 msgid "Click to use the Follow Length instead of the Clip Length"
-msgstr ""
+msgstr "点击改用跟随长度而非剪辑长度"
 
 #: slot_properties_box.cc:387
 msgid "When enabled, the Follow Length is used instead of Clip Length"
-msgstr ""
+msgstr "启用后，使用跟随长度而非剪辑长度"
 
 #: slot_properties_box.cc:388
 msgid "MIDI Velocity Sensitivity for clip's volume"
-msgstr ""
+msgstr "剪辑音量的 MIDI 力度灵敏度"
 
 #: slot_properties_box.cc:389
 msgid "Probability for the Left vs Right Follow-Action to be activated"
-msgstr ""
+msgstr "左/右跟随动作被激活的概率"
 
 #: slot_properties_box.cc:390 slot_properties_box.cc:391
 msgid "Select an action that will occur when this clip ends"
-msgstr ""
+msgstr "选择此剪辑结束时发生的动作"
 
 #: slot_properties_box.cc:393
 msgid "Set the behavior of this clip's launch button"
-msgstr ""
+msgstr "设置此剪辑启动按钮的行为"
 
 #: slot_properties_box.cc:394
 msgid ""
 "Clip will wait until the timeline passes this boundary before it triggers"
-msgstr ""
+msgstr "剪辑将等待时间线经过此边界后才触发"
 
 #: slot_properties_box.cc:395
 msgid ""
 "If selected, this clip can 'take over' playback in the playback position of "
 "the prior clip"
-msgstr ""
+msgstr "如果选中，此剪辑可以在前一个剪辑的播放位置\"接管\"播放"
 
 #: slot_properties_box.cc:396
 msgid ""
 "If selected, this slot will not respond to Cue events (either starting or "
 "stopping)"
-msgstr ""
+msgstr "如果选中，此槽将不响应 Cue 事件（启动或停止）"
 
 #: slot_properties_box.cc:634
 msgid "Gain (dB):"
-msgstr ""
+msgstr "增益 (dB):"
 
 #: slot_properties_box.cc:636
 msgid "Velocity Adj:"
-msgstr ""
+msgstr "力度调整:"
 
 #: slot_properties_box.cc:716
 msgid "%1%% Left"
-msgstr ""
+msgstr "左 %1%%"
 
 #: slot_properties_box.cc:717
 msgid "%1%% Right"
-msgstr ""
+msgstr "右 %1%%"
 
 #: soundcloud_export_selector.cc:43
 msgid "User Email"
@@ -20683,11 +20682,11 @@ msgid ""
 "Engine I/O device has changed since you last opened this session.\n"
 "Please verify that the new device has enough ports, or you may lose some i/o "
 "connections."
-msgstr ""
+msgstr "自上次打开此工程以来，引擎 I/O 设备已更改。\n请确认新设备有足够的端口，否则可能丢失部分 I/O 连接。"
 
 #: startup_fsm.cc:784
 msgid "Extracting aaf failed"
-msgstr ""
+msgstr "提取 AAF 失败"
 
 #: startup_fsm.cc:943
 msgid "Pre-Release Warning"
@@ -20724,7 +20723,7 @@ msgid ""
 "Full information on all the above can be found on the support page at\n"
 "\n"
 "                http://ardour.org/support</span>\n"
-msgstr ""
+msgstr "<span size=\"x-large\" weight=\"bold\">欢迎使用 %1 %2 的非常不成熟的构建版本</span>\n\n<span size=\"large\">这仍是进行中的开发版本，许多已有的\n编辑功能可能已损坏。此外，Cue 页面的 MIDI 剪辑编辑\n功能正在快速演变，如果你看到此消息，说明该功能\n目前尚未完成。\n1) 请<b>不要</b>期望此软件稳定可靠地使用它，\n   尽管根据你的工作流程它可能足够稳定。\n2) 请等待新功能的详细说明。\n3) <b>请不要在 ardour.org 论坛报告问题</b>。\n4) <b>请不要在此时为此 alpha 开发版本提交错误报告</b>。\n   在初始开发结束之前没有错误分类流程，\n   为未完成的进行中工作报告问题基本没有意义。\n5) 请<b>务必</b>加入我们的 IRC 实时讨论 %1 %2。\n   你可以通过程序的 帮助 -> 聊天 菜单直接进入。\n6) 请<b>务必</b>在 IRC 讨论后为问题提交补丁。\n\n以上全部信息可在支持页面找到：\n\n                http://ardour.org/support</span>\n"
 
 #: step_entry.cc:70
 msgid ">beat"
@@ -21129,39 +21128,39 @@ msgstr "宽度"
 
 #: strip_export_dialog.cc:36
 msgid "Export Track/Bus State"
-msgstr ""
+msgstr "导出音轨/总线状态"
 
 #: strip_export_dialog.cc:45
 msgid "Complete Session"
-msgstr ""
+msgstr "完整工程"
 
 #: strip_export_dialog.cc:47
 msgid "Selected Tracks/Busses"
-msgstr ""
+msgstr "所选音轨/总线"
 
 #: strip_export_dialog.cc:51
 msgid "Local strip template (saved in session folder)"
-msgstr ""
+msgstr "本地通道条模板（保存在工程文件夹）"
 
 #: strip_export_dialog.cc:52
 msgid "Global strip template (available for all sessions)"
-msgstr ""
+msgstr "全局通道条模板（所有工程可用）"
 
 #: strip_export_dialog.cc:63
 msgid "What to export:"
-msgstr ""
+msgstr "导出内容:"
 
 #: strip_export_dialog.cc:64
 msgid "Export as:"
-msgstr ""
+msgstr "导出为:"
 
 #: strip_import_dialog.cc:49
 msgid "Import Track/Bus State"
-msgstr ""
+msgstr "导入音轨/总线状态"
 
 #: strip_import_dialog.cc:100 strip_import_dialog.cc:105
 msgid "%1 tracks"
-msgstr ""
+msgstr "%1 个音轨"
 
 #: strip_import_dialog.cc:207 template_dialog.cc:220
 msgid "Session Templates"
@@ -21169,68 +21168,68 @@ msgstr "会话模版"
 
 #: strip_import_dialog.cc:231
 msgid "Local Strip Templates"
-msgstr ""
+msgstr "本地通道条模板"
 
 #: strip_import_dialog.cc:255 template_dialog.cc:226
 msgid "Global Strip Templates"
-msgstr ""
+msgstr "全局通道条模板"
 
 #: strip_import_dialog.cc:379
 msgid "%1 Track"
 msgid_plural "%1 Tracks"
-msgstr[0] ""
+msgstr[0] "%1 个音轨"
 
 #: strip_import_dialog.cc:418
 msgid "Target Track/Bus"
-msgstr ""
+msgstr "目标音轨/总线"
 
 #: strip_import_dialog.cc:423
 msgid "Source Track/Bus"
-msgstr ""
+msgstr "源音轨/总线"
 
 #: strip_import_dialog.cc:472
 msgid "<i>New Track</i>"
-msgstr ""
+msgstr "<i>新音轨</i>"
 
 #: strip_import_dialog.cc:537 strip_import_dialog.cc:538
 msgid " -- New Track -- "
-msgstr ""
+msgstr " -- 新音轨 -- "
 
 #: strip_import_dialog.cc:537
 msgid "New Track"
-msgstr ""
+msgstr "新音轨"
 
 #: strip_import_dialog.cc:729
 msgid "Clear Mapping"
-msgstr ""
+msgstr "清除映射"
 
 #: strip_import_dialog.cc:730
 msgid "Import all as new tracks"
-msgstr ""
+msgstr "全部导入为新音轨"
 
 #: strip_import_dialog.cc:731
 msgid "Import visible as new tracks"
-msgstr ""
+msgstr "可见项导入为新音轨"
 
 #: strip_import_dialog.cc:732
 msgid "Reset - auto-map by ID"
-msgstr ""
+msgstr "重置 - 按 ID 自动映射"
 
 #: strip_import_dialog.cc:732
 msgid "Reset - auto-map by name"
-msgstr ""
+msgstr "重置 - 按名称自动映射"
 
 #: strip_import_dialog.cc:733
 msgid "Actions"
-msgstr ""
+msgstr "操作"
 
 #: strip_import_dialog.cc:735
 msgid "Show all local tracks"
-msgstr ""
+msgstr "显示所有本地音轨"
 
 #: strip_import_dialog.cc:796
 msgid "Importing Track State"
-msgstr ""
+msgstr "正在导入音轨状态"
 
 #: strip_silence_dialog.cc:49
 msgid "Strip Silence"
@@ -21250,7 +21249,7 @@ msgstr "淡化长度"
 
 #: template_dialog.cc:223
 msgid "Track/Bus Templates"
-msgstr ""
+msgstr "音轨/总线模板"
 
 #: template_dialog.cc:252
 msgid "Save Description"
@@ -21368,7 +21367,7 @@ msgstr "脉冲："
 
 #: tempo_dialog.cc:64 tempo_dialog.cc:86
 msgid "Tap Source:"
-msgstr ""
+msgstr "点速源:"
 
 #: tempo_dialog.cc:65 tempo_dialog.cc:87
 msgid "Tap tempo"
@@ -21387,7 +21386,7 @@ msgstr "整个全部"
 #: tempo_dialog.cc:117 tempo_dialog.cc:118 tempo_dialog.cc:653
 #: tempo_dialog.cc:654
 msgid "half"
-msgstr ""
+msgstr "一半"
 
 #: tempo_dialog.cc:119 tempo_dialog.cc:120 tempo_dialog.cc:655
 #: tempo_dialog.cc:656
@@ -21450,7 +21449,7 @@ msgstr "锁定类型："
 
 #: tempo_dialog.cc:366
 msgid "Manual Tap"
-msgstr ""
+msgstr "手动点速"
 
 #: tempo_dialog.cc:501
 msgid "incomprehensible pulse note type (%1)"
@@ -21478,15 +21477,15 @@ msgstr "每小节拍子数："
 
 #: tempo_dialog.cc:719
 msgid "Time Signature begins at bar:"
-msgstr ""
+msgstr "拍号从小节开始:"
 
 #: tempo_dialog.cc:844
 msgid "incomprehensible time signature denominator (%1)"
-msgstr ""
+msgstr "无法理解的拍号分母 (%1)"
 
 #: tempo_map_change.cc:39
 msgid "tempo map change"
-msgstr ""
+msgstr "速度图变化"
 
 #: time_axis_view.cc:156
 msgid "Track/Bus name (double click to edit)"
@@ -21546,11 +21545,11 @@ msgstr "替换"
 
 #: time_fx_dialog.cc:184
 msgid "Source BPM:"
-msgstr ""
+msgstr "源 BPM:"
 
 #: time_fx_dialog.cc:189
 msgid "Target BPM:"
-msgstr ""
+msgstr "目标 BPM:"
 
 #: time_fx_dialog.cc:211 time_fx_dialog.cc:215
 msgid "TimeFXButton"
@@ -21578,7 +21577,7 @@ msgstr "周期"
 
 #: track_record_axis.cc:354
 msgid "Inactive and record-armed tracks cannot be renamed"
-msgstr ""
+msgstr "非活动和录音使能的音轨无法重命名"
 
 #: transform_dialog.cc:37
 msgid "this note's"
@@ -21719,7 +21718,7 @@ msgstr ""
 msgid ""
 "29.97/\n"
 "30"
-msgstr ""
+msgstr "29.97/\n30"
 
 #: transport_masters_dialog.cc:94
 msgid ""
@@ -21753,7 +21752,7 @@ msgstr "新的播送主控尚未添加——检查错误日志以获取详细信
 
 #: transport_masters_dialog.cc:644
 msgid "%1 %2"
-msgstr ""
+msgstr "%1 %2"
 
 #: transport_masters_dialog.cc:715
 msgid "Add Transport Master"
@@ -21769,100 +21768,100 @@ msgstr "变调"
 
 #: trigger_clip_picker.cc:68
 msgid "Select clip folder"
-msgstr ""
+msgstr "选择剪辑文件夹"
 
 #: trigger_clip_picker.cc:140
 msgid "Audition selected clip"
-msgstr ""
+msgstr "试听所选剪辑"
 
 #: trigger_clip_picker.cc:141
 msgid "Stop the audition"
-msgstr ""
+msgstr "停止试听"
 
 #: trigger_clip_picker.cc:142
 msgid "Audition Volume"
-msgstr ""
+msgstr "试听音量"
 
 #: trigger_clip_picker.cc:143
 msgid "Open clip library folder"
-msgstr ""
+msgstr "打开剪辑库文件夹"
 
 #: trigger_clip_picker.cc:144
 msgid "Refresh clip list"
-msgstr ""
+msgstr "刷新剪辑列表"
 
 #: trigger_clip_picker.cc:145
 msgid "Select the Synth used for auditioning"
-msgstr ""
+msgstr "选择用于试听的合成器"
 
 #: trigger_clip_picker.cc:146
 msgid "Show the GUI for the Auditioner Synth"
-msgstr ""
+msgstr "显示试听合成器的界面"
 
 #: trigger_clip_picker.cc:147
 msgid "Click to select a clip folder and edit your available clip folders"
-msgstr ""
+msgstr "点击选择剪辑文件夹并编辑可用的剪辑文件夹"
 
 #: trigger_clip_picker.cc:187
 msgid "File Name"
-msgstr ""
+msgstr "文件名"
 
 #: trigger_clip_picker.cc:290
 msgid "Edit Sample Library Path"
-msgstr ""
+msgstr "编辑采样库路径"
 
 #: trigger_clip_picker.cc:335
 msgid "Other..."
-msgstr ""
+msgstr "其他..."
 
 #: trigger_clip_picker.cc:336
 msgid "Download..."
-msgstr ""
+msgstr "下载..."
 
 #: trigger_clip_picker.cc:376
 msgid "%1 Bundled Content"
-msgstr ""
+msgstr "%1 附带内容"
 
 #: trigger_clip_picker.cc:520
 msgid "%1 (%2 Tracks, only the first track will be used)"
-msgstr ""
+msgstr "%1（%2 个音轨，仅使用第一个音轨）"
 
 #: trigger_clip_picker.cc:523
 msgid "%1 notes on channel: %2%3 "
-msgstr ""
+msgstr "%1 个音符，通道: %2%3 "
 
 #: trigger_clip_picker.cc:526
 msgid ", with pgms"
-msgstr ""
+msgstr "，含音色"
 
 #: trigger_clip_picker.cc:1023
 msgid "Cannot get info from audio file %1 (%2)"
-msgstr ""
+msgstr "无法从音频文件 %1 获取信息 (%2)"
 
 #: trigger_clip_picker.cc:1100
 msgid "Audition Synth"
-msgstr ""
+msgstr "试听合成器"
 
 #: trigger_jump_dialog.cc:78
 msgid ""
 "Enabling multiple slots will result\n"
 "in an equal random probability of\n"
 "the selected slots being launched."
-msgstr ""
+msgstr "启用多个槽将使\n所选槽以相等的随机概率\n被启动。"
 
 #: trigger_jump_dialog.cc:107
 msgid "Jump Target for: %1"
-msgstr ""
+msgstr "%1 的跳转目标:"
 
 #: trigger_page.cc:118
 msgid ""
 "Drop a clip here\n"
 "to create a new Track"
-msgstr ""
+msgstr "将剪辑拖放到此处\n可创建新音轨"
 
 #: trigger_page.cc:440 trigger_page.cc:445
 msgid "Window|Cues"
-msgstr ""
+msgstr "Cue"
 
 #: trigger_page.cc:975
 msgid "Cue Page: Show Sidebar List"
@@ -21874,7 +21873,7 @@ msgstr "Cue 页：属性显示在底部"
 
 #: trigger_page.cc:981 trigger_page.cc:982
 msgid "Clear Selected Slot"
-msgstr ""
+msgstr "清除所选槽"
 
 #: trigger_page.cc:986
 msgid "Trigger Cue %1"
@@ -21882,157 +21881,157 @@ msgstr "触发 Cue %1"
 
 #: trigger_page.cc:994
 msgid "Trigger Slot %1/%2"
-msgstr ""
+msgstr "触发槽 %1/%2"
 
 #: trigger_page.cc:999 trigger_page.cc:1000
 msgid "Stop Cues %1"
-msgstr ""
+msgstr "停止 Cue %1"
 
 #: trigger_page.cc:1003
 msgid "Stop all cues now"
-msgstr ""
+msgstr "立即停止所有 Cue"
 
 #: trigger_page.cc:1004
 msgid "Stop all cues soon"
-msgstr ""
+msgstr "稍后停止所有 Cue"
 
 #: trigger_strip.cc:145
 msgid "Switch controls from cue launching to cue recording"
-msgstr ""
+msgstr "将控件从 Cue 启动切换为 Cue 录音"
 
 #: trigger_master.cc:129
 msgid ""
 "Click to stop all clips in this track\n"
 "Right-click to select properties for all clips in this track"
-msgstr ""
+msgstr "点击停止此音轨中的所有剪辑\n右键选择此音轨中所有剪辑的属性"
 
 #: trigger_master.cc:520
 msgid ""
 "Click to stop all clips\n"
 "Right-click to select properties for all clips in the grid"
-msgstr ""
+msgstr "点击停止所有剪辑\n右键选择网格中所有剪辑的属性"
 
 #: trigger_ui.cc:154
 msgid "Set Trigger Color"
-msgstr ""
+msgstr "设置触发颜色"
 
 #: trigger_ui.cc:183
 msgid "Select file to load into slot"
-msgstr ""
+msgstr "选择要加载到槽的文件"
 
 #: trigger_ui.cc:409
 msgid "Load..."
-msgstr ""
+msgstr "加载..."
 
 #: trigger_ui.cc:414
 msgid "MIDI Learn"
-msgstr ""
+msgstr "MIDI 学习"
 
 #: trigger_ui.cc:415
 msgid "MIDI un-Learn"
-msgstr ""
+msgstr "MIDI 取消学习"
 
 #: trigger_ui.cc:437
 msgid "operate controller now"
-msgstr ""
+msgstr "现在操作控制器"
 
 #: trigger_ui.cc:562
 msgid "Launch Style..."
-msgstr ""
+msgstr "启动样式..."
 
 #: trigger_ui.cc:563
 msgid "Quantization..."
-msgstr ""
+msgstr "量化..."
 
 #: trigger_ui.cc:565
 msgid "Cue Isolate"
-msgstr ""
+msgstr "Cue 隔离"
 
 #: trigger_ui.cc:701
 msgid "Trigger"
-msgstr ""
+msgstr "触发"
 
 #: trigger_ui.cc:703
 msgid "Retrigger"
-msgstr ""
+msgstr "重新触发"
 
 #: trigger_ui.cc:705
 msgid "Gate"
-msgstr ""
+msgstr "门限"
 
 #: trigger_ui.cc:707
 msgid "Toggle"
-msgstr ""
+msgstr "切换"
 
 #: trigger_ui.cc:709
 msgid "Repeat"
-msgstr ""
+msgstr "重复"
 
 #: trigger_ui.cc:730
 msgid "1/4"
-msgstr ""
+msgstr "1/4"
 
 #: trigger_ui.cc:732
 msgid "1/2"
-msgstr ""
+msgstr "1/2"
 
 #: trigger_ui.cc:736
 msgid "1/8"
-msgstr ""
+msgstr "1/8"
 
 #: trigger_ui.cc:738
 msgid "1/16"
-msgstr ""
+msgstr "1/16"
 
 #: trigger_ui.cc:740
 msgid "1/32"
-msgstr ""
+msgstr "1/32"
 
 #: trigger_ui.cc:742
 msgid "1/64"
-msgstr ""
+msgstr "1/64"
 
 #: trigger_ui.cc:757
 msgid "Again"
-msgstr ""
+msgstr "再次"
 
 #: trigger_ui.cc:776
 msgid "Jump to: %1"
-msgstr ""
+msgstr "跳转到: %1"
 
 #: trigger_ui.cc:780
 msgid "Jump: Multi"
-msgstr ""
+msgstr "跳转: 多重"
 
 #: trigger_ui.cc:792
 msgid "Crisp"
-msgstr ""
+msgstr "清晰"
 
 #: trigger_ui.cc:794
 msgid "Mixed"
-msgstr ""
+msgstr "混合"
 
 #: triggerbox_ui.cc:90
 msgid "Click to select Follow-Actions for this clip"
-msgstr ""
+msgstr "点击为此剪辑选择跟随动作"
 
 #: triggerbox_ui.cc:101
 msgid ""
 "Click to select this clip and edit its properties\n"
 "Right-Click for context menu"
-msgstr ""
+msgstr "点击选择此剪辑并编辑其属性\n右键打开上下文菜单"
 
 #: triggerbox_ui.cc:173
 msgid ""
 "Click to enable recording for the follow length\n"
 "%1-click to enable recording until stopped"
-msgstr ""
+msgstr "点击启用跟随长度的录音\n%1-点击启用录音直到停止"
 
 #: triggerbox_ui.cc:176
 msgid ""
 "Stop other clips on this track.\n"
 "Right-click to select Launch Options for this clip"
-msgstr ""
+msgstr "停止此音轨上的其他剪辑。\n右键为此剪辑选择启动选项"
 
 #: ui_config.cc:263 ui_config.cc:456
 msgid "Loading default ui configuration file %1"
@@ -22064,7 +22063,7 @@ msgstr "颜色文件 %1 载入不成功。"
 
 #: ui_config.cc:390
 msgid "no theme file was found; colors will be odd"
-msgstr ""
+msgstr "未找到主题文件；颜色可能异常"
 
 #: ui_config.cc:438 ui_config.cc:531
 msgid "Color file %1 not saved"
@@ -22092,11 +22091,11 @@ msgstr "尚未保存配置文件 %1"
 
 #: ui_config.cc:512 ui_config.cc:520
 msgid "Could not remove temporary ui-config file \"%1\" (%2)"
-msgstr ""
+msgstr "无法移除临时界面配置文件 \"%1\" (%2)"
 
 #: ui_config.cc:518
 msgid "could not rename temporary ui-config file %1 to %2 (%3)"
-msgstr ""
+msgstr "无法将临时界面配置文件 %1 重命名为 %2 (%3)"
 
 #: ui_config.cc:761
 msgid "Color %1 not found"
@@ -22114,7 +22113,7 @@ msgstr "加载用户界面配置文件 %1"
 msgid ""
 "The audio engine needs to be running for this operation. See Menu > Window > "
 "Audio/MIDI Setup"
-msgstr ""
+msgstr "此操作需要音频引擎正在运行。参见 菜单 > 窗口 > 音频/MIDI 设置"
 
 #: utils.cc:128
 msgid "Configure Hardware"
@@ -22142,15 +22141,15 @@ msgstr "载入命名为 %1 的图标时遇到异常"
 
 #: utils.cc:1033
 msgid "format_position: negative timecode position: %1"
-msgstr ""
+msgstr "format_position: 负时间码位置: %1"
 
 #: varispeed_dialog.cc:57
 msgid "Percentage:"
-msgstr ""
+msgstr "百分比:"
 
 #: vca_master_strip.cc:85 vca_time_axis.cc:60
 msgid "Solo assigned channels"
-msgstr ""
+msgstr "独奏已分配的通道"
 
 #: vca_master_strip.cc:89
 msgid "M"
@@ -22158,7 +22157,7 @@ msgstr "静"
 
 #: vca_master_strip.cc:90 vca_time_axis.cc:66
 msgid "Mute assigned channels"
-msgstr ""
+msgstr "静音已分配的通道"
 
 #: vca_master_strip.cc:94
 msgid "Hide this VCA strip"
@@ -22166,7 +22165,7 @@ msgstr "隐藏这个 VCA （电压控制放大器）片段"
 
 #: vca_master_strip.cc:124
 msgid "Click to show assigned channels only"
-msgstr ""
+msgstr "点击仅显示已分配的通道"
 
 #: vca_master_strip.cc:369
 msgid "P"
@@ -22244,7 +22243,7 @@ msgstr "发送当前声道的 MIDI 终止消息"
 
 #: virtual_keyboard_window.cc:439
 msgid "CC-%1: "
-msgstr ""
+msgstr "CC-%1: "
 
 #: virtual_keyboard_window.cc:525
 msgid ""
@@ -22318,31 +22317,31 @@ msgstr "D"
 
 #: vca_time_axis.cc:72
 msgid "Unassign all channels"
-msgstr ""
+msgstr "取消所有通道的分配"
 
 #: vca_time_axis.cc:335
 msgid ""
 "Are you sure you want to\n"
 "disassociate this VCA?"
-msgstr ""
+msgstr "确定要\n解除此 VCA 的关联吗？"
 
 #: vca_time_axis.cc:336
 msgid "Drop VCA Assignment"
-msgstr ""
+msgstr "解除 VCA 分配"
 
 #: vca_time_axis.cc:337
 msgid ""
 "Removing the VCA assignment will apply any VCA fader and mute automation to "
 "the currently assigned tracks and busses."
-msgstr ""
+msgstr "解除 VCA 分配会将任何 VCA 推子和静音自动化应用到当前已分配的音轨和总线。"
 
 #: vca_time_axis.cc:474
 msgid "Drop All Assigned Channels"
-msgstr ""
+msgstr "解除所有已分配的通道"
 
 #: video_timeline.cc:70
 msgid "Detecting video tools"
-msgstr ""
+msgstr "正在检测视频工具"
 
 #: video_timeline.cc:464
 msgid ""
@@ -22394,7 +22393,7 @@ msgstr "视频监控 'xjadeo' 无法启动。"
 
 #: video_timeline.cc:756
 msgid "Video-monitor 'xjadeo' version detection timed out."
-msgstr ""
+msgstr "视频监视器 'xjadeo' 版本检测超时。"
 
 #: video_timeline.cc:778
 msgid ""
@@ -22406,7 +22405,7 @@ msgstr ""
 
 #: video_timeline.cc:832
 msgid "Video-decoder 'harvid' version detection timed out."
-msgstr ""
+msgstr "视频解码器 'harvid' 版本检测超时。"
 
 #: video_monitor.cc:291
 msgid "Video Monitor: File Not Found."
@@ -22500,7 +22499,7 @@ msgstr "几何形状："
 
 #: transcode_video_dialog.cc:160
 msgid "??"
-msgstr ""
+msgstr "??"
 
 #: transcode_video_dialog.cc:181
 msgid "<b>Import Settings</b>"
@@ -22548,11 +22547,11 @@ msgstr "无法提取音频"
 
 #: transcode_video_dialog.cc:360 export_video_dialog.cc:436
 msgid "Video transcoding failed."
-msgstr ""
+msgstr "视频转码失败。"
 
 #: transcode_video_dialog.cc:400
 msgid "Extracting Audio"
-msgstr ""
+msgstr "正在提取音频"
 
 #: transcode_video_dialog.cc:403
 msgid "Audio Extraction Failed."
@@ -22560,7 +22559,7 @@ msgstr "音频提取失败。"
 
 #: transcode_video_dialog.cc:430
 msgid "Transcoding Video"
-msgstr ""
+msgstr "正在转码视频"
 
 #: transcode_video_dialog.cc:462
 msgid "Transcoding Failed."
@@ -22584,7 +22583,7 @@ msgstr "服务器文档根："
 
 #: video_server_dialog.cc:70
 msgid "Do not show this dialog again (reset in Preferences > Video)."
-msgstr ""
+msgstr "不再显示此对话框（可在 首选项 > 视频 中重置）。"
 
 #: video_server_dialog.cc:111
 msgid ""
@@ -22618,7 +22617,7 @@ msgid ""
 "%1 relies on an external video server for the videotimeline.\n"
 "The server configured in Preferences -> Video is not reachable.\n"
 "Do you want %1 to launch 'harvid' on this machine?"
-msgstr ""
+msgstr "%1 依赖外部视频服务器提供视频时间线。\n首选项 -> 视频 中配置的服务器不可达。\n要让 %1 在本机启动 'harvid' 吗？"
 
 #: video_server_dialog.cc:203
 msgid "Set Video Server Executable"
@@ -22658,15 +22657,15 @@ msgstr "视频："
 
 #: export_video_dialog.cc:79
 msgid "Normalize audio"
-msgstr ""
+msgstr "标准化音频"
 
 #: export_video_dialog.cc:80
 msgid "Mux only - copy video codec"
-msgstr ""
+msgstr "仅封装 - 复制视频编解码器"
 
 #: export_video_dialog.cc:81
 msgid "Include session metadata"
-msgstr ""
+msgstr "包含工程元数据"
 
 #: export_video_dialog.cc:96
 msgid ""
@@ -22676,7 +22675,7 @@ msgstr "找不到 ffmpeg 安装的文件。视频导出无法进行。更多的�
 
 #: export_video_dialog.cc:112
 msgid "Output (file extension defines format)"
-msgstr ""
+msgstr "输出（文件扩展名决定格式）"
 
 #: export_video_dialog.cc:130
 msgid "Audio:"
@@ -22688,23 +22687,23 @@ msgstr "主控总线"
 
 #: export_video_dialog.cc:142
 msgid "(default for codec)"
-msgstr ""
+msgstr "（编解码器默认）"
 
 #: export_video_dialog.cc:149
 msgid "Session Rate"
-msgstr ""
+msgstr "工程采样率"
 
 #: export_video_dialog.cc:153
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
 #: export_video_dialog.cc:169
 msgid "Audio Quality:"
-msgstr ""
+msgstr "音频质量:"
 
 #: export_video_dialog.cc:194
 msgid "<b>When enabled</b>, the audio is normalized to 0dBFS during export."
-msgstr ""
+msgstr "<b>启用后</b>，导出时音频将标准化到 0dBFS。"
 
 #: export_video_dialog.cc:195
 msgid ""
@@ -22714,25 +22713,25 @@ msgid ""
 "video. Adding black space at the start or end requires encoding.\n"
 "<b>When disabled</b>, the video is re-encoded, this may lead to quality "
 "loss, but this is the safer option and generally preferable."
-msgstr ""
+msgstr "<b>启用后</b>，视频不重新编码，而是复用原始视频编解码器。某些情况下这可能导致音视频同步问题。且仅当导出范围不超过视频长度时可用。在开头或结尾添加黑场需要编码。\n<b>禁用时</b>，视频将重新编码，可能导致画质损失，但这是更安全、通常更好的选项。"
 
 #: export_video_dialog.cc:196
 msgid ""
 "<b>When enabled</b>, information from Menu > Session > Metadata is included "
 "in the video file."
-msgstr ""
+msgstr "<b>启用后</b>，来自 菜单 > 工程 > 元数据 的信息将包含在视频文件中。"
 
 #: export_video_dialog.cc:197
 msgid ""
 "Select the sample rate of the audio track. Prefer 48kHz, which is the "
 "standard for video files."
-msgstr ""
+msgstr "选择音频音轨的采样率。建议 48kHz，这是视频文件的标准。"
 
 #: export_video_dialog.cc:198
 msgid ""
 "Select the bitrate of the audio track in kbit/sec. Higher values result in "
 "better quality, but also a larger file."
-msgstr ""
+msgstr "选择音频音轨的码率（kbit/秒）。值越高质量越好，但文件也越大。"
 
 #: export_video_dialog.cc:251
 msgid "from session start marker to session end marker"
@@ -22770,7 +22769,7 @@ msgstr "导出视频：无法查询视频文件长度，视频时间线长度代
 
 #: export_video_dialog.cc:574
 msgid "Export Video: The export-range does not include video."
-msgstr ""
+msgstr "导出视频: 导出范围不包含视频。"
 
 #: export_video_dialog.cc:582
 msgid ""
@@ -22778,7 +22777,7 @@ msgid ""
 "video has to be encoded. Copying the codec may fail or not produce the "
 "intended result.\n"
 "Continue anyway?"
-msgstr ""
+msgstr "导出范围长于视频文件。要添加黑帧必须对视频编码。复制编解码器可能失败或产生非预期结果。\n仍要继续吗？"
 
 #: export_video_dialog.cc:608
 msgid "Export Video: No Master Out Ports to Connect for Audio Export"
@@ -22804,11 +22803,11 @@ msgstr "保存已导出的视频文件"
 msgid ""
 "The file extension defines the format and codec.\n"
 "Prefer to use .mp4, .mov or .mkv. Otherwise encoding may fail."
-msgstr ""
+msgstr "文件扩展名决定格式和编解码器。\n建议使用 .mp4、.mov 或 .mkv，否则编码可能失败。"
 
 #: export_video_dialog.cc:815
 msgid "Input Video File"
-msgstr ""
+msgstr "输入视频文件"
 
 #~ msgid ""
 #~ "French:\n"

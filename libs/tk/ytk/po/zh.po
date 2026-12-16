@@ -242,7 +242,6 @@ msgid "Caps Lock is on"
 msgstr "大写锁已打开"
 
 #: gtkfilechooserbutton.c:64
-#, fuzzy
 msgid "Select a File"
 msgstr "选择文件"
 
@@ -288,18 +287,18 @@ msgstr ""
 
 #: gtkfilechooserdefault.c:1018
 msgid "You need to choose a valid filename."
-msgstr ""
+msgstr "需要选择一个有效的文件名。"
 
 #: gtkfilechooserdefault.c:1021
 #, c-format
 msgid "Cannot create a file under %s as it is not a folder"
-msgstr ""
+msgstr "无法在 %s 下创建文件，因为它不是文件夹"
 
 #: gtkfilechooserdefault.c:1033
 msgid ""
 "You may only select folders.  The item that you selected is not a folder; "
 "try using a different item."
-msgstr ""
+msgstr "只能选择文件夹。你选择的项目不是文件夹；请尝试选择其他项目。"
 
 #: gtkfilechooserdefault.c:1043
 msgid "Invalid file name"
@@ -415,10 +414,9 @@ msgstr "输入文件名"
 
 #: gtkfilechooserdefault.c:4762 gtkfilechooserdefault.c:4773
 msgid "Please select a folder below"
-msgstr ""
+msgstr "请在下方选择一个文件夹"
 
 #: gtkfilechooserdefault.c:4768
-#, fuzzy
 msgid "Please type a file name"
 msgstr "输入文件名"
 
@@ -3879,31 +3877,24 @@ msgstr "空"
 #~ msgid "The PNM/PBM/PGM/PPM image format family"
 #~ msgstr "PNM/PBM/PGM/PPM 图像格式族"
 
-#, fuzzy
 #~ msgid "Failed to read QTIF header"
 #~ msgstr "写入头失败\n"
 
-#, fuzzy
 #~ msgid "Failed to allocate %d bytes for file read buffer"
 #~ msgstr "分配 %u 字节的图像缓冲区失败"
 
-#, fuzzy
 #~ msgid "File error when reading QTIF atom: %s"
 #~ msgstr "读入 GIF 失败：%s"
 
-#, fuzzy
 #~ msgid "Failed to allocate QTIF context structure."
 #~ msgstr "无法为 TGA 上下文结构分配内存"
 
-#, fuzzy
 #~ msgid "Failed to create GdkPixbufLoader object."
 #~ msgstr "写入目录索引失败\n"
 
-#, fuzzy
 #~ msgid "Failed to find an image data atom."
 #~ msgstr "打开 TIFF 图像失败"
 
-#, fuzzy
 #~ msgid "The QTIF image format"
 #~ msgstr "TIFF 图像格式"
 
@@ -3937,7 +3928,6 @@ msgstr "空"
 #~ msgid "Cannot allocate new pixbuf"
 #~ msgstr "无法分配新像素缓冲"
 
-#, fuzzy
 #~ msgid "Image is corrupted or truncated"
 #~ msgstr "GIF 文件被截断或是不完整。"
 
@@ -4100,11 +4090,9 @@ msgstr "空"
 #~ msgid "(Empty)"
 #~ msgstr "(空)"
 
-#, fuzzy
 #~ msgid "<b>_Search:</b>"
 #~ msgstr "搜索(_S)："
 
-#, fuzzy
 #~ msgid "<b>Recently Used</b>"
 #~ msgstr "最近使用的"
 
