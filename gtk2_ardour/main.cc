@@ -326,6 +326,20 @@ int main (int argc, char *argv[])
 
 #if ENABLE_NLS
 
+	/* user-selected interface language (Preferences > Language) overrides
+	   any system-derived LANGUAGE setting.
+	*/
+	{
+		std::string const ui_lang = ARDOUR::user_ui_language ();
+		if (!ui_lang.empty ()) {
+			if (ui_lang == "C" || ui_lang == "en") {
+				Glib::unsetenv ("LANGUAGE");
+			} else {
+				Glib::setenv ("LANGUAGE", ui_lang, true);
+			}
+		}
+	}
+
 #ifndef NDEBUG
 	cerr << "bind txt domain [" << PACKAGE << "] to " << localedir << endl;
 #endif

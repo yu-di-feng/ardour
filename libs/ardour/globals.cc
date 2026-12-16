@@ -987,9 +987,44 @@ ARDOUR::translation_enable_path ()
 	return Glib::build_filename (user_config_directory (), ".translate");
 }
 
+/* explicit user-selected interface language (Preferences > Language).
+ * Returns an empty string when following the system default, "en"/"C"
+ * for English (no translation), or a locale code (e.g. "zh", "de").
+ */
+string
+ARDOUR::user_ui_language ()
+{
+	string path = Glib::build_filename (user_config_directory (), "ui-language");
+
+	FILE* f = fopen (path.c_str (), "r");
+	if (!f) {
+		return string ();
+	}
+
+	char buf[32];
+	size_t n = fread (buf, 1, sizeof (buf) - 1, f);
+	fclose (f);
+
+	string lang (buf, n);
+
+	/* trim whitespace */
+	size_t b = lang.find_first_not_of (" \t\r\n");
+	if (b == string::npos) {
+		return string ();
+	}
+	size_t e = lang.find_last_not_of (" \t\r\n");
+
+	return lang.substr (b, e - b + 1);
+}
+
 bool
 ARDOUR::translations_are_enabled ()
 {
+	string const lang = user_ui_language ();
+	if (!lang.empty ()) {
+		return !(lang == "C" || lang == "en");
+	}
+
 	int fd = g_open (ARDOUR::translation_enable_path ().c_str (), O_RDONLY, 0444);
 
 	if (fd < 0) {

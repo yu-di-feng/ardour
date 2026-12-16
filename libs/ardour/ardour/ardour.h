@@ -83,6 +83,7 @@ namespace ARDOUR {
 	LIBARDOUR_API std::string translation_enable_path ();
 	LIBARDOUR_API bool translations_are_enabled ();
 	LIBARDOUR_API bool set_translations_enabled (bool);
+	LIBARDOUR_API std::string user_ui_language ();
 
 	LIBARDOUR_API void setup_fpu ();
 	LIBARDOUR_API std::vector<SyncSource> get_available_sync_options();

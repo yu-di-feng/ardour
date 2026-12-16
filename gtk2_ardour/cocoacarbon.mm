@@ -40,6 +40,8 @@
 #include "ui_config.h"
 #include "opts.h"
 
+#include "ardour/ardour.h"
+
 #import <Cocoa/Cocoa.h>
 #include <CoreFoundation/CFLocale.h>
 #import <CoreFoundation/CFString.h>
@@ -99,13 +101,27 @@ set_language_preference ()
 	/* how to get language preferences with CoreFoundation
 	 */
 
+	/* explicit user preference (Preferences > Language) overrides the
+	   system-wide language list.
+	*/
+	string ui_lang = ARDOUR::user_ui_language ();
+
 	NSArray* languages = [[NSUserDefaults standardUserDefaults] objectForKey:@"AppleLanguages"];
 
 	/* push into LANGUAGE */
 
 	int count;
 
-	if (languages && ((count = [languages count]) > 0)) {
+	if (!ui_lang.empty ()) {
+		if (ui_lang == "C" || ui_lang == "en") {
+			/* explicit English: no translation */
+			unsetenv ("LANGUAGE");
+			cout << "User interface language preference: en (no translation)\n";
+		} else {
+			setenv ("LANGUAGE", ui_lang.c_str (), 1);
+			cout << "LANGUAGE set to " << getenv ("LANGUAGE") << " (user preference)\n";
+		}
+	} else if (languages && ((count = [languages count]) > 0)) {
 
 		cout << "User has " << [languages count] << " set in macOS preferences\n";
 

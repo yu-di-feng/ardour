@@ -39,6 +39,7 @@
 #include <ytkmm/stock.h>
 #include <ytkmm/scale.h>
 #include <ytkmm/treestore.h>
+#include <ytkmm/radiobutton.h>
 
 #include "gtkmm2ext/cell_renderer_button.h"
 #include "gtkmm2ext/keyboard.h"
@@ -57,6 +58,7 @@
 #include "ardour/clip_library.h"
 #include "ardour/control_protocol_manager.h"
 #include "ardour/dB.h"
+#include "ardour/filesystem_paths.h"
 #include "ardour/parameter_descriptor.h"
 #include "ardour/port_manager.h"
 #include "ardour/plugin_manager.h"
@@ -2492,6 +2494,102 @@ public:
 	}
 private:
 	Gtk::Label* _note_name;
+};
+
+/* *************** Interface language selection ******************************/
+
+static void
+write_ui_language (std::string const& lang)
+{
+	std::string const path = Glib::build_filename (ARDOUR::user_config_directory (), "ui-language");
+	if (lang.empty ()) {
+		::unlink (path.c_str ());
+	} else {
+		g_file_set_contents (path.c_str (), lang.c_str (), -1, NULL);
+	}
+}
+
+/** Language picker: explicit user choice of interface language.
+ *  Selection is written to the user config directory and takes
+ *  effect after restarting Ardour.
+ */
+class LanguageOption : public OptionEditorComponent
+{
+public:
+	LanguageOption ()
+	{
+		Gtk::RadioButton::Group group;
+		std::string const current = ARDOUR::user_ui_language ();
+
+		static const struct {
+			const char* code;
+			const char* label;
+		} entries[] = {
+			{ "",       N_("System Default") },
+			{ "en",     "English" },
+			{ "ca",     "Català" },
+			{ "cs",     "Čeština" },
+			{ "de",     "Deutsch" },
+			{ "el",     "Ελληνικά" },
+			{ "en_GB",  "English (UK)" },
+			{ "es",     "Español" },
+			{ "eu",     "Euskara" },
+			{ "fr",     "Français" },
+			{ "it",     "Italiano" },
+			{ "ja",     "日本語" },
+			{ "ko",     "한국어" },
+			{ "nn",     "Nynorsk" },
+			{ "pl",     "Polski" },
+			{ "pt",     "Português" },
+			{ "pt_PT",  "Português (PT)" },
+			{ "ru",     "Русский" },
+			{ "sv",     "Svenska" },
+			{ "zh",     "简体中文" },
+		};
+
+		for (size_t i = 0; i < sizeof (entries) / sizeof (entries[0]); ++i) {
+			Gtk::RadioButton* rb = manage (new Gtk::RadioButton (_(entries[i].label)));
+			rb->set_group (group);
+			if (current == entries[i].code) {
+				rb->set_active (true);
+			}
+			rb->signal_toggled ().connect (sigc::bind (sigc::mem_fun (*this, &LanguageOption::toggled), rb, std::string (entries[i].code)));
+			_box.pack_start (*rb, false, false, 2);
+		}
+
+		_hint.set_markup (string_compose ("<span size='small' style='italic'>%1</span>", _("Changes take effect after restarting Ardour.")));
+		_hint.set_alignment (0, 0.5);
+		_box.pack_start (_hint, false, false, 2);
+		_box.set_border_width (4);
+	}
+
+	void parameter_changed (std::string const &) {}
+	void set_state_from_config () {}
+
+	void add_to_page (OptionEditorPage* p)
+	{
+		add_widget_to_page (p, &_box);
+	}
+
+	Gtk::Widget& tip_widget() { return _box; }
+
+private:
+	void toggled (Gtk::RadioButton* rb, std::string code)
+	{
+		if (!rb->get_active ()) {
+			return;
+		}
+		/* only rewrite (and notify) when the choice actually changes */
+		if (code == _last_written) {
+			return;
+		}
+		_last_written = code;
+		write_ui_language (code);
+	}
+
+	Gtk::VBox    _box;
+	Gtk::Label   _hint;
+	std::string  _last_written;
 };
 
 /* *************** RCOptionEditor::RCOptionEditor ******************************/
@@ -5371,6 +5469,11 @@ These settings will only take effect after %1 is restarted.\n\
 	add_option (_("Triggering"),
 			new RcActionButton (_("Reset Clip Library Dir"),
 				sigc::mem_fun (*this, &RCOptionEditor::reset_clip_library_dir)));
+
+	/* Interface language */
+
+	add_option (_("Language"), new OptionEditorHeading (_("Interface Language")));
+	add_option (_("Language"), new LanguageOption ());
 
 	/* END OF SECTIONS/OPTIONS etc */
 

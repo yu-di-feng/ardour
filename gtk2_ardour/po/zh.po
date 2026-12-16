@@ -25395,3 +25395,19 @@ msgstr ""
 
 #~ msgid "from the video's start to the video's end"
 #~ msgstr "从视频起点到视频终点"
+
+#: rc_option_editor.cc
+msgid "Language"
+msgstr "语言"
+
+#: rc_option_editor.cc
+msgid "Interface Language"
+msgstr "界面语言"
+
+#: rc_option_editor.cc
+msgid "System Default"
+msgstr "系统默认"
+
+#: rc_option_editor.cc
+msgid "Changes take effect after restarting Ardour."
+msgstr "重启 Ardour 后生效。"
