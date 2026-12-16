@@ -26,6 +26,7 @@
 #include "gtkmm2ext/colors.h"
 #include "gtkmm2ext/menu_elems.h"
 #include "gtkmm2ext/rgb_macros.h"
+#include "gtkmm2ext/scroll_direction.h"
 #include "gtkmm2ext/utils.h"
 #include "gtkmm2ext/window_title.h"
 
@@ -524,15 +525,10 @@ RTAWindow::darea_scroll_event (GdkEventScroll* ev)
 	}
 
 	float delta = 0;
-	switch (ev->direction) {
-		case GDK_SCROLL_UP:
-			delta = 1;
-			break;
-		case GDK_SCROLL_DOWN:
-			delta = -1;
-			break;
-		default:
-			return true;
+	if (Gtkmm2ext::scroll_direction_is_physical_up (ev->direction)) {
+		delta = 1;
+	} else {
+		delta = -1;
 	}
 
 	using Gtkmm2ext::Keyboard;

@@ -17,6 +17,7 @@
  */
 
 #include "gtkmm2ext/keyboard.h"
+#include "gtkmm2ext/scroll_direction.h"
 #include "widgets/fader_widget.h"
 
 using namespace Gtk;
@@ -244,17 +245,10 @@ FaderWidget::on_scroll_event (GdkEventScroll* ev)
 		return false;
 	}
 
-	switch (ev->direction) {
-		case GDK_SCROLL_UP:
-		case GDK_SCROLL_RIGHT:
-			_adjustment.set_value (_adjustment.get_value() + increment);
-			break;
-		case GDK_SCROLL_DOWN:
-		case GDK_SCROLL_LEFT:
-			_adjustment.set_value (_adjustment.get_value() - increment);
-			break;
-		default:
-			return false;
+	if (Gtkmm2ext::scroll_direction_is_physical_up (ev->direction)) {
+		_adjustment.set_value (_adjustment.get_value() + increment);
+	} else {
+		_adjustment.set_value (_adjustment.get_value() - increment);
 	}
 
 	return true;

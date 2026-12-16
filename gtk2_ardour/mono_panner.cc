@@ -33,6 +33,7 @@
 #include "gtkmm2ext/gui_thread.h"
 #include "gtkmm2ext/gtk_ui.h"
 #include "gtkmm2ext/keyboard.h"
+#include "gtkmm2ext/scroll_direction.h"
 #include "gtkmm2ext/utils.h"
 #include "gtkmm2ext/persistent_tooltip.h"
 
@@ -392,18 +393,12 @@ MonoPanner::on_scroll_event (GdkEventScroll* ev)
 		step = one_degree * 5.0;
 	}
 
-	switch (ev->direction) {
-		case GDK_SCROLL_UP:
-		case GDK_SCROLL_LEFT:
-			pv -= step;
-			position_control->set_value (pv, Controllable::NoGroup);
-			break;
-		case GDK_SCROLL_DOWN:
-		case GDK_SCROLL_RIGHT:
-			pv += step;
-			position_control->set_value (pv, Controllable::NoGroup);
-			break;
+	if (Gtkmm2ext::scroll_direction_is_physical_up (ev->direction)) {
+		pv += step;
+	} else {
+		pv -= step;
 	}
+	position_control->set_value (pv, Controllable::NoGroup);
 
 	return true;
 }

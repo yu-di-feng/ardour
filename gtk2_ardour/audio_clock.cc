@@ -37,6 +37,7 @@
 
 #include "gtkmm2ext/utils.h"
 #include "gtkmm2ext/rgb_macros.h"
+#include "gtkmm2ext/scroll_direction.h"
 
 #include "widgets/tooltips.h"
 
@@ -1833,9 +1834,7 @@ AudioClock::on_scroll_event (GdkEventScroll *ev)
 	timepos_t step;
 	timecnt_t beat = timecnt_t (Temporal::Beats (1, 0));
 
-	switch (ev->direction) {
-
-	case GDK_SCROLL_UP:
+	if (Gtkmm2ext::scroll_direction_is_physical_up (ev->direction)) {
 		step = get_incremental_step (f, last_when());
 		if (!step.is_zero ()) {
 			if (Keyboard::modifier_state_equals (ev->state, Keyboard::PrimaryModifier)) {
@@ -1848,9 +1847,7 @@ AudioClock::on_scroll_event (GdkEventScroll *ev)
 			}
 			ValueChanged (); /* EMIT_SIGNAL */
 		}
-		break;
-
-	case GDK_SCROLL_DOWN:
+	} else {
 		step = get_incremental_step (f, last_when());
 		if (!step.is_zero ()) {
 			if (Keyboard::modifier_state_equals (ev->state, Keyboard::PrimaryModifier)) {
@@ -1868,11 +1865,6 @@ AudioClock::on_scroll_event (GdkEventScroll *ev)
 
 			ValueChanged (); /* EMIT_SIGNAL */
 		}
-		break;
-
-	default:
-		return false;
-		break;
 	}
 
 	return true;

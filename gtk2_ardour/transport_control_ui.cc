@@ -22,6 +22,7 @@
 #include "ardour/profile.h"
 #include "widgets/tooltips.h"
 #include "gtkmm2ext/gui_thread.h"
+#include "gtkmm2ext/scroll_direction.h"
 
 #include "actions.h"
 #include "ardour_ui.h"
@@ -324,16 +325,12 @@ TransportControlUI::click_button_scroll (GdkEventScroll* ev)
 	gain_t gain = Config->get_click_gain();
 	float gain_db = accurate_coefficient_to_dB (gain);
 
-	switch (ev->direction) {
-		case GDK_SCROLL_UP:
-		case GDK_SCROLL_LEFT:
-			gain_db += 1;
-			break;
-		case GDK_SCROLL_DOWN:
-		case GDK_SCROLL_RIGHT:
-			gain_db -= 1;
-			break;
+	if (Gtkmm2ext::scroll_direction_is_physical_up (ev->direction)) {
+		gain_db += 1;
+	} else {
+		gain_db -= 1;
 	}
+
 	gain_db = std::max (-60.f, gain_db);
 	gain = dB_to_coefficient (gain_db);
 	gain = std::min (gain, Config->get_max_gain());

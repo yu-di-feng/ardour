@@ -20,6 +20,7 @@
 #include "gtkmm2ext/gui_thread.h"
 #include "gtkmm2ext/utils.h"
 #include "gtkmm2ext/keyboard.h"
+#include "gtkmm2ext/scroll_direction.h"
 
 #include "widgets/ardour_spinner.h"
 
@@ -121,10 +122,11 @@ ArdourSpinner::on_scroll_event (GdkEventScroll* ev)
 	if (c) {
 		float val = c->get_interface();
 
-		if ( ev->direction == GDK_SCROLL_UP )
+		if (Gtkmm2ext::scroll_direction_is_physical_up (ev->direction)) {
 			val += 0.05 * scale;  //by default, we step in 1/20ths of the knob travel
-		else
+		} else {
 			val -= 0.05 * scale;
+		}
 
 		c->set_interface(val);
 	}

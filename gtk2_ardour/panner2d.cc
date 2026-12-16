@@ -29,6 +29,7 @@
 #include <ytkmm/menu.h>
 
 #include "gtkmm2ext/gtk_ui.h"
+#include "gtkmm2ext/scroll_direction.h"
 
 #include "pbd/error.h"
 #include "pbd/cartesian.h"
@@ -845,16 +846,10 @@ Panner2d::handle_motion (gint evx, gint evy, GdkModifierType state)
 bool
 Panner2d::on_scroll_event (GdkEventScroll* ev)
 {
-	switch (ev->direction) {
-	case GDK_SCROLL_UP:
-	case GDK_SCROLL_RIGHT:
-		panner_shell->panner()->set_position (panner_shell->pannable()->pan_azimuth_control->get_value() - 1.0/360.0);
-		break;
-
-	case GDK_SCROLL_DOWN:
-	case GDK_SCROLL_LEFT:
+	if (Gtkmm2ext::scroll_direction_is_physical_up (ev->direction)) {
 		panner_shell->panner()->set_position (panner_shell->pannable()->pan_azimuth_control->get_value() + 1.0/360.0);
-		break;
+	} else {
+		panner_shell->panner()->set_position (panner_shell->pannable()->pan_azimuth_control->get_value() - 1.0/360.0);
 	}
 	return true;
 }

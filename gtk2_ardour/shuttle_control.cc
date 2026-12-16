@@ -39,6 +39,7 @@
 #include "gtkmm2ext/gui_thread.h"
 #include "gtkmm2ext/keyboard.h"
 #include "gtkmm2ext/rgb_macros.h"
+#include "gtkmm2ext/scroll_direction.h"
 #include "gtkmm2ext/utils.h"
 
 #include "widgets/tooltips.h"
@@ -236,17 +237,12 @@ ShuttleControl::varispeed_button_scroll_event (GdkEventScroll* ev)
 		}
 	}
 
-	switch (ev->direction) {
-		case GDK_SCROLL_UP:
-		case GDK_SCROLL_RIGHT:
-			_vari_dialog.present ();
-			_vari_dialog.adj_semi (semi);
-			break;
-		case GDK_SCROLL_DOWN:
-		case GDK_SCROLL_LEFT:
-			_vari_dialog.present ();
-			_vari_dialog.adj_semi (-semi);
-			break;
+	if (Gtkmm2ext::scroll_direction_is_physical_up (ev->direction)) {
+		_vari_dialog.present ();
+		_vari_dialog.adj_semi (semi);
+	} else {
+		_vari_dialog.present ();
+		_vari_dialog.adj_semi (-semi);
 	}
 	return true;
 }

@@ -32,6 +32,7 @@
 #include "gtkmm2ext/gui_thread.h"
 #include "gtkmm2ext/gtk_ui.h"
 #include "gtkmm2ext/keyboard.h"
+#include "gtkmm2ext/scroll_direction.h"
 #include "gtkmm2ext/utils.h"
 #include "gtkmm2ext/persistent_tooltip.h"
 
@@ -509,21 +510,15 @@ StereoPanner::on_scroll_event (GdkEventScroll* ev)
 	}
 
 	switch (ev->direction) {
-	case GDK_SCROLL_LEFT:
-		wv += step;
-		width_control->set_value (wv, Controllable::NoGroup);
-		break;
 	case GDK_SCROLL_UP:
-		pv -= step;
-		position_control->set_value (pv, Controllable::NoGroup);
-		break;
-	case GDK_SCROLL_RIGHT:
-		wv -= step;
-		width_control->set_value (wv, Controllable::NoGroup);
-		break;
 	case GDK_SCROLL_DOWN:
-		pv += step;
+		pv += Gtkmm2ext::scroll_direction_is_physical_up (ev->direction) ? step : -step;
 		position_control->set_value (pv, Controllable::NoGroup);
+		break;
+	case GDK_SCROLL_LEFT:
+	case GDK_SCROLL_RIGHT:
+		wv += Gtkmm2ext::scroll_direction_is_physical_up (ev->direction) ? step : -step;
+		width_control->set_value (wv, Controllable::NoGroup);
 		break;
 	}
 

@@ -26,6 +26,7 @@
 
 #include "gtkmm2ext/keyboard.h"
 #include "gtkmm2ext/menu_elems.h"
+#include "gtkmm2ext/scroll_direction.h"
 #include "gtkmm2ext/utils.h"
 
 #include "midi++/midnam_patch.h"
@@ -214,10 +215,10 @@ PatchChange::event_handler (GdkEvent* ev)
 			break;
 
 		case GDK_SCROLL:
-			if (ev->scroll.direction == GDK_SCROLL_UP) {
+			if (Gtkmm2ext::scroll_direction_is_physical_up (ev->scroll.direction)) {
 				_region.step_patch (*this, Keyboard::modifier_state_contains (ev->scroll.state, Keyboard::TertiaryModifier), 1);
 				return true;
-			} else if (ev->scroll.direction == GDK_SCROLL_DOWN) {
+			} else if (ev->scroll.direction == GDK_SCROLL_DOWN || ev->scroll.direction == GDK_SCROLL_UP) {
 				_region.step_patch (*this, Keyboard::modifier_state_contains (ev->scroll.state, Keyboard::TertiaryModifier), -1);
 				return true;
 			}

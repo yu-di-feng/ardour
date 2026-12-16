@@ -38,34 +38,7 @@
 
 #include "pbd/i18n.h"
 
-#ifdef __APPLE__
-#include <CoreFoundation/CoreFoundation.h>
-
-/* macOS "natural scrolling" inverts the physical wheel direction; detect
- * the system setting (default: on) so that physical wheel up increases
- * the parameter. */
-static bool
-wheel_direction_inverted ()
-{
-	static int cached = -1;
-	if (cached == -1) {
-		CFPropertyListRef v = CFPreferencesCopyAppValue (CFSTR ("com.apple.swipescrolldirs"), kCFPreferencesAnyApplication);
-		if (!v) {
-			cached = 1;
-		} else {
-			if (CFGetTypeID (v) == CFBooleanGetTypeID ()) {
-				cached = CFBooleanGetValue ((CFBooleanRef)v) ? 1 : 0;
-			} else {
-				int n = 0;
-				CFNumberGetValue ((CFNumberRef)v, kCFNumberIntType, &n);
-				cached = n ? 1 : 0;
-			}
-			CFRelease (v);
-		}
-	}
-	return cached == 1;
-}
-#endif
+#include "gtkmm2ext/scroll_direction.h"
 
 using namespace Gtkmm2ext;
 using namespace ArdourWidgets;
@@ -139,33 +112,9 @@ ArdourCtrlBase::on_scroll_event (GdkEventScroll* ev)
 
 	std::shared_ptr<PBD::Controllable> c = binding_proxy.get_controllable();
 	if (c) {
-		bool increase;
-#ifdef __APPLE__
-		/* map to the PHYSICAL wheel direction; with natural scrolling the
-		 * system delivers DOWN/LEFT for physical wheel up */
-		const bool inv = wheel_direction_inverted ();
-		switch (ev->direction) {
-			case GDK_SCROLL_UP:
-				increase = !inv;
-				break;
-			case GDK_SCROLL_DOWN:
-			case GDK_SCROLL_LEFT:
-				increase = inv;
-				break;
-			case GDK_SCROLL_RIGHT:
-				increase = !inv;
-				break;
-			default:
-				increase = false;
-				break;
-		}
-#else
-		increase = (ev->direction == GDK_SCROLL_UP);
-#endif
-
 		float val = c->get_interface (true);
 
-		if (increase) {
+		if (scroll_direction_is_physical_up (ev->direction)) {
 			val += scale;
 		} else {
 			val -= scale;
