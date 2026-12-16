@@ -1606,45 +1606,6 @@ gtk_main_do_event (GdkEvent *event)
       break;
 
     case GDK_SCROLL:
-      {
-	/* Retarget the scroll event to the deepest child window under the
-	 * pointer so that widgets such as knobs can handle mouse wheel
-	 * events (the quartz backend reports scroll events against the
-	 * toplevel window, so without this children never see them). */
-	GdkDisplay *gdk_display;
-	GdkWindow *grab_win = NULL;
-	gboolean owner_events = FALSE;
-
-	if (event->any.window)
-	  {
-	    gdk_display = gdk_window_get_display (event->any.window);
-	    if (!gdk_pointer_grab_info_libgtk_only (gdk_display, &grab_win, &owner_events))
-	      {
-		GdkWindow *child = NULL;
-		GtkWidget *child_widget = NULL;
-		gint px, py;
-
-		child = gdk_window_get_pointer (event->any.window, &px, &py, NULL);
-		if (child && child != event->any.window)
-		  gdk_window_get_user_data (child, (gpointer*) &child_widget);
-
-		if (child_widget && GTK_IS_WIDGET (child_widget) &&
-		    child_widget != grab_widget)
-		  {
-		    rewrite_events_translate (event->any.window, child,
-					      &event->scroll.x, &event->scroll.y);
-		    g_object_ref (child);
-		    g_object_unref (event->any.window);
-		    event->any.window = child;
-		    grab_widget = child_widget;
-		  }
-	      }
-	  }
-
-	gtk_propagate_event (grab_widget, event);
-      }
-      break;
-
     case GDK_BUTTON_PRESS:
     case GDK_2BUTTON_PRESS:
     case GDK_3BUTTON_PRESS:

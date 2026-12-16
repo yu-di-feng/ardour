@@ -137,11 +137,39 @@ Editor::track_canvas_scroll (GdkEventScroll* ev)
 		break;
 
 	case GDK_SCROLL_LEFT:
+		if (Keyboard::modifier_state_equals (ev->state, Keyboard::ScrollZoomVerticalModifier)) {
+			/* macOS delivers Shift+wheel as horizontal scroll events;
+			 * use it to step track height (up = taller) */
+			if (!current_stepping_trackview) {
+				step_timeout = Glib::signal_timeout().connect (sigc::mem_fun(*this, &Editor::track_height_step_timeout), 500);
+				std::pair<TimeAxisView*, int> const p = trackview_by_y_position (event_coords.y, false);
+				current_stepping_trackview = p.first;
+				if (!current_stepping_trackview) {
+					return false;
+				}
+			}
+			last_track_height_step_timestamp = get_microseconds();
+			current_stepping_trackview->step_height (false);
+			return true;
+		}
 		scroll_left_step ();
 		return true;
 		break;
 
 	case GDK_SCROLL_RIGHT:
+		if (Keyboard::modifier_state_equals (ev->state, Keyboard::ScrollZoomVerticalModifier)) {
+			if (!current_stepping_trackview) {
+				step_timeout = Glib::signal_timeout().connect (sigc::mem_fun(*this, &Editor::track_height_step_timeout), 500);
+				std::pair<TimeAxisView*, int> const p = trackview_by_y_position (event_coords.y, false);
+				current_stepping_trackview = p.first;
+				if (!current_stepping_trackview) {
+					return false;
+				}
+			}
+			last_track_height_step_timestamp = get_microseconds();
+			current_stepping_trackview->step_height (true);
+			return true;
+		}
 		scroll_right_step ();
 		return true;
 		break;
