@@ -31,6 +31,7 @@
 #include <cctype>
 
 #include <ytkmm/ytkmm.h>
+#include <ztk/atk.h>
 
 #include "pbd/error.h"
 #include "pbd/touchable.h"
@@ -370,6 +371,26 @@ UI::touch_display (Touchable *display)
 	send_request (req);
 }
 
+static std::string
+strip_pango_markup (const char* s)
+{
+	std::string plain;
+	if (!s) {
+		return plain;
+	}
+	bool in_tag = false;
+	for (const char* p = s; *p; ++p) {
+		if (*p == '<') {
+			in_tag = true;
+		} else if (*p == '>') {
+			in_tag = false;
+		} else if (!in_tag) {
+			plain += *p;
+		}
+	}
+	return plain;
+}
+
 void
 UI::set_tip (Widget &w, const gchar *tip)
 {
@@ -519,6 +540,19 @@ UI::do_request (UIRequest* req)
 				((old == NULL) != (req->msg == NULL || req->msg[0] == '\0'))
 			 ) {
 			gtk_widget_set_tooltip_markup (req->widget->gobj(), req->msg);
+
+			/* keep the ATK name/description in sync with the tooltip so
+			   that screen readers can announce widgets (in particular
+			   icon-only buttons) */
+			AtkObject* ao = gtk_widget_get_accessible (req->widget->gobj());
+			if (ao) {
+				std::string const plain = strip_pango_markup (req->msg);
+				atk_object_set_description (ao, plain.c_str());
+				gchar const* an = atk_object_get_name (ao);
+				if ((!an || !*an) && !plain.empty()) {
+					atk_object_set_name (ao, plain.c_str());
+				}
+			}
 		}
 		g_free (old);
 

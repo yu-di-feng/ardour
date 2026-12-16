@@ -23,6 +23,7 @@
 
 #include <pangomm/layout.h>
 #include <ytkmm/toggleaction.h>
+#include <ztk/atk.h>
 
 #include "pbd/compose.h"
 #include "pbd/controllable.h"
@@ -52,6 +53,23 @@ using namespace ArdourWidgets;
 using std::max;
 using std::min;
 using namespace std;
+
+/* expose a label to assistive technologies without overwriting an
+ * existing accessible name (e.g. one derived from a tooltip) */
+static void
+set_accessible_name_if_empty (GtkWidget* w, const std::string& name)
+{
+	if (name.empty()) {
+		return;
+	}
+	AtkObject* ao = gtk_widget_get_accessible (w);
+	if (ao) {
+		gchar const* an = atk_object_get_name (ao);
+		if (!an || !*an) {
+			atk_object_set_name (ao, name.c_str());
+		}
+	}
+}
 
 ArdourButton::Element ArdourButton::default_elements = ArdourButton::Element (ArdourButton::Edge|ArdourButton::Body|ArdourButton::Text);
 ArdourButton::Element ArdourButton::led_default_elements = ArdourButton::Element (ArdourButton::default_elements|ArdourButton::Indicator);
@@ -237,6 +255,7 @@ ArdourButton::set_text (const std::string& str, bool markup)
 		return;
 	}
 
+	const std::string old_text = _text;
 	_text = str;
 	_markup = markup;
 	if (!get_realized()) {
@@ -252,6 +271,14 @@ ArdourButton::set_text (const std::string& str, bool markup)
 		} else {
 			_layout->get_pixel_size (_text_width, _text_height);
 			CairoWidget::set_dirty ();
+		}
+		/* keep the ATK name in sync when it was derived from the text */
+		AtkObject* ao = gtk_widget_get_accessible (GTK_WIDGET (gobj()));
+		if (ao) {
+			gchar const* an = atk_object_get_name (ao);
+			if (an && old_text == an) {
+				atk_object_set_name (ao, _text.c_str());
+			}
 		}
 	}
 }
@@ -776,6 +803,8 @@ ArdourButton::on_realize()
 			queue_resize ();
 		}
 	}
+	/* use the visible text as ATK name for screen readers */
+	set_accessible_name_if_empty (GTK_WIDGET (gobj()), _text);
 }
 
 void
