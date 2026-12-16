@@ -2526,6 +2526,7 @@ public:
 			const char* label;
 		} entries[] = {
 			{ "",       N_("System Default") },
+			{ "zh",     "简体中文" },
 			{ "en",     "English" },
 			{ "ca",     "Català" },
 			{ "cs",     "Čeština" },
@@ -2544,7 +2545,6 @@ public:
 			{ "pt_PT",  "Português (PT)" },
 			{ "ru",     "Русский" },
 			{ "sv",     "Svenska" },
-			{ "zh",     "简体中文" },
 		};
 
 		for (size_t i = 0; i < sizeof (entries) / sizeof (entries[0]); ++i) {
@@ -2728,6 +2728,11 @@ RCOptionEditor::RCOptionEditor ()
 	add_option (_("General"), bo);
 
 #endif
+
+	/* INTERFACE LANGUAGE *******************************************************/
+
+	add_option (_("Language"), new OptionEditorHeading (_("Interface Language")));
+	add_option (_("Language"), new LanguageOption ());
 
 	/* APPEARANCE ***************************************************************/
 
@@ -5469,11 +5474,6 @@ These settings will only take effect after %1 is restarted.\n\
 	add_option (_("Triggering"),
 			new RcActionButton (_("Reset Clip Library Dir"),
 				sigc::mem_fun (*this, &RCOptionEditor::reset_clip_library_dir)));
-
-	/* Interface language */
-
-	add_option (_("Language"), new OptionEditorHeading (_("Interface Language")));
-	add_option (_("Language"), new LanguageOption ());
 
 	/* END OF SECTIONS/OPTIONS etc */
 
