@@ -12993,7 +12993,7 @@ msgstr "<small><i>以后可以在“首选项”中更改 &gt; 外观。</i></sm
 #: new_user_wizard.cc:153 new_user_wizard.cc:157 rc_option_editor.cc:1121
 #: rc_option_editor.cc:3444
 msgid "100%"
-msgstr ""
+msgstr "100%"
 
 #: new_user_wizard.cc:154
 msgid "150%"
@@ -13001,7 +13001,7 @@ msgstr ""
 
 #: new_user_wizard.cc:155 rc_option_editor.cc:1122
 msgid "200%"
-msgstr ""
+msgstr "200%"
 
 #: new_user_wizard.cc:156
 msgid "250%"
@@ -15323,7 +15323,7 @@ msgstr ""
 
 #: rc_option_editor.cc:1179
 msgid "Waveform Clip Level (dBFS)"
-msgstr ""
+msgstr "波形削波电平（dBFS）"
 
 #: rc_option_editor.cc:1211
 msgid "Playback (seconds of buffering)"
@@ -15621,7 +15621,7 @@ msgstr "主题"
 
 #: rc_option_editor.cc:2672
 msgid "Color faders with track/bus colors"
-msgstr ""
+msgstr "推子使用音轨/总线颜色"
 
 #: rc_option_editor.cc:2679
 msgid "Draw \"flat\" buttons"
@@ -15657,7 +15657,7 @@ msgstr "如果鼠标悬停在一个控件上面时显示工具提示"
 
 #: rc_option_editor.cc:2737
 msgid "Render + hints on page background (requires restart)"
-msgstr ""
+msgstr "在页面背景上渲染并提示（需重启）"
 
 #: rc_option_editor.cc:2744
 msgid "Update clocks at TC Frame rate"
@@ -15683,33 +15683,33 @@ msgstr "闪亮警报指示器"
 
 #: rc_option_editor.cc:2772
 msgid "Avoid strobing/blinking/flashing elements"
-msgstr ""
+msgstr "避免频闪/闪烁/闪光元素"
 
 #: rc_option_editor.cc:2777
 msgid ""
 "If enabled, disables meters in editor &amp; mixer, running clock updates and "
 "most blinking."
-msgstr ""
+msgstr "启用后将禁用编辑器和混音器中的电平表、时钟刷新以及大部分闪烁效果。"
 
 #: rc_option_editor.cc:2782
 msgid "Default location of new windows"
-msgstr ""
+msgstr "新窗口的默认位置"
 
 #: rc_option_editor.cc:2786
 msgid "Center of screen"
-msgstr ""
+msgstr "屏幕中央"
 
 #: rc_option_editor.cc:2787
 msgid "Mouse position"
-msgstr ""
+msgstr "鼠标位置"
 
 #: rc_option_editor.cc:2788
 msgid "Center of screen, really"
-msgstr ""
+msgstr "屏幕正中央"
 
 #: rc_option_editor.cc:2789
 msgid "Center of parent window"
-msgstr ""
+msgstr "父窗口中央"
 
 #: rc_option_editor.cc:2792 rc_option_editor.cc:2805
 msgid "Appearance/Recorder"
@@ -15721,11 +15721,11 @@ msgstr "输入仪表布局"
 
 #: rc_option_editor.cc:2802
 msgid "Horizontal"
-msgstr ""
+msgstr "水平"
 
 #: rc_option_editor.cc:2803
 msgid "Vertical"
-msgstr ""
+msgstr "垂直"
 
 #: rc_option_editor.cc:2808 rc_option_editor.cc:2809 rc_option_editor.cc:2817
 #: rc_option_editor.cc:2825 rc_option_editor.cc:2833 rc_option_editor.cc:2841
@@ -15747,7 +15747,7 @@ msgstr "区域颜色跟随音轨颜色"
 
 #: rc_option_editor.cc:2828
 msgid "Use track colors in the vertical summary"
-msgstr ""
+msgstr "在垂直总览中使用音轨颜色"
 
 #: rc_option_editor.cc:2836
 msgid "Show Region Names"
@@ -15805,7 +15805,7 @@ msgstr "限制音轨头部节拍到立体声"
 
 #: rc_option_editor.cc:2916
 msgid "MIDI Editing"
-msgstr ""
+msgstr "MIDI 编辑"
 
 #: rc_option_editor.cc:2921
 msgid "Display first MIDI bank/program as 0"
@@ -15818,29 +15818,29 @@ msgstr ""
 
 #: rc_option_editor.cc:2936
 msgid "Display note names in MIDI track headers"
-msgstr ""
+msgstr "在 MIDI 音轨头中显示音符名称"
 
 #: rc_option_editor.cc:2940
 msgid "Always"
-msgstr ""
+msgstr "总是"
 
 #: rc_option_editor.cc:2941
 msgid "When Available"
-msgstr ""
+msgstr "可用时"
 
 #: rc_option_editor.cc:2942
 msgid "Never"
-msgstr ""
+msgstr "从不"
 
 #: rc_option_editor.cc:2948 rc_option_editor.cc:2951 rc_option_editor.cc:2960
 #: rc_option_editor.cc:2968 rc_option_editor.cc:2976 rc_option_editor.cc:2988
 #: rc_option_editor.cc:3000 rc_option_editor.cc:3001 rc_option_editor.cc:3003
 msgid "Appearance/Waveform"
-msgstr ""
+msgstr "外观/波形"
 
 #: rc_option_editor.cc:2948
 msgid "Editor Waveforms"
-msgstr ""
+msgstr "编辑器波形"
 
 #: rc_option_editor.cc:2954
 msgid "Show waveforms in regions"
@@ -15880,15 +15880,15 @@ msgstr "已矫正的"
 
 #: rc_option_editor.cc:3006
 msgid "Apply region gain envelope to waveforms"
-msgstr ""
+msgstr "将区域增益包络应用到波形"
 
 #: rc_option_editor.cc:3021
 msgid "Trigger Grid"
-msgstr ""
+msgstr "触发网格"
 
 #: rc_option_editor.cc:3022
 msgid "Trigger Masters"
-msgstr ""
+msgstr "触发主控"
 
 #: rc_option_editor.cc:3025 rc_option_editor.cc:3034 rc_option_editor.cc:3038
 #: rc_option_editor.cc:3058 rc_option_editor.cc:3060
@@ -15932,11 +15932,11 @@ msgstr "128 个参数"
 #: rc_option_editor.cc:3106 rc_option_editor.cc:3114 rc_option_editor.cc:3122
 #: rc_option_editor.cc:3130 rc_option_editor.cc:3137
 msgid "Appearance/Application Bar"
-msgstr ""
+msgstr "外观/应用程序栏"
 
 #: rc_option_editor.cc:3062
 msgid "Main Application Toolbar Items"
-msgstr ""
+msgstr "主应用程序工具栏项目"
 
 #: rc_option_editor.cc:3067
 msgid "Display Record/Punch Options"
@@ -15944,7 +15944,7 @@ msgstr "显示录制/切换选项"
 
 #: rc_option_editor.cc:3075
 msgid "Display Plugin Delay Compensation Control and Info"
-msgstr ""
+msgstr "显示插件延迟补偿控制和信息"
 
 #: rc_option_editor.cc:3084
 msgid "Display Secondary Clock"
@@ -15952,7 +15952,7 @@ msgstr "显示第二计时器"
 
 #: rc_option_editor.cc:3093
 msgid "Display Cue Rec/Play Controls"
-msgstr ""
+msgstr "显示 Cue 录制/播放控制"
 
 #: rc_option_editor.cc:3101
 msgid "Display Selection Clock"
@@ -15984,11 +15984,11 @@ msgstr "用户界面大小和缩放"
 
 #: rc_option_editor.cc:3148
 msgid "Drag Deadzone"
-msgstr ""
+msgstr "拖动死区"
 
 #: rc_option_editor.cc:3156
 msgid "Huge"
-msgstr ""
+msgstr "特大"
 
 #: rc_option_editor.cc:3159
 msgid ""
@@ -16009,7 +16009,7 @@ msgstr "颜色"
 
 #: rc_option_editor.cc:3169
 msgid "Use color-palette to assign color for new Tracks"
-msgstr ""
+msgstr "使用调色板为新音轨分配颜色"
 
 #: rc_option_editor.cc:3174
 msgid ""
@@ -16021,7 +16021,7 @@ msgstr ""
 
 #: rc_option_editor.cc:3181
 msgid "Use color-palette to assign color for new Busses"
-msgstr ""
+msgstr "使用调色板为新总线分配颜色"
 
 #: rc_option_editor.cc:3186
 msgid ""
@@ -16033,7 +16033,7 @@ msgstr ""
 
 #: rc_option_editor.cc:3194
 msgid "Use color-palette to assign color for new VCA"
-msgstr ""
+msgstr "使用调色板为新 VCA 分配颜色"
 
 #: rc_option_editor.cc:3199
 msgid ""
@@ -16084,7 +16084,7 @@ msgstr "如果您很难在隐藏的编辑器和混音器窗口之间切换，请
 
 #: rc_option_editor.cc:3231
 msgid "Show/Hide splash screen instead of setting z-axis stack order"
-msgstr ""
+msgstr "显示/隐藏启动画面，而不是设置 Z 轴堆叠顺序"
 
 #: rc_option_editor.cc:3240
 msgid "All floating windows are dialogs"
@@ -16121,13 +16121,13 @@ msgstr "分离监控中的部分时，让它作为“工具”窗口保留在前
 
 #: rc_option_editor.cc:3274
 msgid "Allow resizing of the engine dialogs"
-msgstr ""
+msgstr "允许调整音频引擎对话框的大小"
 
 #: rc_option_editor.cc:3279
 msgid ""
 "On some XWayland systems the engine-dialog is blank when shown a second time "
 "(from the main menu). Allowing to resize the window works around this oddity."
-msgstr ""
+msgstr "在某些 XWayland 系统上，音频引擎对话框第二次显示（从主菜单）时是空白的。允许调整窗口大小可以规避此问题。"
 
 #: rc_option_editor.cc:3283
 msgid "Graphics Acceleration"
@@ -16135,35 +16135,35 @@ msgstr "图形加速"
 
 #: rc_option_editor.cc:3288
 msgid "Use macOS to determine GUI redraw areas"
-msgstr ""
+msgstr "使用 macOS 决定界面重绘区域"
 
 #: rc_option_editor.cc:3293
 msgid ""
 "When enabled, macOS is in charge of what areas of the GUI are redrawn.\n"
 "When disabled, %1 manages this by itself"
-msgstr ""
+msgstr "启用后，由 macOS 决定界面的重绘区域。\n禁用后，由 %1 自行管理"
 
 #: rc_option_editor.cc:3300
 msgid "Group rendering of canvas (requires restart)"
-msgstr ""
+msgstr "分组渲染画布（需重启）"
 
 #: rc_option_editor.cc:3307
 msgid ""
 "Redirect canvas image compositing to an intermediate surface. This can "
 "improve rendering performance at the expense of Retina resoultion.\n"
 "This requires restarting %1 before having an effect"
-msgstr ""
+msgstr "将画布图像合成重定向到中间表面。这可以提高渲染性能，但会牺牲 Retina 分辨率。\n需要重启 %1 后才能生效"
 
 #: rc_option_editor.cc:3309
 msgid ""
 "Redirect canvas image compositing to an intermediate surface. This can "
 "improve rendering performance.\n"
 "This requires restarting %1 before having an effect"
-msgstr ""
+msgstr "将画布图像合成重定向到中间表面。这可以提高渲染性能。\n需要重启 %1 后才能生效"
 
 #: rc_option_editor.cc:3316
 msgid "Use image-surface to render canvas (requires restart)"
-msgstr ""
+msgstr "使用图像表面渲染画布（需重启）"
 
 #: rc_option_editor.cc:3322
 msgid ""
@@ -16208,19 +16208,19 @@ msgstr "这些设置仅在 %1 重启后生效（如果您的语言参数可用�
 #: rc_option_editor.cc:3356 rc_option_editor.cc:3358 rc_option_editor.cc:3366
 #: rc_option_editor.cc:3374
 msgid "Appearance/Regions"
-msgstr ""
+msgstr "外观/区域"
 
 #: rc_option_editor.cc:3356
 msgid "Region Information"
-msgstr ""
+msgstr "区域信息"
 
 #: rc_option_editor.cc:3361
 msgid "Show xrun markers in regions"
-msgstr ""
+msgstr "在区域中显示欠载（xrun）标记"
 
 #: rc_option_editor.cc:3369
 msgid "Show cue markers in regions"
-msgstr ""
+msgstr "在区域中显示 Cue 标记"
 
 #: rc_option_editor.cc:3377
 msgid "Show gain envelopes in audio regions"
@@ -25411,3 +25411,24 @@ msgstr "系统默认"
 #: rc_option_editor.cc
 msgid "Changes take effect after restarting Ardour."
 msgstr "重启 Ardour 后生效。"
+
+msgid "<b>When enabled</b> clock displays are updated every Timecode Frame (fps).\n\n"
+msgstr "<b>启用后</b>时钟显示将按每个时间码帧（fps）更新。\n\n"
+
+msgid "<b>When enabled</b> new Buses are assigned a color from the stripable-color-palette in round-robin fashion.\n"
+msgstr "<b>启用后</b>新建总线将按轮询方式从可条对象调色板中分配颜色。\n"
+
+msgid "<b>When enabled</b> new Tracks are assigned a color from the stripable-color-palette in round-robin fashion.\n"
+msgstr "<b>启用后</b>新建音轨将按轮询方式从可条对象调色板中分配颜色。\n"
+
+msgid "<b>When enabled</b> newly created VCAs are assigned a color from the stripable-color-palette in round-robin fashion.\n"
+msgstr "<b>启用后</b>新建 VCA 将按轮询方式从可条对象调色板中分配颜色。\n"
+
+
+
+
+msgid "This controls how far you need to move the mouse/pad before a drag operation begins.\n"
+msgstr "控制拖动操作开始前需要移动鼠标/触摸板多远的距离。\n"
+
+
+
