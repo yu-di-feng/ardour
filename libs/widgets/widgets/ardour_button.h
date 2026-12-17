@@ -205,6 +205,7 @@ class LIBWIDGETS_API ArdourButton : public CairoWidget , public Gtkmm2ext::Activ
 
 	void set_text_internal ();
 	void recalc_char_pixel_geometry ();
+	void update_accessible_name ();
 
 	unsigned int _char_pixel_width;
 	unsigned int _char_pixel_height;

@@ -71,6 +71,119 @@ set_accessible_name_if_empty (GtkWidget* w, const std::string& name)
 	}
 }
 
+/* accessible label for icon-only buttons, derived from the icon kind */
+static const char*
+icon_accessible_name (ArdourIcon::Icon icon)
+{
+	switch (icon) {
+		case ArdourIcon::RecButton:          return "录音";
+		case ArdourIcon::ZoomIn:             return "放大";
+		case ArdourIcon::ZoomOut:            return "缩小";
+		case ArdourIcon::ZoomFull:           return "缩放到全部";
+		case ArdourIcon::TransportPanic:     return "MIDI Panic";
+		case ArdourIcon::TransportStop:      return "停止";
+		case ArdourIcon::TransportPlay:      return "播放";
+		case ArdourIcon::TransportLoop:      return "循环";
+		case ArdourIcon::TransportRange:     return "播放选区";
+		case ArdourIcon::TransportStart:     return "转到开头";
+		case ArdourIcon::TransportEnd:       return "转到结尾";
+		case ArdourIcon::TransportMetronom:  return "节拍器";
+		case ArdourIcon::TransportLoopMode:  return "循环模式";
+		case ArdourIcon::TransportAutoReturn: return "自动返回";
+		case ArdourIcon::EditorFollowPlayhead: return "跟随播放头";
+		case ArdourIcon::EditorFollowEdits:  return "跟随编辑";
+		case ArdourIcon::EditorShowAutoOnTouch: return "显示触碰自动化";
+		case ArdourIcon::ToolGrab:           return "对象工具";
+		case ArdourIcon::ToolGrid:           return "网格工具";
+		case ArdourIcon::ToolRange:          return "范围工具";
+		case ArdourIcon::ToolCut:            return "剪切工具";
+		case ArdourIcon::ToolStretch:        return "拉伸工具";
+		case ArdourIcon::ToolAudition:       return "试听工具";
+		case ArdourIcon::ToolDraw:           return "绘制工具";
+		case ArdourIcon::ToolContent:        return "内部工具";
+		case ArdourIcon::ZoomExpand:         return "扩展";
+		case ArdourIcon::TimeAxisShrink:     return "缩小音轨";
+		case ArdourIcon::TimeAxisExpand:     return "放大音轨";
+		case ArdourIcon::StripWidth:         return "音轨宽度";
+		case ArdourIcon::CloseCross:         return "关闭";
+		case ArdourIcon::HideEye:            return "隐藏";
+		case ArdourIcon::PlusSign:           return "添加";
+		case ArdourIcon::ScrollLeft:         return "向左滚动";
+		case ArdourIcon::ScrollRight:        return "向右滚动";
+		case ArdourIcon::NudgeLeft:          return "向左微调";
+		case ArdourIcon::NudgeRight:         return "向右微调";
+		case ArdourIcon::ArrowLeft:          return "左箭头";
+		case ArdourIcon::ArrowRight:         return "右箭头";
+		case ArdourIcon::DinMidi:            return "MIDI 接口";
+		case ArdourIcon::PsetAdd:            return "添加预设";
+		case ArdourIcon::PsetSave:           return "保存预设";
+		case ArdourIcon::PsetDelete:         return "删除预设";
+		case ArdourIcon::PsetBrowse:         return "浏览预设";
+		case ArdourIcon::PluginReset:        return "重置插件";
+		case ArdourIcon::PluginBypass:       return "旁通插件";
+		case ArdourIcon::PluginPinout:       return "插件接线";
+		case ArdourIcon::LatencyClock:       return "延迟";
+		case ArdourIcon::Config:             return "配置";
+		case ArdourIcon::ConfigReset:        return "重置配置";
+		case ArdourIcon::ConfigMenu:         return "配置菜单";
+		case ArdourIcon::PowerOnOff:         return "启用/停用";
+		case ArdourIcon::ShadedPlusSign:     return "添加";
+		case ArdourIcon::Folder:             return "文件夹";
+		case ArdourIcon::Lock:               return "锁定";
+		case ArdourIcon::Mixer:              return "混音台";
+		case ArdourIcon::Meters:             return "电平表";
+		case ArdourIcon::TapeReel:           return "磁带模式";
+		case ArdourIcon::TrackWaveform:      return "音轨波形";
+		case ArdourIcon::TailTimeClock:      return "尾部时间";
+		case ArdourIcon::AttachmentLeft:     return "左侧吸附";
+		case ArdourIcon::AttachmentRight:    return "右侧吸附";
+		case ArdourIcon::AttachmentBottom:   return "底部吸附";
+		case ArdourIcon::Drum:               return "鼓机";
+		case ArdourIcon::CuesNTriggers:      return "Cue 与触发";
+		default:                             return 0;
+	}
+}
+
+/* action label stripped of context prefix ("Context|Msg") and GTK
+ * mnemonic underscores, used as accessible name fallback */
+static std::string
+action_accessible_label (const Glib::RefPtr<Gtk::Action>& act)
+{
+	if (!act) {
+		return std::string();
+	}
+	std::string label = act->property_label().get_value();
+	std::string::size_type p = label.rfind ('|');
+	if (p != std::string::npos) {
+		label = label.substr (p + 1);
+	}
+	std::string out;
+	for (std::string::const_iterator i = label.begin(); i != label.end(); ++i) {
+		if (*i != '_') {
+			out += *i;
+		}
+	}
+	return out;
+}
+
+/* derive an accessible name from whatever information the button has:
+ * visible text, then action label, then icon kind */
+void
+ArdourButton::update_accessible_name ()
+{
+	std::string fallback = _text;
+	if (fallback.empty()) {
+		fallback = action_accessible_label (_action);
+	}
+	if (fallback.empty() && _icon != ArdourIcon::NoIcon) {
+		char const* in = icon_accessible_name (_icon);
+		if (in) {
+			fallback = in;
+		}
+	}
+	set_accessible_name_if_empty (GTK_WIDGET (gobj()), fallback);
+}
+
 ArdourButton::Element ArdourButton::default_elements = ArdourButton::Element (ArdourButton::Edge|ArdourButton::Body|ArdourButton::Text);
 ArdourButton::Element ArdourButton::led_default_elements = ArdourButton::Element (ArdourButton::default_elements|ArdourButton::Indicator);
 ArdourButton::Element ArdourButton::just_led_default_elements = ArdourButton::Element (ArdourButton::Edge|ArdourButton::Body|ArdourButton::Indicator);
@@ -803,8 +916,8 @@ ArdourButton::on_realize()
 			queue_resize ();
 		}
 	}
-	/* use the visible text as ATK name for screen readers */
-	set_accessible_name_if_empty (GTK_WIDGET (gobj()), _text);
+	/* derive an ATK name for screen readers: text, action label or icon */
+	update_accessible_name ();
 }
 
 void
@@ -1335,6 +1448,10 @@ ArdourButton::set_related_action (RefPtr<Action> act)
 		action_tooltip_changed ();
 		action_sensitivity_changed ();
 
+		if (get_realized()) {
+			update_accessible_name ();
+		}
+
 		Glib::RefPtr<ToggleAction> tact = Glib::RefPtr<ToggleAction>::cast_dynamic (_action);
 		if (tact) {
 			action_toggled ();
@@ -1699,6 +1816,9 @@ ArdourButton::set_icon (ArdourIcon::Icon i)
 	_icon_render_cb_data = 0;
 	_elements = (ArdourButton::Element) ((_elements | VectorIcon) & ~(ArdourButton::Text | IconRenderCallback));
 	CairoWidget::set_dirty ();
+	if (get_realized()) {
+		update_accessible_name ();
+	}
 }
 
 void
