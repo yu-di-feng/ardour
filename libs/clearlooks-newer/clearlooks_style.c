@@ -1317,6 +1317,10 @@ clearlooks_style_draw_focus (GtkStyle *style, GdkWindow *window, GtkStateType st
 				      "focus-line-pattern",
 				      (gchar *) & dash_list, NULL);
 
+		/* 无障碍：焦点环最小 2px，保证键盘焦点清晰可见 */
+		if (line_width < 2)
+			line_width = 2;
+
 		free_dash_list = TRUE;
 	}
 
@@ -1339,8 +1343,9 @@ clearlooks_style_draw_focus (GtkStyle *style, GdkWindow *window, GtkStateType st
 	else if (detail && !strcmp (detail, "colorwheel_dark"))
 		cairo_set_source_rgb (cr, 1., 1., 1.);
 	else
+		/* 无障碍：全不透明绘制焦点环，低对比度主题下仍清晰可见 */
 		ge_cairo_set_gdk_color_with_alpha (cr, &style->fg[state_type],
-						       0.7);
+						   1.0);
 
 	cairo_set_line_width (cr, line_width);
 
