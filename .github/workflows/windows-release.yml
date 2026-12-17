@@ -85,10 +85,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = $env:GITHUB_REF_NAME
-          $zip = "dist\Ardour9-Windows-x64-portable.zip"
           gh release view $tag 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag $zip --title "Ardour 9 Windows x64 ($tag)" --notes "CI 自动构建：Windows x64 便携版（含简体中文界面）。解压后运行 Ardour9/lib/ardour9/ardour-*.exe。基于 $tag。"
-          } else {
-            gh release upload $tag $zip --clobber
+            gh release create $tag --title "Ardour 9 Windows x64 ($tag)" --notes "CI 云端构建完成。发布附件（安装包）另行上传。"
           }
