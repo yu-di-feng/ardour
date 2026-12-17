@@ -134,6 +134,7 @@
 #include "actions.h"
 #include "add_route_dialog.h"
 #include "ardour_message.h"
+#include "fork_update_check.h"
 #include "ardour_ui.h"
 #include "audio_clock.h"
 #include "audio_region_view.h"
@@ -824,6 +825,9 @@ ARDOUR_UI::post_engine ()
 	update_wall_clock ();
 	Glib::signal_timeout().connect_seconds (sigc::mem_fun(*this, &ARDOUR_UI::update_wall_clock), 1);
 #endif
+
+	/* 本 fork 的更新检查（30s 后后台查询 GitHub Releases，静默失败） */
+	ForkUpdateCheck::instance ().schedule ();
 
 	{
 		DisplaySuspender ds;

@@ -25431,3 +25431,15 @@ msgstr "控制拖动操作开始前需要移动鼠标/触摸板多远的距离�
 
 
 
+
+msgid "Ardour Update"
+msgstr "检查更新"
+
+msgid "Version %1 is available.\n\nYou can download it from:\n%2"
+msgstr "发现新版本 %1。\n\n下载地址：\n%2"
+
+msgid "Download"
+msgstr "前往下载"
+
+msgid "Skip"
+msgstr "忽略"

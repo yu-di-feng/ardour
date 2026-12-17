@@ -33,6 +33,7 @@ gtk2_ardour_sources = [
         'ardour_ui_dependents.cc',
         'ardour_ui_dialogs.cc',
         'ardour_ui_ed.cc',
+        'fork_update_check.cc',
         'ardour_ui_engine.cc',
         'ardour_ui_keys.cc',
         'ardour_ui_mixer.cc',
