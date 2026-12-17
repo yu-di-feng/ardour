@@ -19262,6 +19262,26 @@ msgstr "时间域控制时间线上的某些项目如何响应速度图编辑。
 msgid "Template"
 msgstr "模板"
 
+#: update_checker.cc
+msgid "A new version of %1 (%2) is available."
+msgstr "%1 有新版本 %2 可用。"
+
+#: update_checker.cc
+msgid "%1: Update Available"
+msgstr "%1：发现新版本"
+
+#: update_checker.cc
+msgid "Would you like to open the download page now?"
+msgstr "是否现在打开下载页面？"
+
+#: update_checker.cc
+msgid "Download"
+msgstr "下载"
+
+#: update_checker.cc
+msgid "Not Now"
+msgstr "稍后再说"
+
 #: session_dialog.cc:967
 msgid "Download Size"
 msgstr "下载大小"
