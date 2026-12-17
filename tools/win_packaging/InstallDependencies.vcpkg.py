@@ -9,7 +9,10 @@ _vcpkg_exe = _vcpkg_dir / "vcpkg.exe"
 _overlay_dir = _vcpkg_dir / "overlay_ports"
 
 def _get_installed():
-    return next((_vcpkg_dir / "installed").glob("*/include")).parent
+    matches = list((_vcpkg_dir / "installed").glob("*/include"))
+    if not matches:
+        return None
+    return matches[0].parent
 
 _ports = {
     "libsigcpp": {
@@ -362,7 +365,10 @@ def fix_glib_final_type_macro():
     # glib >= 2.84 的 G_DECLARE_FINAL_TYPE 用匿名结构体定义 Class，glibmm/pangomm
     # 生成的 `using XClass = struct _XClass;` 别名与之冲突 (C2371)。给结构体加上
     # _XxxClass 标签后，两边类型一致，旧式别名恢复合法。幂等修补。
-    gtype_h = _get_installed() / "include" / "glib-2.0" / "gobject" / "gtype.h"
+    installed = _get_installed()
+    if not installed:
+        return
+    gtype_h = installed / "include" / "glib-2.0" / "gobject" / "gtype.h"
     if not gtype_h.exists():
         return
     text = gtype_h.read_text(encoding="utf-8")
@@ -372,9 +378,13 @@ def fix_glib_final_type_macro():
         gtype_h.write_text(text.replace(_old_final_type, _tagged_final_type), encoding="utf-8")
 
 if __name__ == "__main__":
+    # Fresh environments: install glib first, patch its gtype.h, then build
+    # glibmm/pangomm against the patched headers in a second pass.
+    fix_glib_final_type_macro()
+    install_deps("pkgconf", "glib")
     fix_glib_final_type_macro()
     install_deps(
-        "boost-ptr-container", "glib", "libsndfile", "curl", "libarchive",
+        "boost-ptr-container", "libsndfile", "curl", "libarchive",
         "liblo", "taglib", "vamp-sdk", "libusb", "rubberband",
         "jack2", "pthreads", "fftw3[threads]", "aubio[core]", "libpng",
         "pango", "lv2", "libxml2", "cppunit", "libwebsockets",
@@ -382,7 +392,7 @@ if __name__ == "__main__":
         "lilv", "boost-uuid", "boost-tokenizer", "boost-multiprecision",
         "boost-pool", "boost-algorithm", "boost-property-tree",
         "boost-multi-array", "getopt", "libjpeg-turbo",
-        "readline", "libsigcpp", "glibmm", "cairomm", "pangomm", "pkgconf",
+        "readline", "libsigcpp", "glibmm", "cairomm", "pangomm",
     )
 
     add_aubio_pc()
