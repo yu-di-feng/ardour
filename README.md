@@ -2,6 +2,15 @@
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
+## 下载（最新版本 v9.11.111-zh）
+
+| 平台 | 文件 | 版本 |
+|------|------|------|
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.111-arm64.dmg` | 9.11.111 |
+| Windows x64 | `Ardour9-9.11.80-Windows-x64-Setup.exe` | 9.11.80 构建* |
+
+> \* Windows 版本号独立计数（构建时 `git describe` 的提交数），与 macOS 标签号不一致属正常现象；Windows 安装器不含 ZIP 附件，如需便携版可自行解包安装器或从源码构建。
+
 ## 修改功能一览（按项目分类）
 
 ### 一、界面汉化
