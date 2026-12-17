@@ -38,6 +38,7 @@
 #include "editing_syms.inc.h"
 #include "keyboard.h"
 #include "midi_view.h"
+#include "route_time_axis.h"
 #include "time_axis_view.h"
 
 /* clang-format off */
@@ -353,6 +354,12 @@ NoteBase::event_handler (GdkEvent* ev)
 				/* this stll allows the draw tool to work, and edit cursor is updated */
 				return false;
 			}
+		}
+
+		/* fork extension: no note editing on an edit-locked track */
+		RouteTimeAxisView* rtv = dynamic_cast<RouteTimeAxisView*> (&rv->get_time_axis_view ());
+		if (rtv && rtv->route () && rtv->route ()->edit_locked ()) {
+			return false;
 		}
 	}
 

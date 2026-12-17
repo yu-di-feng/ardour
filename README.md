@@ -61,6 +61,7 @@
 | 波形比例默认"线性" | 首选项 → 外观 → 波形比例 | `gtk2_ardour/ui_config_vars.inc.h` |
 | 音轨头部重排 | 名称独占一行，录音/静音/独奏/播放列表/自动化/编组单独一行，音量拉杆竖放 | `gtk2_ardour/time_axis_view*.cc` |
 | 拖动阻尼 | 保持原生线性跟手，不引入渐进加速 | （曾试验后移除） |
+| 音轨锁止按钮 | 音轨头部第一按钮，锁定后该音轨区域不可编辑、不可录音、推子/静音/独奏/自动化不可改动，随 session 保存恢复 | `gtk2_ardour/route_time_axis.cc`、`libs/ardour/route.cc` |
 
 ## Windows x64 构建要点（MSVC + vcpkg + waf）
 

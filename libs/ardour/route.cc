@@ -123,6 +123,7 @@ Route::Route (Session& sess, string name, PresentationInfo::Flag flag, DataType 
 	, Muteable (sess, name)
 	, ScaleProvider (&sess)
 	, _active (true)
+	, _edit_locked (false)
 	, _signal_latency (0)
 	, _output_latency (0)
 	, _disk_io_point (DiskIOPreFader)
@@ -170,8 +171,8 @@ Route::init ()
 
 	/* add standard controls */
 
-	_gain_control.reset (new GainControl (_session, GainAutomation));
-	_trim_control.reset (new GainControl (_session, TrimAutomation));
+	_gain_control.reset (new GainControl (_session, GainAutomation, std::shared_ptr<AutomationList>(), this));
+	_trim_control.reset (new GainControl (_session, TrimAutomation, std::shared_ptr<AutomationList>(), this));
 	/* While the route has-a gain-control for consistency with Stripable and VCA
 	 * ownership is handed over to the Amp Processor which manages the
 	 * state of the Control and AutomationList as part of its
@@ -281,7 +282,7 @@ Route::init ()
 	_main_outs.reset (new Delivery (_session, _output, _pannable, _mute_master, _name, Delivery::Main));
 	/* master output volume */
 	if (is_master()) {
-		_volume_control.reset (new GainControl (_session, MainOutVolume));
+		_volume_control.reset (new GainControl (_session, MainOutVolume, std::shared_ptr<AutomationList>(), this));
 		_volume_control->set_flag (Controllable::NotAutomatable);
 		_main_outs->set_gain_control (_volume_control);
 		_volume.reset (new Amp (_session, X_("LAN Amp"), _volume_control, false));
@@ -2648,6 +2649,7 @@ Route::state (bool save_template) const
 	node->add_child_nocopy (_presentation_info.get_state());
 
 	node->set_property (X_("active"), _active);
+	node->set_property (X_("edit-locked"), _edit_locked);
 	node->set_property (X_("denormal-protection"), _denormal_protection);
 	node->set_property (X_("meter-point"), _meter_point);
 	node->set_property (X_("disk-io-point"), _disk_io_point);
@@ -2781,6 +2783,7 @@ Route::set_state (const XMLNode& node, int version)
 	}
 
 	node.get_property (X_("strict-io"), _strict_io);
+	node.get_property (X_("edit-locked"), _edit_locked);
 
 	if (is_monitor()) {
 		/* monitor bus does not get a panner, but if (re)created
@@ -5315,6 +5318,18 @@ Route::set_active (bool yn, void* src)
 		active_changed (); // EMIT SIGNAL
 		_session.set_dirty ();
 	}
+}
+
+void
+Route::set_edit_locked (bool yn)
+{
+	if (_edit_locked == yn) {
+		return;
+	}
+
+	_edit_locked = yn;
+	EditLockChanged (); /* EMIT SIGNAL */
+	_session.set_dirty ();
 }
 
 std::shared_ptr<Pannable>

@@ -84,6 +84,10 @@ public:
 	void start_touch(timepos_t const & when);
 	void stop_touch(timepos_t const & when);
 
+	/* fork extension: override to refuse automation-state changes while
+	 * the owning route is edit-locked */
+	virtual bool edit_locked_for_automation () const { return false; }
+
 	/* inherited from PBD::Controllable. */
 	virtual double get_value () const;
 	virtual double get_save_value () const;

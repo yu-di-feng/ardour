@@ -61,6 +61,7 @@
 #include "midi_time_axis.h"
 #include "editor_regions.h"
 #include "editor_sources.h"
+#include "route_time_axis.h"
 #include "ui_config.h"
 #include "verbose_cursor.h"
 
@@ -249,6 +250,13 @@ Editor::canvas_region_view_event (GdkEvent *event, ArdourCanvas::Item* item, Reg
 	case GDK_BUTTON_PRESS:
 	case GDK_2BUTTON_PRESS:
 	case GDK_3BUTTON_PRESS:
+		/* fork extension: no gestures on regions of an edit-locked track */
+		{
+			RouteTimeAxisView* rtv = dynamic_cast<RouteTimeAxisView*> (&rv->get_time_axis_view ());
+			if (rtv && rtv->route () && rtv->route ()->edit_locked ()) {
+				return true;
+			}
+		}
 		clicked_regionview = rv;
 		clicked_control_point = 0;
 		clicked_axisview = &rv->get_time_axis_view();
@@ -378,6 +386,11 @@ Editor::canvas_automation_track_event (GdkEvent *event, ArdourCanvas::Item* item
 	case GDK_BUTTON_PRESS:
 	case GDK_2BUTTON_PRESS:
 	case GDK_3BUTTON_PRESS:
+		/* fork extension: no curve editing on an edit-locked route */
+		if (std::dynamic_pointer_cast<ARDOUR::Route> (atv->stripable())
+		    && std::dynamic_pointer_cast<ARDOUR::Route> (atv->stripable())->edit_locked()) {
+			return true;
+		}
 		clicked_regionview = 0;
 		clicked_control_point = 0;
 		clicked_axisview = atv;
@@ -669,6 +682,21 @@ Editor::canvas_control_point_event (GdkEvent *event, ArdourCanvas::Item* item, C
 	case GDK_BUTTON_PRESS:
 	case GDK_2BUTTON_PRESS:
 	case GDK_3BUTTON_PRESS:
+		/* fork extension: no curve point editing on an edit-locked route */
+		{
+			TimeAxisView& tv = dynamic_cast<EditorAutomationLine*> (&cp->line())->trackview;
+			RouteTimeAxisView* rtv = dynamic_cast<RouteTimeAxisView*> (&tv);
+			AutomationTimeAxisView* atv = dynamic_cast<AutomationTimeAxisView*> (&tv);
+			std::shared_ptr<ARDOUR::Route> r;
+			if (rtv) {
+				r = rtv->route ();
+			} else if (atv) {
+				r = std::dynamic_pointer_cast<ARDOUR::Route> (atv->stripable());
+			}
+			if (r && r->edit_locked ()) {
+				return true;
+			}
+		}
 		clicked_control_point = cp;
 		clicked_axisview = &dynamic_cast<EditorAutomationLine*> (&cp->line())->trackview;
 		clicked_routeview = dynamic_cast<RouteTimeAxisView*>(clicked_axisview);
@@ -719,6 +747,12 @@ Editor::canvas_line_event (GdkEvent *event, ArdourCanvas::Item* item, EditorAuto
 	clicked_control_point = 0;
 	clicked_axisview = &al->trackview;
 	clicked_routeview = dynamic_cast<RouteTimeAxisView*>(clicked_axisview);
+
+	/* fork extension: no line editing on an edit-locked route */
+	if (event->type == GDK_BUTTON_PRESS && clicked_routeview
+	    && clicked_routeview->route () && clicked_routeview->route ()->edit_locked ()) {
+		return true;
+	}
 
 	return typed_event (item, event, type);
 }

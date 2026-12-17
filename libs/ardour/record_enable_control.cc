@@ -18,11 +18,24 @@
 
 #include "ardour/audioengine.h"
 #include "ardour/record_enable_control.h"
+#include "ardour/track.h"
 
 #include "pbd/i18n.h"
 
 using namespace ARDOUR;
 using namespace PBD;
+
+/* fork extension: refuse record-enable while the owning track is
+ * edit-locked */
+static Track*
+locked_track_of (Recordable& r)
+{
+	Track* t = dynamic_cast<Track*> (&r);
+	if (t && t->edit_locked ()) {
+		return t;
+	}
+	return 0;
+}
 
 RecordEnableControl::RecordEnableControl (Session& session, std::string const & name, Recordable& r, Temporal::TimeDomainProvider const & tdp)
 	: SlavableAutomationControl (session, RecEnableAutomation, ParameterDescriptor (RecEnableAutomation),
@@ -39,10 +52,19 @@ RecordEnableControl::RecordEnableControl (Session& session, std::string const & 
 void
 RecordEnableControl::set_value (double val, Controllable::GroupControlDisposition gcd)
 {
+	if (locked_track_of (_recordable) && gcd != Controllable::NoGroup) {
+		return;
+	}
 	/* Because we are marked as a RealTime control, this will queue
 	   up the control change to be executed in a realtime context.
 	*/
 	SlavableAutomationControl::set_value (val, gcd);
+}
+
+bool
+RecordEnableControl::edit_locked_for_automation () const
+{
+	return locked_track_of (_recordable) != 0;
 }
 
 void

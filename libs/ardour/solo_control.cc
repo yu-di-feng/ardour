@@ -19,6 +19,7 @@
 
 #include "ardour/debug.h"
 #include "ardour/mute_master.h"
+#include "ardour/route.h"
 #include "ardour/session.h"
 #include "ardour/solo_control.h"
 
@@ -27,6 +28,18 @@
 using namespace ARDOUR;
 using namespace std;
 using namespace PBD;
+
+/* fork extension: refuse user-initiated solo changes while the owning
+ * route is edit-locked */
+static Route*
+locked_route_of (Soloable& s)
+{
+	Route* r = dynamic_cast<Route*> (&s);
+	if (r && r->edit_locked ()) {
+		return r;
+	}
+	return 0;
+}
 
 SoloControl::SoloControl (Session& session, std::string const & name, Soloable& s, Muteable& m, Temporal::TimeDomainProvider const & tdp, bool is_vca)
 	: SlavableAutomationControl (session, SoloAutomation, ParameterDescriptor (SoloAutomation),
@@ -43,6 +56,21 @@ SoloControl::SoloControl (Session& session, std::string const & name, Soloable& 
 	/* solo changes must be synchronized by the process cycle */
 	set_flag (Controllable::RealTime);
 	_is_vca = is_vca;
+}
+
+void
+SoloControl::set_value (double val, Controllable::GroupControlDisposition gcd)
+{
+	if (locked_route_of (_soloable) && gcd != Controllable::NoGroup) {
+		return;
+	}
+	SlavableAutomationControl::set_value (val, gcd);
+}
+
+bool
+SoloControl::edit_locked_for_automation () const
+{
+	return locked_route_of (_soloable) != 0;
 }
 
 void

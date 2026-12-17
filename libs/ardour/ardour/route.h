@@ -139,6 +139,11 @@ public:
 	bool active() const { return _active; }
 	void set_active (bool yn, void *);
 
+	/* fork extension: per-route edit lock. When locked the route cannot
+	 * be modified (regions, mixer controls, record-enable, automation) */
+	bool edit_locked () const { return _edit_locked; }
+	void set_edit_locked (bool yn);
+
 	std::string ensure_track_or_route_name (std::string) const;
 
 	std::string comment() { return _comment; }
@@ -390,6 +395,7 @@ public:
 	PBD::Signal<void()> active_changed;
 	PBD::Signal<void()> denormal_protection_changed;
 	PBD::Signal<void()> comment_changed;
+	PBD::Signal<void()> EditLockChanged;
 
 	bool is_track();
 
@@ -622,6 +628,7 @@ protected:
 	bool can_freeze_processor (std::shared_ptr<Processor>, bool allow_routing = false) const;
 
 	bool           _active;
+	bool           _edit_locked;
 	samplecnt_t    _signal_latency;
 	samplecnt_t    _output_latency;
 

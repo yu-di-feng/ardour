@@ -32,18 +32,32 @@
 namespace ARDOUR {
 
 class Session;
+class Route;
 
 class LIBARDOUR_API GainControl : public SlavableAutomationControl {
   public:
 	GainControl (Session& session, const Evoral::Parameter &param,
-	             std::shared_ptr<AutomationList> al = std::shared_ptr<AutomationList>());
+	             std::shared_ptr<AutomationList> al = std::shared_ptr<AutomationList>(),
+	             Route* route = 0);
 
 	void inc_gain (gain_t);
+
+	/* fork extension: owning route for edit-lock gating */
+	void set_route (Route* r) { _route = r; }
+
+	/* fork extension: refuse user changes while the route is edit-locked */
+	void set_value (double value, PBD::Controllable::GroupControlDisposition);
 
 protected:
 	void post_add_master (std::shared_ptr<AutomationControl>);
 	bool get_masters_curve_locked (samplepos_t, samplepos_t, float*, samplecnt_t) const;
 	void actually_set_value (double value, PBD::Controllable::GroupControlDisposition);
+	bool edit_locked_for_automation () const;
+
+private:
+	Route* _route;
+
+	bool edit_locked_refused () const;
 };
 
 } /* namespace */

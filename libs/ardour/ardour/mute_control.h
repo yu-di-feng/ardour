@@ -64,6 +64,9 @@ public:
 
 	bool muted_by_others_soloing () const;
 
+	/* fork extension: refuse user changes while the route is edit-locked */
+	void set_value (double, PBD::Controllable::GroupControlDisposition);
+
 	void set_mute_points (MuteMaster::MutePoint);
 	MuteMaster::MutePoint mute_points () const;
 
@@ -72,6 +75,7 @@ public:
 protected:
 	bool handle_master_change (std::shared_ptr<AutomationControl>);
 	void actually_set_value (double, PBD::Controllable::GroupControlDisposition group_override);
+	bool edit_locked_for_automation () const;
 
 	void pre_remove_master (std::shared_ptr<AutomationControl>);
 	void post_add_master (std::shared_ptr<AutomationControl>);

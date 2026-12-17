@@ -40,6 +40,9 @@ class LIBARDOUR_API SoloControl : public SlavableAutomationControl
 
 	bool can_solo() const;
 
+	/* fork extension: refuse user changes while the route is edit-locked */
+	void set_value (double, PBD::Controllable::GroupControlDisposition);
+
 	/* Export additional API so that objects that only get access
 	 * to a Controllable/AutomationControl can do more fine-grained
 	 * operations with respect to solo. Obviously, they would need
@@ -96,6 +99,7 @@ class LIBARDOUR_API SoloControl : public SlavableAutomationControl
 
   protected:
 	void actually_set_value (double, PBD::Controllable::GroupControlDisposition group_override);
+	bool edit_locked_for_automation () const;
 	void master_changed (bool from_self, GroupControlDisposition, std::weak_ptr<AutomationControl> m);
 	void pre_remove_master (std::shared_ptr<AutomationControl>);
 	void post_add_master (std::shared_ptr<AutomationControl>);

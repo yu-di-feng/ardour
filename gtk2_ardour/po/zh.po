@@ -19266,6 +19266,10 @@ msgstr "模板"
 msgid "Download Size"
 msgstr "下载大小"
 
+#: route_time_axis.cc
+msgid "Edit Lock (press to prevent changes to this track)"
+msgstr "编辑锁止（按下后禁止改动该音轨）"
+
 #: session_dialog.cc:1004
 msgid "Author:"
 msgstr "作者:"

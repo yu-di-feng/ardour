@@ -387,6 +387,10 @@ protected:
 
 	std::list<PBD::ID> _shared_with_ids;
 
+	/* fork extension: true when this playlist belongs to an edit-locked
+	 * track and user edits must be refused (state restore/undo excluded) */
+	bool edit_locked_by_route () const;
+
 	void init (bool hide);
 
 	bool holding_state () const

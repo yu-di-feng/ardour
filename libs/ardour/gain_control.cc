@@ -26,6 +26,7 @@
 
 #include "ardour/dB.h"
 #include "ardour/gain_control.h"
+#include "ardour/route.h"
 #include "ardour/session.h"
 #include "ardour/vca.h"
 #include "ardour/vca_manager.h"
@@ -82,17 +83,45 @@ static std::shared_ptr<AutomationList> automation_list_new (Evoral::Parameter co
 	return std::shared_ptr<AutomationList> ();
 }
 
-GainControl::GainControl (Session& session, const Evoral::Parameter &param, std::shared_ptr<AutomationList> al)
+GainControl::GainControl (Session& session, const Evoral::Parameter &param, std::shared_ptr<AutomationList> al, Route* route)
 	: SlavableAutomationControl (session, param, ParameterDescriptor(param),
 	                             al ? al : automation_list_new (param),
 	                             gain_control_name (param),
 	                             Controllable::GainLike)
+	, _route (route)
 {
+}
+
+/* fork extension: refuse user-initiated changes while the owning route
+ * is edit-locked. Automation playback uses NoGroup/set_value_unchecked
+ * and keeps working. */
+bool
+GainControl::edit_locked_refused () const
+{
+	return _route && _route->edit_locked ();
+}
+
+void
+GainControl::set_value (double value, PBD::Controllable::GroupControlDisposition gcd)
+{
+	if (edit_locked_refused () && gcd != Controllable::NoGroup) {
+		return;
+	}
+	SlavableAutomationControl::set_value (value, gcd);
+}
+
+bool
+GainControl::edit_locked_for_automation () const
+{
+	return edit_locked_refused ();
 }
 
 void
 GainControl::inc_gain (gain_t factor)
 {
+	if (edit_locked_refused ()) {
+		return;
+	}
 	/* To be used ONLY when doing group-relative gain adjustment, from
 	 * ControlGroup::set_group_values().
 	 */

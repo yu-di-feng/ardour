@@ -20,6 +20,7 @@
 #include "evoral/ControlList.h"
 
 #include "ardour/mute_master.h"
+#include "ardour/route.h"
 #include "ardour/session.h"
 #include "ardour/mute_control.h"
 
@@ -28,6 +29,18 @@
 using namespace ARDOUR;
 using namespace std;
 
+
+/* fork extension: refuse user-initiated mute changes while the owning
+ * route is edit-locked */
+static Route*
+locked_route_of (Muteable& m)
+{
+	Route* r = dynamic_cast<Route*> (&m);
+	if (r && r->edit_locked ()) {
+		return r;
+	}
+	return 0;
+}
 
 MuteControl::MuteControl (Session& session, std::string const & name, Muteable& m, Temporal::TimeDomainProvider const & tdp)
 	: SlavableAutomationControl (session, MuteAutomation, ParameterDescriptor (MuteAutomation),
@@ -38,6 +51,21 @@ MuteControl::MuteControl (Session& session, std::string const & name, Muteable& 
 	_list->set_interpolation (Evoral::ControlList::Discrete);
 	/* mute changes must be synchronized by the process cycle */
 	set_flag (Controllable::RealTime);
+}
+
+void
+MuteControl::set_value (double val, Controllable::GroupControlDisposition gcd)
+{
+	if (locked_route_of (_muteable) && gcd != Controllable::NoGroup) {
+		return;
+	}
+	SlavableAutomationControl::set_value (val, gcd);
+}
+
+bool
+MuteControl::edit_locked_for_automation () const
+{
+	return locked_route_of (_muteable) != 0;
 }
 
 void

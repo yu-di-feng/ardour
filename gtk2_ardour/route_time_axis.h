@@ -230,6 +230,11 @@ protected:
 	bool         playlist_click (GdkEventButton *);
 	void         playlist_changed ();
 
+	/* fork extension: per-track edit lock */
+	bool         edit_lock_click (GdkEventButton *);
+	void         update_edit_lock ();
+	void         apply_region_locks (bool yn);
+
 	bool         automation_click (GdkEventButton *);
 
 	void timestretch (samplepos_t start, samplepos_t end);
@@ -251,6 +256,7 @@ protected:
 	ArdourWidgets::ArdourButton route_group_button;
 	ArdourWidgets::ArdourButton playlist_button;
 	ArdourWidgets::ArdourButton automation_button;
+	ArdourWidgets::ArdourButton edit_lock_button;
 	ArdourWidgets::ArdourButton number_label;
 
 	Gtk::Menu           subplugin_menu;

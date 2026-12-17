@@ -48,6 +48,7 @@ class LIBARDOUR_API RecordEnableControl : public SlavableAutomationControl
   protected:
 	void actually_set_value (double val, Controllable::GroupControlDisposition gcd);
 	void do_pre_realtime_queue_stuff (double value);
+	bool edit_locked_for_automation () const;
 
   private:
 	Recordable& _recordable;

@@ -55,9 +55,11 @@
 #include "ardour/pan_controllable.h"
 #include "ardour/pannable.h"
 #include "ardour/panner.h"
+#include "ardour/playlist.h"
 #include "ardour/plugin_insert.h"
 #include "ardour/processor.h"
 #include "ardour/profile.h"
+#include "ardour/region.h"
 #include "ardour/route_group.h"
 #include "ardour/session.h"
 #include "ardour/surround_send.h"
@@ -69,6 +71,7 @@
 #include "gtkmm2ext/utils.h"
 
 #include "widgets/ardour_button.h"
+#include "widgets/ardour_icon.h"
 #include "widgets/prompter.h"
 #include "widgets/tooltips.h"
 
@@ -181,16 +184,24 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 	playlist_button.set_name ("route button");
 	automation_button.set_name ("route button");
 
+	/* fork extension: per-track edit lock button */
+	edit_lock_button.set_name ("route button");
+	edit_lock_button.set_icon (ArdourIcon::Lock);
+	edit_lock_button.set_tweaks (ArdourButton::TrackHeader);
+	set_tooltip (edit_lock_button, _("Edit Lock (press to prevent changes to this track)"));
+
 	route_group_button.signal_button_press_event().connect (sigc::mem_fun(*this, &RouteTimeAxisView::route_group_click), false);
 	playlist_button.signal_button_press_event().connect (sigc::mem_fun(*this, &RouteTimeAxisView::playlist_click), false);
 	automation_button.signal_button_press_event().connect (sigc::mem_fun(*this, &RouteTimeAxisView::automation_click), false);
+	edit_lock_button.signal_button_press_event().connect (sigc::mem_fun(*this, &RouteTimeAxisView::edit_lock_click), false);
 
 	if (is_track()) {
 
 	/* Track header layout (row 0): [number][name ............]
-	 *                  (row 2): [rec][mute][solo][playlist][automation][group]
+	 *                  (row 2): [lock][rec][mute][solo][playlist][automation][group]
 	 */
-	controls_table.attach (*rec_enable_button, 0, 1, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
+	controls_table.attach (edit_lock_button, 0, 1, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
+	controls_table.attach (*rec_enable_button, 1, 2, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 
 		if (is_midi_track()) {
 			set_tooltip(*rec_enable_button, _("Record (Right-click for Step Edit)"));
@@ -206,9 +217,10 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 
 	} else {
 		gm.set_fader_name ("AudioBusFader");
+		controls_table.attach (edit_lock_button, 0, 1, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 		Gtk::Fixed *blank = manage(new Gtk::Fixed());
 		controls_button_size_group->add_widget(*blank);
-		controls_table.attach (*blank, 0, 1, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
+		controls_table.attach (*blank, 1, 2, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 		blank->show();
 	}
 
@@ -226,6 +238,9 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 		controls_meters_size_group->add_widget (gm.get_level_meter());
 	}
 
+	_route->EditLockChanged.connect (*this, invalidator (*this), std::bind (&RouteTimeAxisView::update_edit_lock, this), gui_context());
+	update_edit_lock ();
+
 	if (_route->is_master()) {
 		route_group_button.set_sensitive(false);
 	}
@@ -235,21 +250,21 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 	_route->output()->changed.connect (*this, invalidator (*this), std::bind (&RouteTimeAxisView::io_changed, this, _1), gui_context());
 	_route->track_number_changed.connect (*this, invalidator (*this), std::bind (&RouteTimeAxisView::label_view, this), gui_context());
 
-	controls_table.attach (*mute_button, 1, 2, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
+	controls_table.attach (*mute_button, 2, 3, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 	// mute button is always present, it is used to
 	// force the 'blank' placeholders to the proper size
 	controls_button_size_group->add_widget(*mute_button);
 
 	if (!_route->is_master()) {
-		controls_table.attach (*solo_button, 2, 3, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
+		controls_table.attach (*solo_button, 3, 4, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 	} else {
 		Gtk::Fixed *blank = manage(new Gtk::Fixed());
 		controls_button_size_group->add_widget(*blank);
-		controls_table.attach (*blank, 2, 3, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
+		controls_table.attach (*blank, 3, 4, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 		blank->show();
 	}
 
-	controls_table.attach (route_group_button, 5, 6, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
+	controls_table.attach (route_group_button, 6, 7, 2, 3, Gtk::SHRINK, Gtk::SHRINK, 0, 0);
 
 	set_tooltip(*solo_button,_("Solo"));
 	set_tooltip(*mute_button,_("Mute"));
@@ -272,10 +287,10 @@ RouteTimeAxisView::set_route (std::shared_ptr<Route> rt)
 	route_active_changed();
 	label_view ();
 
-	controls_table.attach (automation_button, 4, 5, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
+	controls_table.attach (automation_button, 5, 6, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
 
 	if (is_track() && track()->mode() == ARDOUR::Normal) {
-		controls_table.attach (playlist_button, 3, 4, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
+		controls_table.attach (playlist_button, 4, 5, 2, 3, Gtk::SHRINK, Gtk::SHRINK);
 	}
 
 	_y_position = -1;
@@ -493,11 +508,67 @@ RouteTimeAxisView::playlist_click (GdkEventButton *ev)
 		return true;
 	}
 
+	/* fork extension: no playlist switching on an edit-locked track */
+	if (_route && _route->edit_locked ()) {
+		return true;
+	}
+
 	build_playlist_menu ();
 	conditionally_add_to_selection ();
 	Gtkmm2ext::anchored_menu_popup(playlist_action_menu, &playlist_button,
 	                               "", 1, ev->time);
 	return true;
+}
+
+/* fork extension: toggle the per-track edit lock */
+bool
+RouteTimeAxisView::edit_lock_click (GdkEventButton *ev)
+{
+	if (ev->button != 1) {
+		return true;
+	}
+
+	if (!_route) {
+		return true;
+	}
+
+	bool const yn = !_route->edit_locked ();
+	_route->set_edit_locked (yn);
+	apply_region_locks (yn);
+	update_edit_lock ();
+	return true;
+}
+
+/* fork extension: reflect lock state in the header button */
+void
+RouteTimeAxisView::update_edit_lock ()
+{
+	bool const locked = _route && _route->edit_locked ();
+	edit_lock_button.set_active_state (locked ? Gtkmm2ext::ExplicitActive : Gtkmm2ext::Off);
+
+	/* recording cannot be armed on a locked track */
+	if (is_track()) {
+		rec_enable_button->set_sensitive (!locked);
+	}
+}
+
+/* fork extension: lock/unlock all regions on this track's playlist so the
+ * existing region-lock machinery blocks move/trim/split operations */
+void
+RouteTimeAxisView::apply_region_locks (bool yn)
+{
+	if (!is_track ()) {
+		return;
+	}
+
+	std::shared_ptr<ARDOUR::Playlist> pl = track ()->playlist ();
+	if (!pl) {
+		return;
+	}
+
+	for (auto const& r : *(pl->region_list ())) {
+		r->set_locked (yn);
+	}
 }
 
 bool

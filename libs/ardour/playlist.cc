@@ -51,6 +51,7 @@
 #include "ardour/session_playlists.h"
 #include "ardour/source_factory.h"
 #include "ardour/tempo.h"
+#include "ardour/track.h"
 #include "ardour/transient_detector.h"
 #include "ardour/types_convert.h"
 
@@ -693,10 +694,31 @@ Playlist::region_going_away (std::weak_ptr<Region> region)
  * PLAYLIST OPERATIONS
  *************************************************************/
 
+/** fork extension: true when this playlist is the current playlist of an
+ *  edit-locked track. State restore / undo are excluded via in_set_state. */
+bool
+Playlist::edit_locked_by_route () const
+{
+	if (in_set_state || _session.deletion_in_progress ()) {
+		return false;
+	}
+
+	for (auto const& r : *_session.get_routes ()) {
+		std::shared_ptr<Track> t = std::dynamic_pointer_cast<Track> (r);
+		if (t && t->edit_locked () && t->playlist () == shared_from_this ()) {
+			return true;
+		}
+	}
+	return false;
+}
+
 /** Note: this calls set_layer (..., DBL_MAX) so it will reset the layering index of region */
 void
 Playlist::add_region (std::shared_ptr<Region> region, timepos_t const & position, float times, bool auto_partition)
 {
+	if (edit_locked_by_route ()) {
+		return;
+	}
 	if (region->whole_file ()) {
 		region = RegionFactory::create (region, region->derive_properties ());
 	}
@@ -814,6 +836,10 @@ Playlist::add_region_internal (std::shared_ptr<Region> region, timepos_t const &
 void
 Playlist::replace_region (std::shared_ptr<Region> old, std::shared_ptr<Region> newr, timepos_t const & pos)
 {
+	if (edit_locked_by_route ()) {
+		return;
+	}
+
 	if (newr->whole_file ()) {
 		newr = RegionFactory::create (newr, newr->derive_properties ());
 	}
@@ -828,6 +854,12 @@ Playlist::replace_region (std::shared_ptr<Region> old, std::shared_ptr<Region> n
 void
 Playlist::remove_region (std::shared_ptr<Region> region)
 {
+	/* fork extension: user deletion blocked while the owning track is
+	 * edit-locked; region_going_away cleanup of foreign regions still works */
+	if (edit_locked_by_route () && region->playlist() == shared_from_this()) {
+		return;
+	}
+
 	RegionWriteLock rlock (this);
 	remove_region_internal (region, rlock.thawlist);
 }
@@ -980,6 +1012,11 @@ Playlist::get_equivalent_regions (std::shared_ptr<Region> basis, vector<std::sha
 void
 Playlist::partition (timepos_t const & start, timepos_t const & end, bool cut)
 {
+	/* fork extension: never partition (split/range-cut) a locked track */
+	if (edit_locked_by_route ()) {
+		return;
+	}
+
 	RegionWriteLock lock (this);
 	partition_internal (start, end, cut, lock.thawlist);
 }
@@ -1767,6 +1804,11 @@ Playlist::sync_all_regions_with_regions ()
 void
 Playlist::clear (bool with_signals)
 {
+	/* fork extension: never wipe a locked track's playlist */
+	if (edit_locked_by_route ()) {
+		return;
+	}
+
 	{
 		RegionWriteLock rl (this);
 

@@ -246,6 +246,9 @@ AutomationControl::set_automation_state (AutoState as)
 	if (flags() & NotAutomatable) {
 		return;
 	}
+	if (edit_locked_for_automation ()) {
+		return;
+	}
 	if (alist() && as != alist()->automation_state()) {
 
 		const double val = get_value ();
