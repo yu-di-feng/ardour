@@ -75,7 +75,6 @@
 #include "public_editor.h"
 #include "splash.h"
 #include "ui_config.h"
-#include "update_checker.h"
 
 #include "pbd/i18n.h"
 
@@ -695,8 +694,6 @@ ARDOUR_UI::startup_done ()
 	_status_bar_visibility.update ();
 
 	BootMessage (string_compose (_("%1 is ready for use"), PROGRAM_NAME));
-
-	UpdateChecker::check ();
 
 	startup_fsm->set_complete ();
 }

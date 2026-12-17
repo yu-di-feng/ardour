@@ -18,6 +18,7 @@
 #include "pbd/openuri.h"
 
 #include "ardour/filesystem_paths.h"
+#include "ardour/revision.h"
 
 #include "ardour_dialog.h"
 #include "ardour_http.h"
@@ -28,6 +29,60 @@ using std::string;
 static const char* FORK_RELEASES_API   = "https://api.github.com/repos/yu-di-feng/ardour/releases/latest";
 static const char* FORK_STATE_FILE     = "last_seen_release";
 static const long  FORK_CHECK_INTERVAL = 86400; /* 秒 */
+
+/* 把版本串解析为数值三元组；同时支持本地构建的 git describe 形式
+ * （"9.11-113-g88967d2a1b"）与 Release tag（"v9.11.111-zh"） */
+static bool
+parse_version (string s, long v[3])
+{
+	if (!s.empty () && (s[0] == 'v' || s[0] == 'V')) {
+		s = s.substr (1);
+	}
+	/* 去掉 describe 形式的结尾提交哈希 */
+	const string::size_type ghash = s.rfind ("-g");
+	if (ghash != string::npos && s.size () > ghash + 2
+	    && s.find_first_not_of ("0123456789abcdef", ghash + 2) == string::npos) {
+		s = s.substr (0, ghash);
+	}
+	for (size_t i = 0; i < s.size (); ++i) {
+		if (s[i] == '-') {
+			s[i] = '.';
+		}
+	}
+	v[0] = v[1] = v[2] = 0;
+	for (int i = 0; i < 3; ++i) {
+		const string::size_type dot = s.find ('.');
+		const string part = (dot == string::npos) ? s : s.substr (0, dot);
+		if (part.empty () || part.find_first_not_of ("0123456789") != string::npos) {
+			return false;
+		}
+		v[i] = atol (part.c_str ());
+		if (dot == string::npos) {
+			break;
+		}
+		s = s.substr (dot + 1);
+	}
+	return true;
+}
+
+/* 本地构建是否比远端 Release 旧（旧才提示，避免开发机误报） */
+static bool
+is_newer_version (const string& remote, const string& local)
+{
+	long r[3], l[3];
+	if (!parse_version (remote, r) || !parse_version (local, l)) {
+		return false;
+	}
+	for (int i = 0; i < 3; ++i) {
+		if (r[i] > l[i]) {
+			return true;
+		}
+		if (r[i] < l[i]) {
+			return false;
+		}
+	}
+	return false;
+}
 
 ForkUpdateCheck&
 ForkUpdateCheck::instance ()
@@ -154,6 +209,11 @@ ForkUpdateCheck::check_in_background ()
 
 	/* 记录本次检查时间（tag 仍保留“已提示过”的值） */
 	write_state (seen_tag, (long) time (NULL));
+
+	/* 本地构建不比 Release 旧时不提示（开发机常见） */
+	if (!is_newer_version (tag, ARDOUR::revision)) {
+		return;
+	}
 
 	if (tag == seen_tag) {
 		return;

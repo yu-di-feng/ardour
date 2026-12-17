@@ -352,7 +352,6 @@ gtk2_ardour_sources = [
         'trigger_ui.cc',
         'triggerbox_ui.cc',
         'ui_config.cc',
-        'update_checker.cc',
         'utils.cc',
         'varispeed_dialog.cc',
         'vca_master_strip.cc',
