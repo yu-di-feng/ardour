@@ -280,7 +280,7 @@ def run(cmd, cwd=None):
 
 def setup_vcpkg():
     if not _vcpkg_dir.exists():
-        run(["git", "clone", "https://github.com/microsoft/vcpkg.git"])
+        run(["git", "clone", "https://github.com/microsoft/vcpkg.git", str(_vcpkg_dir)])
 
     if not _vcpkg_exe.exists():
         run(["bootstrap-vcpkg.bat", "-disableMetrics"], cwd=_vcpkg_dir)
