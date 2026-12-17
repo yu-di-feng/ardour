@@ -14,7 +14,7 @@
 | Windows 语言自动检测 | 无环境变量时用 `LCIDToLocaleName` 检测系统语言 | `gtk2_ardour/main.cc` |
 | 快捷键速查表 | Help 菜单新增入口，按功能分组列出全部动作与快捷键 | `gtk2_ardour/ardour_ui_*.cc` |
 
-### 二、无障碍（ATK 标签）
+### 二、无障碍（ATK 标签与键盘焦点）
 
 | 功能 | 说明 | 主要代码位置 |
 |------|------|-------------|
@@ -22,6 +22,7 @@
 | 按钮文本 → ATK name | ArdourButton realize 时把可见文本设为无障碍名称，文本变化时同步更新 | `libs/widgets/ardour_button.cc` |
 | 图标按钮标签回退 | 63 种矢量图标内置中文名称（录音、播放、停止、旁通插件等），纯图标无 tooltip 按钮也可朗读 | `libs/widgets/ardour_button.cc` |
 | 动作标签回退 | 有关联动作的按钮用动作标签（剥离上下文前缀/快捷键下划线）作为无障碍名称 | `libs/widgets/ardour_button.cc` |
+| 键盘焦点环可见 | 焦点环改为 2px 全不透明绘制，深色主题下 Tab 键盘操作的焦点位置清晰可见 | `libs/clearlooks-newer/clearlooks_style.c` |
 
 ### 三、鼠标滚轮与交互定制
 
