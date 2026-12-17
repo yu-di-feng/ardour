@@ -28,7 +28,8 @@
 4. 中文语言文件：`waf i18n_mo` 后用 vcpkg gettext 的 msgfmt 编译 `gtk2_ardour/po/zh.po`、`libs/ardour/po/zh.po`、`libs/gtkmm2ext/po/zh.po`、`libs/tk/ytk/po/zh.po`，部署到 `<prefix>/share/ardour9/locale/zh/LC_MESSAGES/`
 5. `wscript` 已含 MSVC 适配：`-utf-8` 编译标志、CPDeviceIdentifier/ControlProtocol 符号导出、fp8_base.h 弯引号修复、luasession getopt 链接、git describe 失败时回退到存储的修订串（浅克隆/无标签仓库可用）
 6. 运行 DLL：按导入表从 vcpkg `installed/x64-windows/bin` 递归补齐所需 DLL，复制到 `bin/` 与 `lib/ardour9/`
-7. 安装器：产物可用 Inno Setup（ISCC）打包——lzma2/max 压缩、默认中文向导、快捷方式指向 `lib/ardour9/ardour-<版本>.exe`
+7. 安装器：产物可用 Inno Setup（ISCC）打包，脚本见 `tools/win_packaging/Ardour9-Setup.iss`（相对路径指向仓库上层的便携安装树与 dist 输出目录）
+8. 自动构建：推送 `v*` 标签触发 GitHub Actions 云端构建并自动发布 Release（`.github/workflows/windows-release.yml`）
 
 ## macOS arm64 构建特性
 
