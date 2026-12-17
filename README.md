@@ -1,6 +1,36 @@
-# Ardour 9.11.79 macOS arm64 Custom Build (Simplified Chinese UI)
+# Ardour 9 个人定制构建（简体中文界面）
 
-[Ardour](https://ardour.org/) 的个人定制 fork，基于上游 `9.11-61-ge280ac1606`，面向 macOS arm64，包含完整的简体中文界面翻译。
+[Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。
+
+## Windows x64 构建
+
+基于 `master` 分支（MSVC 路线），可执行产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)（标签如 `v9.11.104-zh`）。
+
+### 特性
+
+- **简体中文界面默认自动启用**：无 `LANGUAGE`/`LC_ALL`/`LANG` 环境变量时用 `LCIDToLocaleName` 检测系统语言（`gtk2_ardour/main.cc`）
+- **滚轮方向统一**：所有参数控件物理向上=增大（`libs/gtkmm2ext/scroll_direction.h` 及各控件）
+- **两种产物**：免安装便携版 ZIP（解压即用）与 Inno Setup 安装器（默认中文向导、开始菜单/桌面快捷方式、卸载器）
+
+### 构建要点（MSVC + vcpkg + waf）
+
+1. 依赖：Visual Studio 18 (MSVC x64) + vcpkg 安装 boost、glib/glibmm、cairomm、pangomm、libsndfile、curl、libarchive、liblo、taglib、vamp、libusb、rubberband、jack2、pthreads、fftw3、aubio、lv2、libxml2、cppunit、libwebsockets、portaudio、libsamplerate、serd/sord/sratom/lilv、readline 等
+2. 配置：
+
+   ```powershell
+   python waf configure --prefix=<安装目录> --configdir=share --ptformat `
+     --dist-target=msvc --cxx17 --optimize `
+     --also-include=<vcpkg>\installed\x64-windows\include `
+     --also-libdir=<vcpkg>\installed\x64-windows\lib
+   ```
+
+3. 编译与安装：`python waf build`、`python waf install`
+4. 中文语言文件：`waf i18n_mo` 后用 vcpkg gettext 的 msgfmt 编译 `gtk2_ardour/po/zh.po`、`libs/ardour/po/zh.po`、`libs/gtkmm2ext/po/zh.po`、`libs/tk/ytk/po/zh.po`，部署到 `<prefix>/share/ardour9/locale/zh/LC_MESSAGES/`
+5. `wscript` 已含 MSVC 适配：`-utf-8` 编译标志、CPDeviceIdentifier/ControlProtocol 符号导出、fp8_base.h 弯引号修复、luasession getopt 链接、git describe 失败时回退到存储的修订串（浅克隆/无标签仓库可用）
+6. 运行 DLL：按导入表从 vcpkg `installed/x64-windows/bin` 递归补齐所需 DLL，复制到 `bin/` 与 `lib/ardour9/`
+7. 安装器：产物可用 Inno Setup（ISCC）打包——lzma2/max 压缩、默认中文向导、快捷方式指向 `lib/ardour9/ardour-<版本>.exe`
+
+## macOS arm64 构建特性
 
 ## 本构建的特性
 
@@ -11,7 +41,7 @@
 - **已修复 CLI 启动崩溃**：重新编译优化版构建树并统一安装树二进制的库依赖路径（`@rpath` → `/usr/local/lib/ardour9/`）
 - **DMG 安装镜像**：含 Finder 布局美化（背景图、图标定位）、附带 Jadeo.app 视频监控工具
 
-## 产物
+## macOS 产物
 
 | 产物 | 路径 |
 |------|------|
