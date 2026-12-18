@@ -22,6 +22,7 @@
 
 #include <map>
 #include <tuple>
+#include <vector>
 #include <cairomm/pattern.h>
 #include "gtkmm2ext/cairo_widget.h"
 
@@ -64,6 +65,10 @@ public:
 	void set_hold_count (long);
 	void set_highlight (bool);
 	bool get_highlight () { return highlight; }
+	/* normalized (0..1) positions of thin scale lines drawn across the
+	 * meter (e.g. 0/-3/-10 dBFS marks) */
+	void set_tick_marks (std::vector<float> const& fractions);
+	std::vector<float> const& get_tick_marks () const { return _ticks; }
 	void render (Cairo::RefPtr<Cairo::Context> const&, cairo_rectangle_t*);
 
 protected:
@@ -94,6 +99,7 @@ private:
 	float current_peak;
 	float current_user_level;
 	bool highlight;
+	std::vector<float> _ticks;
 
 	uint32_t outline_color;
 

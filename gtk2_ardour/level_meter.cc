@@ -465,6 +465,30 @@ LevelMeterBase::setup_meters (int len, int initial_width, int thin_width)
 					styleflags
 					);
 			meters[n].meter->set_highlight(hl);
+			if (n >= nmidi) {
+				/* 0 / -3 / -10 dBFS scale marks, per meter type */
+				std::vector<float> ticks;
+				switch (meter_type) {
+					case MeterPeak0dB:
+						ticks.push_back (log_meter0dB (0.0f));
+						ticks.push_back (log_meter0dB (-3.0f));
+						ticks.push_back (log_meter0dB (-10.0f));
+						break;
+					case MeterPeak:
+						ticks.push_back (log_meter (0.0f));
+						ticks.push_back (log_meter (-3.0f));
+						ticks.push_back (log_meter (-10.0f));
+						break;
+					case MeterVU:
+						ticks.push_back (meter_deflect_vu (meter_lineup(0)));
+						ticks.push_back (meter_deflect_vu (-3.0f + meter_lineup(0)));
+						ticks.push_back (meter_deflect_vu (-10.0f + meter_lineup(0)));
+						break;
+					default:
+						break;
+				}
+				meters[n].meter->set_tick_marks (ticks);
+			}
 			meters[n].width = width;
 			meters[n].length = len;
 			meters[n].meter->add_events (Gdk::BUTTON_PRESS_MASK | Gdk::BUTTON_RELEASE_MASK);

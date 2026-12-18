@@ -629,6 +629,19 @@ FastMeter::vertical_expose (cairo_t* cr, cairo_rectangle_t* area)
 		last_peak_rect.width = 0;
 		last_peak_rect.height = 0;
 	}
+
+	// draw scale marks (e.g. 0/-3/-10 dBFS)
+	if (!_ticks.empty () && pixwidth >= 3) {
+		cairo_set_source_rgba (cr, 0.0, 0.0, 0.0, 0.6);
+		for (std::vector<float>::const_iterator t = _ticks.begin (); t != _ticks.end (); ++t) {
+			if (*t <= 0.0) {
+				continue;
+			}
+			const int y = 1 + pixheight - (int) floor (pixheight * min (*t, 1.0f));
+			cairo_rectangle (cr, 1, y, pixwidth, 1);
+			cairo_fill (cr);
+		}
+	}
 }
 
 void
@@ -698,6 +711,19 @@ FastMeter::horizontal_expose (cairo_t* cr, cairo_rectangle_t* area)
 		last_peak_rect.width = 0;
 		last_peak_rect.height = 0;
 	}
+
+	// draw scale marks (e.g. 0/-3/-10 dBFS)
+	if (!_ticks.empty () && pixheight >= 3) {
+		cairo_set_source_rgba (cr, 0.0, 0.0, 0.0, 0.6);
+		for (std::vector<float>::const_iterator t = _ticks.begin (); t != _ticks.end (); ++t) {
+			if (*t <= 0.0) {
+				continue;
+			}
+			const int x = 1 + pixwidth - (int) floor (pixwidth * min (*t, 1.0f));
+			cairo_rectangle (cr, x, 1, 1, pixheight);
+			cairo_fill (cr);
+		}
+	}
 }
 
 void
@@ -741,7 +767,7 @@ FastMeter::set (float lvl, float peak)
 		return;
 	}
 
-	if (!UIConfigurationBase::instance().get_fastmeter_partial_exposure ()) {
+	if (! _ticks.empty () || !UIConfigurationBase::instance().get_fastmeter_partial_exposure ()) {
 		/* https://tracker.ardour.org/view.php?id=10293#c30611
 		 * partial exposure on macOS (even with offscreen surface) causes
 		 * the application to spend significant time in CG::DisplayList::executeEntries
@@ -908,6 +934,16 @@ FastMeter::queue_horizontal_redraw (const Glib::RefPtr<Gdk::Window>& win, float 
 		gdk_region_destroy(region);
 		region = 0;
 	}
+}
+
+void
+FastMeter::set_tick_marks (std::vector<float> const& fractions)
+{
+	if (fractions == _ticks) {
+		return;
+	}
+	_ticks = fractions;
+	queue_draw ();
 }
 
 void
