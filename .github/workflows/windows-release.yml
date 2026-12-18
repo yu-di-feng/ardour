@@ -41,6 +41,9 @@ jobs:
       - name: Configure
         run: |
           $vcpkg = Join-Path $PWD "tools\win_packaging\vcpkg\installed\x64-windows"
+          # force waf to use vcpkg's pkgconf (not Strawberry Perl's pkg-config.bat,
+          # which passes wrong/empty cflags to the build)
+          Copy-Item "$vcpkg\tools\pkgconf\pkgconf.exe" "$vcpkg\tools\pkgconf\pkg-config.exe" -Force
           $env:PATH = "$vcpkg\tools\pkgconf;$vcpkg\bin;$env:PATH"
           $env:PKG_CONFIG_PATH = "$vcpkg\lib\pkgconfig;$vcpkg\share\pkgconfig"
           python waf configure --prefix="$PWD\install" --configdir=share --ptformat --dist-target=msvc --cxx17 --optimize --also-include="$vcpkg\include" --also-libdir="$vcpkg\lib"
