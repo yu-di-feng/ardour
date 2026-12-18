@@ -80,11 +80,17 @@ jobs:
         run: |
           $d = git describe --tags
           if ($d -match '-(\d+)-g[0-9a-f]+$') { $ver = $Matches[1] } else { $ver = ($d -replace '^v','') -replace '-zh$','' }
-          $exe = (Get-ChildItem install\lib\ardour9 -Filter "ardour-*.exe" | Select-Object -First 1).Name
-          Write-Host "installer version: $ver, main exe: $exe"
+          # locate the main executable anywhere under the install tree
+          $exeItem = Get-ChildItem install -Recurse -Filter "ardour-*.exe" | Select-Object -First 1
+          if (-not $exeItem) { $exeItem = Get-ChildItem install -Recurse -Filter "ardour*.exe" | Select-Object -First 1 }
+          if (-not $exeItem) { throw "main ardour executable not found under install/" }
+          $installRoot = (Resolve-Path 'install').Path
+          $exeRel = $exeItem.FullName.Substring($installRoot.Length + 1)
+          Write-Host "installer version: $ver, main exe: $exeRel"
+          Get-ChildItem install | ForEach-Object { Write-Host "install/$($_.Name)" }
           $iss = (Get-Content tools\win_packaging\Ardour9-Setup.iss -Raw)
           $iss = $iss -replace [regex]::Escape('#define AppVersion "9.11.80"'), "#define AppVersion `"$ver`""
-          $iss = $iss -replace [regex]::Escape('#define MainExe "lib\ardour9\ardour-9.11.79.exe"'), "#define MainExe `"lib\ardour9\$exe`""
+          $iss = $iss -replace [regex]::Escape('#define MainExe "lib\ardour9\ardour-9.11.79.exe"'), "#define MainExe `"$exeRel`""
           $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ardour\gtk2_ardour\icons\Ardour.ico'), ((Join-Path $PWD 'gtk2_ardour\icons') + '\Ardour.ico')
           $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ardour-win64\*'), ((Join-Path $PWD 'install') + '\*')
           $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ChineseSimplified.isl'), 'compiler:Languages\ChineseSimplified.isl'
