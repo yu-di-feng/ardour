@@ -43,6 +43,7 @@
 | 编辑区修饰键重映射 | Shift+滚轮=音轨宽度（上宽下窄）、Command+滚轮=水平滚动、Option+滚轮=水平缩放 | `gtk2_ardour/editor_canvas_events.cc` |
 | 滚轮细调 | 旋钮 1% 满量程每格，Cmd/Alt 为 1/10、1/100 步长 | `libs/widgets/ardour_ctrl_base.cc` |
 | 双击复位默认值 | 音量回 0dB、声像回中央、插件参数回默认 | 各控件 |
+| 旋钮参数浮窗上移 | 修剪等旋钮悬停时参数浮窗显示在旋钮上方，不被鼠标遮挡（贴屏幕顶部自动回落下方） | `libs/gtkmm2ext/persistent_tooltip.cc` |
 
 ### 四、输入法与平台支持
 
