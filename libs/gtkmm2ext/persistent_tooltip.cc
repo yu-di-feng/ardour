@@ -31,8 +31,9 @@ bool PersistentTooltip::_tooltips_enabled = true;
 unsigned int PersistentTooltip::_tooltip_timeout = 500;
 
 /** @param target The widget to provide the tooltip for */
-PersistentTooltip::PersistentTooltip (Gtk::Widget* target, bool  draggable, int margin_y)
+PersistentTooltip::PersistentTooltip (Gtk::Widget* target, bool  draggable, int margin_y, bool above)
 	: _target (target)
+	, _above (above)
 	, _window (0)
 	, _label (0)
 	, _draggable (draggable)
@@ -182,8 +183,23 @@ PersistentTooltip::update_position ()
 
 	int left   = tgt_x + (tgt_w - w) / 2;
 	int right  = left + w;
-	int top    = tgt_y + tgt_h + _margin_y;
-	int bottom = top + h;
+	int top;
+	int bottom;
+
+	if (_above) {
+		/* fork extension: show the tooltip above the widget so the
+		 * mouse cursor does not cover it */
+		top = tgt_y - h - _margin_y;
+		bottom = top + h;
+		if (top < monitor.y) {
+			/* would be off the top of the screen, show below */
+			top = tgt_y + tgt_h + _margin_y;
+			bottom = top + h;
+		}
+	} else {
+		top = tgt_y + tgt_h + _margin_y;
+		bottom = top + h;
+	}
 
 	int sw = monitor.x + monitor.width;
 

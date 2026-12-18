@@ -33,7 +33,7 @@ namespace Gtkmm2ext {
 class LIBGTKMM2EXT_API PersistentTooltip : public sigc::trackable
 {
   public:
-	PersistentTooltip (Gtk::Widget *, bool draggable = false, int margin_y = 0);
+	PersistentTooltip (Gtk::Widget *, bool draggable = false, int margin_y = 0, bool above = false);
 	virtual ~PersistentTooltip ();
 
 	void set_tip (std::string);
@@ -59,6 +59,8 @@ class LIBGTKMM2EXT_API PersistentTooltip : public sigc::trackable
 
 	/** The widget that we are providing a tooltip for */
 	Gtk::Widget* _target;
+	/** show the window above instead of below the target */
+	bool _above;
 	/** Our window */
 	Gtk::Window* _window;
 	/** Our label */

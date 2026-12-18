@@ -418,7 +418,7 @@ ArdourCtrlBase::on_leave_notify_event (GdkEventCrossing* ev)
 }
 
 CtrlPersistentTooltip::CtrlPersistentTooltip (Gtk::Widget* w)
-	: PersistentTooltip (w, true, 3)
+	: PersistentTooltip (w, true, 3, true)
 	, _dragging (false)
 {
 }
