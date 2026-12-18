@@ -566,7 +566,10 @@ RouteTimeAxisView::apply_region_locks (bool yn)
 		return;
 	}
 
-	for (auto const& r : *(pl->region_list ())) {
+	/* keep the list alive while iterating (region_list() returns a copy) */
+	std::shared_ptr<ARDOUR::RegionList> rl = pl->region_list ();
+
+	for (auto const& r : *rl) {
 		r->set_locked (yn);
 	}
 }
