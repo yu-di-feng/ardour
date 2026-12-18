@@ -80,19 +80,33 @@ jobs:
         run: |
           $d = git describe --tags
           if ($d -match '-(\d+)-g[0-9a-f]+$') { $ver = $Matches[1] } else { $ver = ($d -replace '^v','') -replace '-zh$','' }
-          # locate the main executable anywhere under the install tree
-          $exeItem = Get-ChildItem install -Recurse -Filter "ardour-*.exe" | Select-Object -First 1
-          if (-not $exeItem) { $exeItem = Get-ChildItem install -Recurse -Filter "ardour*.exe" | Select-Object -First 1 }
-          if (-not $exeItem) { throw "main ardour executable not found under install/" }
-          $installRoot = (Resolve-Path 'install').Path
+          # the portable-ZIP step may have moved install/ to staging/Ardour9;
+          # search candidate dirs non-recursively (vcpkg buildtrees contain
+          # junction loops that break recursive enumeration)
+          $root = if (Test-Path 'install') { 'install' } elseif (Test-Path 'staging\Ardour9') { 'staging\Ardour9' } else { throw "neither install/ nor staging/Ardour9 exists" }
+          Write-Host "install tree root: $root"
+          $cands = @("$root\bin", "$root\lib\ardour9", "$root\lib", "$root") | Where-Object { Test-Path $_ }
+          $exeItem = $null
+          foreach ($c in $cands) {
+            $exeItem = Get-ChildItem $c -Filter "ardour-*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($exeItem) { break }
+          }
+          if (-not $exeItem) {
+            foreach ($c in $cands) {
+              $exeItem = Get-ChildItem $c -Filter "*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "ardour*" } | Select-Object -First 1
+              if ($exeItem) { break }
+            }
+          }
+          if (-not $exeItem) { throw "main ardour executable not found in $root" }
+          $installRoot = (Resolve-Path $root).Path
           $exeRel = $exeItem.FullName.Substring($installRoot.Length + 1)
           Write-Host "installer version: $ver, main exe: $exeRel"
-          Get-ChildItem install | ForEach-Object { Write-Host "install/$($_.Name)" }
+          Get-ChildItem $root | ForEach-Object { Write-Host "$root/$($_.Name)" }
           $iss = (Get-Content tools\win_packaging\Ardour9-Setup.iss -Raw)
           $iss = $iss -replace [regex]::Escape('#define AppVersion "9.11.80"'), "#define AppVersion `"$ver`""
           $iss = $iss -replace [regex]::Escape('#define MainExe "lib\ardour9\ardour-9.11.79.exe"'), "#define MainExe `"$exeRel`""
           $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ardour\gtk2_ardour\icons\Ardour.ico'), ((Join-Path $PWD 'gtk2_ardour\icons') + '\Ardour.ico')
-          $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ardour-win64\*'), ((Join-Path $PWD 'install') + '\*')
+          $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ardour-win64\*'), ($installRoot + '\*')
           $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ChineseSimplified.isl'), 'compiler:Languages\ChineseSimplified.isl'
           Set-Content tools\win_packaging\Ardour9-Setup.ci.iss $iss
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /Odist "tools\win_packaging\Ardour9-Setup.ci.iss"
