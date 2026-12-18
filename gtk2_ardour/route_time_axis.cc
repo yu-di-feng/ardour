@@ -1131,6 +1131,7 @@ RouteTimeAxisView::set_height (uint32_t h, TrackHeightMode m, bool from_idle)
 
 		route_group_button.show();
 		automation_button.show();
+		edit_lock_button.show();
 
 		if (is_track() && track()->mode() == ARDOUR::Normal) {
 			playlist_button.show();
@@ -1152,6 +1153,7 @@ RouteTimeAxisView::set_height (uint32_t h, TrackHeightMode m, bool from_idle)
 
 		route_group_button.hide ();
 		automation_button.hide ();
+		edit_lock_button.hide ();
 
 		if (is_track() && track()->mode() == ARDOUR::Normal) {
 			playlist_button.hide ();
