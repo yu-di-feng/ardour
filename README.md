@@ -2,11 +2,11 @@
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.111-zh）
+## 下载（最新版本 v9.11.126-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.111-arm64.dmg` | 9.11.111 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.126-arm64.dmg` | 9.11.126 |
 | Windows x64 | `Ardour9-9.11.80-Windows-x64-Setup.exe` | 9.11.80 构建* |
 
 > \* Windows 版本号独立计数（构建时 `git describe` 的提交数），与 macOS 标签号不一致属正常现象；Windows 安装器不含 ZIP 附件，如需便携版可自行解包安装器或从源码构建。
@@ -63,6 +63,7 @@
 | 音轨头部重排 | 名称独占一行，录音/静音/独奏/播放列表/自动化/编组单独一行，音量拉杆竖放 | `gtk2_ardour/time_axis_view*.cc` |
 | 拖动阻尼 | 保持原生线性跟手，不引入渐进加速 | （曾试验后移除） |
 | 音轨锁止按钮 | 音轨头部第一按钮，锁定后该音轨区域不可编辑、不可录音、推子/静音/独奏/自动化不可改动，随 session 保存恢复 | `gtk2_ardour/route_time_axis.cc`、`libs/ardour/route.cc` |
+| 电平表刻度线 | 音轨头部与调音台电平表绘制 0/-3/-10 dBFS 刻度线（Peak0dB/Peak/VU 表型），有刻度时关闭局部重绘以保持刻度完整 | `libs/widgets/fastmeter.cc`、`gtk2_ardour/level_meter.cc` |
 
 ## Windows x64 构建要点（MSVC + vcpkg + waf）
 
