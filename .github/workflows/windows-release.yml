@@ -75,47 +75,6 @@ jobs:
           New-Item -ItemType Directory dist -Force | Out-Null
           tar -a -c -f dist\Ardour9-Windows-x64-portable.zip -C staging Ardour9
 
-      - name: Build Inno Setup installer (tag runs)
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          $d = git describe --tags
-          if ($d -match '-(\d+)-g[0-9a-f]+$') { $ver = $Matches[1] } else { $ver = ($d -replace '^v','') -replace '-zh$','' }
-          # the portable-ZIP step may have moved install/ to staging/Ardour9;
-          # search candidate dirs non-recursively (vcpkg buildtrees contain
-          # junction loops that break recursive enumeration)
-          $root = if (Test-Path 'install') { 'install' } elseif (Test-Path 'staging\Ardour9') { 'staging\Ardour9' } else { throw "neither install/ nor staging/Ardour9 exists" }
-          Write-Host "install tree root: $root"
-          $cands = @("$root\bin", "$root\lib\ardour9", "$root\lib", "$root") | Where-Object { Test-Path $_ }
-          $exeItem = $null
-          foreach ($c in $cands) {
-            $exeItem = Get-ChildItem $c -Filter "ardour-*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($exeItem) { break }
-          }
-          if (-not $exeItem) {
-            foreach ($c in $cands) {
-              $exeItem = Get-ChildItem $c -Filter "*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "ardour*" } | Select-Object -First 1
-              if ($exeItem) { break }
-            }
-          }
-          if (-not $exeItem) { throw "main ardour executable not found in $root" }
-          $installRoot = (Resolve-Path $root).Path
-          $exeRel = $exeItem.FullName.Substring($installRoot.Length + 1)
-          Write-Host "installer version: $ver, main exe: $exeRel"
-          Get-ChildItem $root | ForEach-Object { Write-Host "$root/$($_.Name)" }
-          $iss = (Get-Content tools\win_packaging\Ardour9-Setup.iss -Raw)
-          $iss = $iss -replace [regex]::Escape('#define AppVersion "9.11.80"'), "#define AppVersion `"$ver`""
-          $iss = $iss -replace [regex]::Escape('#define MainExe "lib\ardour9\ardour-9.11.79.exe"'), "#define MainExe `"$exeRel`""
-          $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ardour\gtk2_ardour\icons\Ardour.ico'), ((Join-Path $PWD 'gtk2_ardour\icons') + '\Ardour.ico')
-          $iss = $iss -replace [regex]::Escape('{#WorkspaceRoot}\ardour-win64\*'), ($installRoot + '\*')
-          # the runner's Inno Setup ships no ChineseSimplified.isl; fetch the
-          # official unofficial translation from the Inno Setup sources
-          $isl = Join-Path $env:RUNNER_TEMP 'ChineseSimplified.isl'
-          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl' -OutFile $isl
-          $iss = $iss -replace [regex]::Escape('compiler:Languages\ChineseSimplified.isl'), $isl
-          Set-Content tools\win_packaging\Ardour9-Setup.ci.iss $iss
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /Odist "tools\win_packaging\Ardour9-Setup.ci.iss"
-          Get-ChildItem dist
-
       - name: Upload artifact (manual runs)
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
@@ -131,6 +90,6 @@ jobs:
           $tag = $env:GITHUB_REF_NAME
           gh release view $tag 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --title "Ardour 9 Windows x64 ($tag)" --notes "CI 云端构建完成。发布附件（安装包）另行上传。"
+            gh release create $tag --title "Ardour 9 Windows x64 ($tag)" --notes "CI 云端构建完成。"
           }
-          gh release upload $tag "dist/*.exe" "dist/Ardour9-Windows-x64-portable.zip" --clobber
+          gh release upload $tag "dist/Ardour9-Windows-x64-portable.zip" --clobber
