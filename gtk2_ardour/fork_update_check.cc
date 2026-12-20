@@ -91,6 +91,29 @@ ForkUpdateCheck::instance ()
 	return fuc;
 }
 
+/* Release 是否包含 Windows 安装包资产：只提示 Windows 用户能真正下载的更新，
+ * 排除仅包含 macOS DMG 的 Release */
+static bool
+has_windows_asset (const string& json)
+{
+	const string needle = "\"browser_download_url\":\"";
+	string::size_type p = json.find (needle);
+	while (p != string::npos) {
+		p += needle.size ();
+		const string::size_type e = json.find ('"', p);
+		if (e == string::npos) {
+			break;
+		}
+		const string u = json.substr (p, e - p);
+		if (u.find ("Windows") != string::npos
+		    && u.size () > 4 && u.compare (u.size () - 4, 4, ".exe") == 0) {
+			return true;
+		}
+		p = json.find (needle, e);
+	}
+	return false;
+}
+
 ForkUpdateCheck::ForkUpdateCheck ()
 	: _update_available (false)
 {
@@ -212,6 +235,11 @@ ForkUpdateCheck::check_in_background ()
 
 	/* 本地构建不比 Release 旧时不提示（开发机常见） */
 	if (!is_newer_version (tag, ARDOUR::revision)) {
+		return;
+	}
+
+	/* 只在 Release 提供 Windows 安装包时提示（排除仅 macOS 的更新） */
+	if (!has_windows_asset (json)) {
 		return;
 	}
 
