@@ -2,6 +2,8 @@
  * 本 fork 的更新检查实现。
  * 状态文件记录最近一次成功检查的时间与最近提示过的版本号，
  * 24 小时内不重复请求；查询失败静默。
+ * 只对包含本平台产物（macOS: DMG；Windows: ZIP/EXE）的 Release 提示，
+ * 其它平台的更新不通知。
  */
 
 #include <cstdlib>
@@ -26,7 +28,7 @@
 
 using std::string;
 
-static const char* FORK_RELEASES_API   = "https://api.github.com/repos/yu-di-feng/ardour/releases/latest";
+static const char* FORK_RELEASES_API   = "https://api.github.com/repos/yu-di-feng/ardour/releases?per_page=30";
 static const char* FORK_STATE_FILE     = "last_seen_release";
 static const long  FORK_CHECK_INTERVAL = 86400; /* 秒 */
 
@@ -168,6 +170,49 @@ extract_json_string (const string& json, const string& key, string& value)
 	return true;
 }
 
+/* 单个 release 的 JSON 片段中是否包含本平台可用的产物：
+ * macOS 只认 DMG，Windows 只认 ZIP/EXE，其余平台不限定 */
+static bool
+release_has_platform_asset (const string& chunk)
+{
+#if defined(PLATFORM_WINDOWS) || defined(__APPLE__)
+	const string assets_key = "\"assets\"";
+	const string::size_type a = chunk.find (assets_key);
+	if (a == string::npos) {
+		return false;
+	}
+	/* 资产列表在 body 之后、下一个 release 之前，取到本片段结尾即可 */
+	const string assets = chunk.substr (a);
+# if defined(PLATFORM_WINDOWS)
+	return assets.find (".zip") != string::npos || assets.find (".exe") != string::npos;
+# else /* __APPLE__ */
+	return assets.find (".dmg") != string::npos;
+# endif
+#else
+	return true;
+#endif
+}
+
+/* 在 JSON 中定位 "key"（键与冒号之间可能有空白，GitHub API 返回
+ * pretty JSON），返回冒号后第一个引号的位置；找不到返回 npos */
+static string::size_type
+find_json_value_start (const string& json, string::size_type from, const string& key)
+{
+	const string::size_type k = json.find (key, from);
+	if (k == string::npos) {
+		return string::npos;
+	}
+	const string::size_type colon = json.find (':', k + key.size ());
+	if (colon == string::npos) {
+		return string::npos;
+	}
+	string::size_type v = colon + 1;
+	while (v < json.size () && (json[v] == ' ' || json[v] == '\t')) {
+		++v;
+	}
+	return (v < json.size () && json[v] == '"') ? v : string::npos;
+}
+
 void
 ForkUpdateCheck::start_check ()
 {
@@ -195,11 +240,41 @@ ForkUpdateCheck::check_in_background ()
 		return; /* 网络失败：静默，不写状态，下次启动重试 */
 	}
 
+	/* release 列表从新到旧排序，取第一个包含本平台产物的 release；
+	 * 纯其它平台的更新（例如只补传了 Windows 安装器）不通知 */
 	string tag, url;
-	if (!extract_json_string (json, "tag_name", tag) || tag.empty ()) {
-		return;
+	const string tag_key = "\"tag_name\"";
+	string::size_type p = 0;
+	while (true) {
+		const string::size_type t = find_json_value_start (json, p, tag_key);
+		if (t == string::npos) {
+			break;
+		}
+		const string::size_type t_end = json.find ('"', t + 1);
+		if (t_end == string::npos) {
+			break;
+		}
+		/* 片段要含键本身，供 extract_json_string 提取 tag 与 url */
+		const string::size_type key_pos = json.rfind (tag_key, t);
+		const string::size_type next = json.find (tag_key, t_end);
+		const string chunk = json.substr (key_pos,
+		                                  (next == string::npos) ? string::npos : next - key_pos);
+
+		string ct, cu;
+		if (extract_json_string (chunk, "tag_name", ct) && !ct.empty ()
+		    && extract_json_string (chunk, "html_url", cu)
+		    && release_has_platform_asset (chunk)) {
+			tag = ct;
+			url = cu;
+			break;
+		}
+		p = (next == string::npos) ? string::npos : next;
 	}
-	if (!extract_json_string (json, "html_url", url) || url.empty ()) {
+
+	if (tag.empty ()) {
+		return; /* 没有包含本平台产物的 release */
+	}
+	if (url.empty ()) {
 		url = "https://github.com/yu-di-feng/ardour/releases";
 	}
 
