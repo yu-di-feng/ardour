@@ -7,10 +7,10 @@
 | 平台 | 文件 | 版本 |
 |------|------|------|
 | macOS arm64 (Apple Silicon) | `Ardour-9.11.137-arm64.dmg` | 9.11.137 |
-| Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.80 构建* |
-| Windows x64（安装器） | `Ardour9-9.11.80-Windows-x64-Setup.exe` | 9.11.80 构建* |
+| Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.137 |
+| Windows x64（安装器） | `Ardour9-9.11.137-Windows-x64-Setup.exe` | 9.11.137 |
 
-> \* Windows 版本号独立计数（构建时 `git describe` 的提交数），与 macOS 标签号不一致属正常现象；便携版 ZIP 由 GitHub Actions 自动构建并附到 Release，Setup.exe 安装器在 Windows 环境单独打包。
+> \* Windows 版本号已与 macOS 对齐：同为上游 `9.11` 标签之后的提交数（完整克隆 + 上游标签，`git describe` 自动推导）。本机构建需先 `git fetch --unshallow` 并拉取上游 `9.11` 标签、删除本地 fork 标签（`git config remote.origin.tagOpt --no-tags` 防止自动跟随）。
 
 ## 修改功能一览（按项目分类）
 
