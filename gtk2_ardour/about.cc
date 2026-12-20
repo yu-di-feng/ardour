@@ -646,7 +646,45 @@ About::About ()
 
 	set_translator_credits (t);
 	set_copyright (_("Copyright (C) 1999-2026 Paul Davis\n"));
-	set_license (gpl);
+	static char const* opus_license = X_("\n\
+			    Ogg Opus Codec Notice\n\
+\n\
+This software uses the Ogg Opus audio codec.\n\
+Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic,\n\
+                    Jean-Marc Valin, Timothy B. Terriberry,\n\
+                    CSIRO, Gregory Maxwell, Mark Borgerding,\n\
+                    Erik de Castro Lopo, Mozilla, Amazon\n\
+\n\
+Redistribution and use in source and binary forms, with or without\n\
+modification, are permitted provided that the following conditions\n\
+are met:\n\
+\n\
+- Redistributions of source code must retain the above copyright\n\
+notice, this list of conditions and the following disclaimer.\n\
+\n\
+- Redistributions in binary form must reproduce the above copyright\n\
+notice, this list of conditions and the following disclaimer in the\n\
+documentation and/or other materials provided with the distribution.\n\
+\n\
+- Neither the name of Internet Society, IETF or IETF Trust, nor the\n\
+names of specific contributors, may be used to endorse or promote\n\
+products derived from this software without specific prior written\n\
+permission.\n\
+\n\
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\
+``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n\
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\n\
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER\n\
+OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,\n\
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,\n\
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR\n\
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF\n\
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING\n\
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\n\
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\
+");
+	std::string license_text = std::string (gpl) + opus_license;
+	set_license (license_text.c_str ());
 	set_name (X_("Ardour"));
 	set_website (X_("https://ardour.org/"));
 	set_website_label (_("http://ardour.org/"));

@@ -445,9 +445,17 @@ ExportGraphBuilder::Encoder::init_writer (std::shared_ptr<AudioGrapher::SndfileW
 
 	writer.reset (new AudioGrapher::SndfileWriter<T> (writer_filename, format, channels, config.format->sample_rate(), config.broadcast_info));
 	writer->FileWritten.connect_same_thread (copy_files_connection, std::bind (&ExportGraphBuilder::Encoder::copy_files, this, _1));
-	if ((format & SF_FORMAT_SUBMASK) == ExportFormatBase::SF_Vorbis ||
-	    (format & SF_FORMAT_TYPEMASK) == ExportFormatBase::F_MPEG ||
-	    (format & SF_FORMAT_SUBMASK) == ExportFormatBase::SF_Opus) {
+	if ((format & SF_FORMAT_SUBMASK) == ExportFormatBase::SF_Opus) {
+		/* libsndfile's opus backend ignores SFC_SET_VBR_ENCODING_QUALITY;
+		 * it maps SFC_SET_COMPRESSION_LEVEL (0.0 = best quality) to
+		 * bitrate = ((1.0 - compression) * 250000.0 + 6000.0) per channel.
+		 * Send the inverted quality so the listed kb/s values take effect. */
+		double compression = 1.0 - config.format->codec_quality () / 100.f;
+		if (compression >= 0.0 && compression <= 1.0) {
+			writer->command (SFC_SET_COMPRESSION_LEVEL, &compression, sizeof (double));
+		}
+	} else if ((format & SF_FORMAT_SUBMASK) == ExportFormatBase::SF_Vorbis ||
+		   (format & SF_FORMAT_TYPEMASK) == ExportFormatBase::F_MPEG) {
 		/* libsndfile uses range 0..1 (worst.. best) for
 		 * SFC_SET_VBR_ENCODING_QUALITY and maps
 		 * SFC_SET_COMPRESSION_LEVEL = 1.0 - VBR_ENCODING_QUALITY

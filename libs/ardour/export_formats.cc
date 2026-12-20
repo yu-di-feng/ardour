@@ -408,16 +408,13 @@ ExportFormatOggOpus::ExportFormatOggOpus ()
 	add_sample_rate (SR_24);
 	add_sample_rate (SR_48);
 
-	/* libsndfile doesn't expose direct quality control,
-	 * bitrate = (((1.0 - quality) * (250000.0)) + 6000.0)
+	/* libsndfile doesn't expose direct quality control; its opus backend
+	 * maps SFC_SET_COMPRESSION_LEVEL to
+	 * bitrate = ((1.0 - compression) * 250000.0 + 6000.0) per channel
 	 */
-	add_codec_quality ("6 kb/s/channel",   0);
-	add_codec_quality ("32 kb/s/channel",  10); // 10.4
-	add_codec_quality ("64 kb/s/channel",  23); // 23.2
-	add_codec_quality ("96 kb/s/channel",  36);
-	add_codec_quality ("128 kb/s/channel", 49); // 48.8
-	add_codec_quality ("160 kb/s/channel", 61); // 61.6
-	add_codec_quality ("192 kb/s/channel", 74); // 74.42
+	add_codec_quality ("64 kb/s/channel",  23);  // 23.2
+	add_codec_quality ("128 kb/s/channel", 49);  // 48.8
+	add_codec_quality ("192 kb/s/channel", 74);  // 74.4
 	add_codec_quality ("256 kb/s/channel", 100);
 
 	set_extension ("opus");
