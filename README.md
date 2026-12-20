@@ -2,14 +2,15 @@
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.111-zh）
+## 下载（最新版本 v9.11.132-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.111-arm64.dmg` | 9.11.111 |
-| Windows x64 | `Ardour9-9.11.80-Windows-x64-Setup.exe` | 9.11.80 构建* |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.132-arm64.dmg` | 9.11.132 |
+| Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.80 构建* |
+| Windows x64（安装器） | `Ardour9-9.11.80-Windows-x64-Setup.exe` | 9.11.80 构建* |
 
-> \* Windows 版本号独立计数（构建时 `git describe` 的提交数），与 macOS 标签号不一致属正常现象；Windows 安装器不含 ZIP 附件，如需便携版可自行解包安装器或从源码构建。
+> \* Windows 版本号独立计数（构建时 `git describe` 的提交数），与 macOS 标签号不一致属正常现象；便携版 ZIP 由 GitHub Actions 自动构建并附到 Release，Setup.exe 安装器在 Windows 环境单独打包。
 
 ## 修改功能一览（按项目分类）
 
@@ -50,8 +51,8 @@
 | 功能 | 说明 | 主要代码位置 |
 |------|------|-------------|
 | macOS 中文输入法 | 修复 GTK2 quartz 后端 IME 消费逻辑，拼音等输入法可在所有文本框输入（上游仅支持粘贴非拉丁文本） | `libs/tk/ydk/quartz/gdkevents-quartz.c` |
-| Windows x64 构建 | MSVC + vcpkg 路线，GitHub Actions 云端构建发布 | `.github/workflows/windows-release.yml`、`tools/win_packaging/` |
-| Windows 安装器 | Inno Setup 中文向导、便携版 ZIP 双产物 | `tools/win_packaging/Ardour9-Setup.iss` |
+| Windows x64 构建 | MSVC + vcpkg 路线，GitHub Actions 云端构建发布（推送 `v*` 标签触发，产物为便携版 ZIP） | `.github/workflows/windows-release.yml`、`tools/win_packaging/` |
+| Windows 安装器 | Setup.exe 安装器由 Windows 环境单独打包，CI 不再构建 Inno Setup | `tools/win_packaging/Ardour9-Setup.iss` |
 | DMG 内置签名 | macOS 安装包出厂即含完整 ad-hoc 签名与 brotli 依赖修复，拖装即用 | `tools/osx_packaging/` |
 
 ### 五、默认值与界面布局
@@ -64,6 +65,7 @@
 | 拖动阻尼 | 保持原生线性跟手，不引入渐进加速 | （曾试验后移除） |
 | 音轨锁止按钮 | 音轨头部第一按钮，锁定后该音轨区域不可编辑、不可录音、推子/静音/独奏/自动化不可改动，随 session 保存恢复 | `gtk2_ardour/route_time_axis.cc`、`libs/ardour/route.cc` |
 | 区域增益参考线 | 内部编辑模式下绘制的电平调整线，退出后以黄色只读线条保留在区域上供参考 | `gtk2_ardour/audio_region_view.cc` |
+| VU 表刻度 | 音轨电平表按表型添加 0/-3/-10 dBFS 刻度线，峰值表为对数刻度 | `libs/widgets/fastmeter.cc`、`gtk2_ardour/level_meter.cc` |
 
 ## Windows x64 构建要点（MSVC + vcpkg + waf）
 
