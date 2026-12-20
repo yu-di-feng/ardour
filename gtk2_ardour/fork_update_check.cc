@@ -2,7 +2,7 @@
  * 本 fork 的更新检查实现。
  * 状态文件记录最近一次成功检查的时间与最近提示过的版本号，
  * 24 小时内不重复请求；查询失败静默。
- * 只对包含本平台产物（macOS: DMG；Windows: ZIP/EXE）的 Release 提示，
+ * 只对包含本平台产物（macOS: DMG；Windows: 安装器 EXE）的 Release 提示，
  * 其它平台的更新不通知。
  */
 
@@ -171,7 +171,7 @@ extract_json_string (const string& json, const string& key, string& value)
 }
 
 /* 单个 release 的 JSON 片段中是否包含本平台可用的产物：
- * macOS 只认 DMG，Windows 只认 ZIP/EXE，其余平台不限定 */
+ * macOS 只认 DMG，Windows 只认安装器 EXE，其余平台不限定 */
 static bool
 release_has_platform_asset (const string& chunk)
 {
@@ -184,7 +184,7 @@ release_has_platform_asset (const string& chunk)
 	/* 资产列表在 body 之后、下一个 release 之前，取到本片段结尾即可 */
 	const string assets = chunk.substr (a);
 # if defined(PLATFORM_WINDOWS)
-	return assets.find (".zip") != string::npos || assets.find (".exe") != string::npos;
+	return assets.find (".exe") != string::npos;
 # else /* __APPLE__ */
 	return assets.find (".dmg") != string::npos;
 # endif

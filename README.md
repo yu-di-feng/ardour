@@ -22,7 +22,7 @@
 | 主菜单/右键菜单补译 | Session/Edit/View/Window 等菜单 78 条，含标记交互、播放列表、Cue 网格 | `gtk2_ardour/*_actions.cc`、`ardour.menus.in` |
 | 语言选择页签 | 首选项 → 常规下第二个页签，可选界面语言 | 首选项对话框 |
 | Windows 语言自动检测 | 无环境变量时用 `LCIDToLocaleName` 检测系统语言 | `gtk2_ardour/main.cc` |
-| 启动检查更新 | 启动后查询本仓库 GitHub Releases，发现**含本平台产物**（macOS 认 DMG，Windows 认 ZIP/EXE）的新版本才弹窗提示，其它平台的更新不通知 | `gtk2_ardour/fork_update_check.cc` |
+| 启动检查更新 | 启动后查询本仓库 GitHub Releases，仅当新版本包含**本平台产物**（macOS 认 DMG，Windows 认安装器 EXE）时弹窗提示，其它平台的更新不通知；版本号比较兼容 tag 与本地构建两种形式，点击可打开下载页 | `gtk2_ardour/fork_update_check.cc` |
 | 快捷键速查表 | Help 菜单新增入口，按功能分组列出全部动作与快捷键 | `gtk2_ardour/ardour_ui_*.cc` |
 
 ### 二、无障碍（ATK 标签与键盘焦点）
