@@ -1288,11 +1288,17 @@ AudioRegionView::update_envelope_visibility ()
 		}
 		_fx_line->canvas_group().raise_to_top ();
 		_fx_line->canvas_group().set_ignore_events (false);
-	} else if (UIConfiguration::instance().get_show_region_gain() || trackview.editor().current_mouse_mode() == Editing::MouseRange ) {
+		_fx_line->set_line_color ("automation line");
+	} else if (UIConfiguration::instance().get_show_region_gain() || trackview.editor().current_mouse_mode() == Editing::MouseRange
+	           || !audio_region()->envelope()->events().empty()) {
+		/* keep internally-edited region gain lines visible as a read-only
+		 * yellow reference; the envelope may not be modified outside the
+		 * draw/content (internal edit) mouse modes */
 		_fx_line->add_visibility (EditorAutomationLine::Line);
 		_fx_line->remove_visibility (EditorAutomationLine::ControlPoints);
 		_fx_line->canvas_group().raise_to_top ();
 		_fx_line->canvas_group().set_ignore_events (true);
+		_fx_line->set_line_color ("alert:yellow");
 	} else {
 		_fx_line->set_visibility (EditorAutomationLine::VisibleAspects(0));
 	}

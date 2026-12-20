@@ -63,6 +63,7 @@
 | 音轨头部重排 | 名称独占一行，录音/静音/独奏/播放列表/自动化/编组单独一行，音量拉杆竖放 | `gtk2_ardour/time_axis_view*.cc` |
 | 拖动阻尼 | 保持原生线性跟手，不引入渐进加速 | （曾试验后移除） |
 | 音轨锁止按钮 | 音轨头部第一按钮，锁定后该音轨区域不可编辑、不可录音、推子/静音/独奏/自动化不可改动，随 session 保存恢复 | `gtk2_ardour/route_time_axis.cc`、`libs/ardour/route.cc` |
+| 区域增益参考线 | 内部编辑模式下绘制的电平调整线，退出后以黄色只读线条保留在区域上供参考 | `gtk2_ardour/audio_region_view.cc` |
 
 ## Windows x64 构建要点（MSVC + vcpkg + waf）
 
