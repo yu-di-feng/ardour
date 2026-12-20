@@ -2,11 +2,11 @@
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.137-zh）
+## 下载（最新版本 v9.11.143-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.137-arm64.dmg` | 9.11.137 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.143-arm64.dmg` | 9.11.143 |
 | Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.137 |
 | Windows x64（安装器） | `Ardour9-9.11.137-Windows-x64-Setup.exe` | 9.11.137 |
 
@@ -66,6 +66,14 @@
 | 音轨锁止按钮 | 音轨头部第一按钮，锁定后该音轨区域不可编辑、不可录音、推子/静音/独奏/自动化不可改动，随 session 保存恢复 | `gtk2_ardour/route_time_axis.cc`、`libs/ardour/route.cc` |
 | 区域增益参考线 | 内部编辑模式下绘制的电平调整线，退出后以黄色只读线条保留在区域上供参考 | `gtk2_ardour/audio_region_view.cc` |
 | 电平表刻度线 | 音轨头部与调音台电平表绘制 0/-3/-10 dBFS 刻度线（Peak0dB/Peak/VU 表型），有刻度时关闭局部重绘以保持刻度完整 | `libs/widgets/fastmeter.cc`、`gtk2_ardour/level_meter.cc` |
+
+### 六、导出与编解码
+
+| 功能 | 说明 | 主要代码位置 |
+|------|------|-------------|
+| Ogg OPUS 导出 | 导出对话框支持 Opus 格式，码率档 64/128/192/256 kb/s/声道；修复上游码率选择实际无效的问题（libsndfile opus 后端不处理原命令，改用 COMPRESSION_LEVEL 使档位生效） | `libs/ardour/export_formats.cc`、`export_graph_builder.cc` |
+| 自研 Opus 编解码 | libopus 使用本人修复版源码（[yu-di-feng/AudioCodecs](https://github.com/yu-di-feng/AudioCodecs)）构建，打包时替换官方版本，含完整编码器 | `opus/`（AudioCodecs 仓库） |
+| Opus 版权声明 | About 对话框许可页附 Ogg Opus BSD 版权声明，bundle 内附完整 COPYING（`Resources/doc/opus-COPYING.txt`） | `gtk2_ardour/about.cc` |
 
 ## Windows x64 构建要点（MSVC + vcpkg + waf）
 
