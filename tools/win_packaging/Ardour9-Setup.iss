@@ -1,4 +1,4 @@
-; Inno Setup script for Ardour 9 Windows x64 installer
+﻿; Inno Setup script for Ardour 9 Windows x64 installer
 ;
 ; Prerequisite: a complete portable install tree (waf install output plus
 ; runtime DLLs) and the ChineseSimplified.isl language file.
@@ -11,8 +11,8 @@
 ; Adjust the three WorkspaceRoot defines if your tree differs.
 
 #define WorkspaceRoot "..\..\.."
-#define AppVersion "9.11.137"
-#define MainExe "lib\ardour9\ardour-9.11.137.exe"
+#define AppVersion "9.11.143"
+#define MainExe "lib\ardour9\ardour-9.11.143.exe"
 
 [Setup]
 AppId={{8F7A2C9B-1D4E-4A6B-9C3D-2E5F1A7B8C9D}
@@ -47,3 +47,4 @@ Name: "{commondesktop}\Ardour 9"; Filename: "{app}\{#MainExe}"; IconFilename: "{
 
 [Run]
 Filename: "{app}\{#MainExe}"; Description: "{cm:LaunchProgram,Ardour 9}"; Flags: nowait postinstall skipifsilent
+

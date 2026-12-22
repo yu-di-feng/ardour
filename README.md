@@ -8,7 +8,7 @@
 |------|------|------|
 | macOS arm64 (Apple Silicon) | `Ardour-9.11.143-arm64.dmg` | 9.11.143 |
 | Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.137 |
-| Windows x64（安装器） | `Ardour9-9.11.137-Windows-x64-Setup.exe` | 9.11.137 |
+| Windows x64（安装器） | `Ardour9-9.11.143-Windows-x64-Setup.exe` | 9.11.143 |
 
 > \* Windows 版本号已与 macOS 对齐：同为上游 `9.11` 标签之后的提交数（完整克隆 + 上游标签，`git describe` 自动推导）。本机构建需先 `git fetch --unshallow` 并拉取上游 `9.11` 标签、删除本地 fork 标签（`git config remote.origin.tagOpt --no-tags` 防止自动跟随）。
 
@@ -135,3 +135,4 @@ printf 1 > ~/Library/Preferences/Ardour9/.translate
 ## 更多文档
 
 官方文档请见 <https://ardour.org/>，构建说明见 <https://ardour.org/development.html>。
+
