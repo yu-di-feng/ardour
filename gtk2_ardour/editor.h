@@ -1179,6 +1179,7 @@ private:
 	void normalize_region ();
 	void adjust_region_gain (bool up);
 	void reset_region_gain ();
+	bool adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev);
 	void deinterlace_midi_regions (const RegionSelection& rs);
 	void deinterlace_selected_midi_regions ();
 	void set_tempo_curve_range (double& max, double& min) const;
