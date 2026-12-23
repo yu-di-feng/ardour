@@ -58,6 +58,7 @@ LevelMeterBase::LevelMeterBase (Session* s, PBD::EventLoop::InvalidationRecord* 
 	, meter_count (0)
 	, max_visible_meters (0)
 	, color_changed (false)
+	, _vu_zones (false)
 {
 	set_session (s);
 
@@ -209,6 +210,17 @@ LevelMeterBase::parameter_changed (string p)
 			(*i).max_peak = minus_infinity();
 		}
 	}
+}
+
+void
+LevelMeterBase::set_use_vu_zones (bool yn)
+{
+	if (_vu_zones == yn) {
+		return;
+	}
+	_vu_zones = yn;
+	color_changed = true;
+	setup_meters (meter_length, regular_meter_width, thin_meter_width);
 }
 
 void
@@ -452,6 +464,21 @@ LevelMeterBase::setup_meters (int len, int initial_width, int thin_width)
 						break;
 				}
 			}
+
+			/* editor track-header style: plain green/yellow/red zones
+			 * with -20/-10/-3/0 dBFS ticks (no characters)
+			 */
+			if (_vu_zones && (meter_type == MeterPeak0dB || meter_type == MeterPeak)) {
+				float (*lm)(float) = (meter_type == MeterPeak0dB) ? log_meter0dB : log_meter;
+				stp[0] = 115.0f * lm (-20.0f);
+				stp[1] = 115.0f * lm (-10.0f);
+				stp[2] = 115.0f * lm ( -3.0f);
+				stp[3] = 115.0f;
+				c[0] = c[1] = 0x008800ff;
+				c[2] = c[3] = c[4] = 0x00cc00ff;
+				c[5] = c[6] = 0xffe000ff;
+				c[7] = c[8] = c[9] = 0xff0000ff;
+			}
 		}
 		if (meters[n].width != width || meters[n].length != len || color_changed || meter_type != visible_meter_type || nmidi != midi_count) {
 			bool hl = meters[n].meter ? meters[n].meter->get_highlight() : false;
@@ -473,11 +500,17 @@ LevelMeterBase::setup_meters (int len, int initial_width, int thin_width)
 						ticks.push_back (log_meter0dB (0.0f));
 						ticks.push_back (log_meter0dB (-3.0f));
 						ticks.push_back (log_meter0dB (-10.0f));
+						if (_vu_zones) {
+							ticks.push_back (log_meter0dB (-20.0f));
+						}
 						break;
 					case MeterPeak:
 						ticks.push_back (log_meter (0.0f));
 						ticks.push_back (log_meter (-3.0f));
 						ticks.push_back (log_meter (-10.0f));
+						if (_vu_zones) {
+							ticks.push_back (log_meter (-20.0f));
+						}
 						break;
 					case MeterVU:
 						ticks.push_back (meter_deflect_vu (meter_lineup(0)));

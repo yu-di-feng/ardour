@@ -141,6 +141,10 @@ RouteTimeAxisView::RouteTimeAxisView (PublicEditor& ed, Session* sess, ArdourCan
     );
 
 	parameter_changed ("editor-stereo-only-meters");
+
+	/* editor track-header meter: green/yellow/red zones + -20/-10/-3/0 dB
+	 * tick marks without characters (VU-like) */
+	gm.get_level_meter ().set_use_vu_zones (true);
 }
 
 void

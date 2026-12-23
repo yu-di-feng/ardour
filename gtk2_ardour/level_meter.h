@@ -64,6 +64,8 @@ public:
 	void hide_meters ();
 	void setup_meters (int len=0, int width=3, int thin=2);
 	void set_max_audio_meter_count (uint32_t cnt = 0);
+	void set_use_vu_zones (bool yn);
+	bool use_vu_zones () const { return _vu_zones; }
 
 	/** Emitted in the GUI thread when a button is pressed over the meter */
 	PBD::Signal<bool(GdkEventButton *)> ButtonPress;
@@ -119,6 +121,7 @@ private:
 	void meter_type_changed (ARDOUR::MeterType);
 
 	bool color_changed;
+	bool _vu_zones;
 	void color_handler ();
 };
 
