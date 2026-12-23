@@ -306,6 +306,22 @@ Editor::set_selected_control_point_from_click (bool press, SelectionOperation op
 		return false;
 	}
 
+	/* fork extension: in content (internal edit) mode a direct click on a
+	 * control point always selects exactly that point, collapsing any
+	 * existing multi-selection on press. Modifier-click accumulate/toggle
+	 * is disabled so that only one point is ever selected at a time.
+	 */
+	if (current_mouse_mode () == Editing::MouseContent) {
+		if (!press) {
+			return false;
+		}
+		if (selection->selected (clicked_control_point) && selection->points.size () == 1) {
+			return false;
+		}
+		selection->set (clicked_control_point);
+		return true;
+	}
+
 	bool ret = false;
 
 	switch (op) {
