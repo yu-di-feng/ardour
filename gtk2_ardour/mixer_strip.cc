@@ -344,6 +344,7 @@ MixerStrip::init ()
 	global_vpacker.pack_start (solo_iso_table, Gtk::PACK_SHRINK);
 	global_vpacker.pack_start (mute_solo_table, Gtk::PACK_SHRINK);
 	global_vpacker.pack_start (gpm, Gtk::PACK_SHRINK);
+	gpm.set_meter_height (UIConfiguration::instance().get_mixer_meter_height ());
 	global_vpacker.pack_start (control_slave_ui, Gtk::PACK_SHRINK);
 	global_vpacker.pack_start (bottom_button_table, Gtk::PACK_SHRINK);
 	global_vpacker.pack_start (output_button, Gtk::PACK_SHRINK);
@@ -1882,6 +1883,8 @@ MixerStrip::parameter_changed (string p)
 		/* XXX do something or get rid of this parameter */
 	} else if (p == "use-route-color-widely") {
 		reset_strip_style ();
+	} else if (p == "mixer-meter-height") {
+		gpm.set_meter_height (UIConfiguration::instance().get_mixer_meter_height ());
 	}
 }
 

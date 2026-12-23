@@ -2668,6 +2668,21 @@ EditingContext::bind_mouse_mode_buttons ()
 	set_tooltip (mouse_draw_button, _("Draw Mode (draw and edit gain/notes/automation)"));
 	set_tooltip (mouse_timefx_button, _("Stretch Mode (time-stretch audio and midi regions, preserving pitch)"));
 	set_tooltip (mouse_content_button, _("Internal Edit Mode (edit notes and automation points)"));
+
+	/* update the snap button tooltip with the keyboard shortcut used to
+	   toggle snap (a context binding from the shared "Editing" set)
+	*/
+	Bindings* snap_bindings = Bindings::get_bindings (X_("Editing"));
+	RefPtr<Action> snap_action = ActionManager::get_action (X_("Editing/cycle-snap-mode"), false);
+	std::string snap_tip = _("Snap Mode\n\nRight-click to visit Snap preferences.");
+	if (snap_bindings && snap_action) {
+		Bindings::Operation op;
+		std::string const s = snap_bindings->get_binding_for_action (snap_action, op).display_label ();
+		if (!s.empty()) {
+			snap_tip += string_compose (_("\n\nShortcut: %1"), s);
+		}
+	}
+	set_tooltip (snap_mode_button, snap_tip);
 }
 
 Editing::MouseMode

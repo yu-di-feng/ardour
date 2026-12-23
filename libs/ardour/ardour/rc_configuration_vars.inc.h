@@ -193,9 +193,9 @@ CONFIG_VARIABLE (bool, stop_on_grid, "stop-on-grid", false)
 /* metering */
 
 CONFIG_VARIABLE (float, meter_falloff, "meter-falloff", 13.3f)
-CONFIG_VARIABLE (MeterType, meter_type_master, "meter-type-master", MeterK14)
-CONFIG_VARIABLE (MeterType, meter_type_track, "meter-type-track", MeterPeak)
-CONFIG_VARIABLE (MeterType, meter_type_bus, "meter-type-bus", MeterPeak)
+CONFIG_VARIABLE (MeterType, meter_type_master, "meter-type-master", MeterPeak0dB)
+CONFIG_VARIABLE (MeterType, meter_type_track, "meter-type-track", MeterPeak0dB)
+CONFIG_VARIABLE (MeterType, meter_type_bus, "meter-type-bus", MeterPeak0dB)
 
 /* miscellany */
 

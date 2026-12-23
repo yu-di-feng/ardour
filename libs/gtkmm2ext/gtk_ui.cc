@@ -443,15 +443,54 @@ UI::set_tip (Widget *w, const gchar *tip, const gchar *hlp)
 			bindings = binding_set->front ();
 		}
 
+		string shortcut;
+
 		if (bindings) {
 			Bindings::Operation op;
 			KeyboardKey kb = bindings->get_binding_for_action (action, op);
-			string shortcut = kb.display_label ();
-			if (!shortcut.empty()) {
-				replace_all (shortcut, "<", "");
-				replace_all (shortcut, ">", "-");
-				msg.append(_("\n\nShortcut: ")).append (shortcut);
+			shortcut = kb.display_label ();
+		}
+
+		if (shortcut.empty()) {
+			/* the binding may live in a context-specific binding set
+			   that is not reachable from this widget's hierarchy (e.g.
+			   mouse-mode tool shortcuts, which are attached to the
+			   editor canvas window only)
+			*/
+			for (std::list<Bindings*>::iterator b = Bindings::bindings.begin(); b != Bindings::bindings.end(); ++b) {
+				if (!*b) {
+					continue;
+				}
+				Bindings::Operation op;
+				KeyboardKey kb = (*b)->get_binding_for_action (action, op);
+				shortcut = kb.display_label ();
+				if (!shortcut.empty()) {
+					break;
+				}
 			}
+		}
+
+		if (shortcut.empty()) {
+			/* last resort: the GTK accel map (keys installed by
+			   BindingSet::push_to_gtk live there)
+			*/
+			string const ap = action->get_accel_path ();
+			if (!ap.empty()) {
+				GtkAccelKey ak;
+				if (gtk_accel_map_lookup_entry (ap.c_str(), &ak)) {
+					gchar* lbl = gtk_accelerator_get_label (ak.accel_key, ak.accel_mods);
+					if (lbl) {
+						shortcut = lbl;
+						g_free (lbl);
+					}
+				}
+			}
+		}
+
+		if (!shortcut.empty()) {
+			replace_all (shortcut, "<", "");
+			replace_all (shortcut, ">", "-");
+			msg.append(_("\n\nShortcut: ")).append (shortcut);
 		}
 	}
 

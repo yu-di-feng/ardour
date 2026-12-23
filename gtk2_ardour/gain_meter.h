@@ -105,6 +105,12 @@ public:
 
 	virtual void setup_meters (int len=0);
 
+	/** Set the height of the fader + level meter block used in mixer
+	 *  strips.  A value of 0 restores the default (fader) length.
+	 */
+	void set_meter_height (int h);
+	int meter_height () const { return _meter_height; }
+
 	std::shared_ptr<PBD::Controllable> get_controllable();
 
 	LevelMeterHBox& get_level_meter() const { return *level_meter; }
@@ -225,6 +231,7 @@ private:
 
 	int _unscaled_fader_length;
 	int _unscaled_fader_girth;
+	int _meter_height;
 
 	PBD::ScopedConnection _level_meter_connection;
 
@@ -260,6 +267,11 @@ class GainMeter : public GainMeterBase, public Gtk::VBox
 
 	void meter_configuration_changed (ARDOUR::ChanCount);
 
+	bool meter_resize_press (GdkEventButton*);
+	bool meter_resize_motion (GdkEventMotion*);
+	bool meter_resize_release (GdkEventButton*);
+	void meter_resize_cursor ();
+
 	Gtk::HBox  gain_display_box;
 	Gtk::HBox  fader_box;
 	Gtk::VBox  fader_vbox;
@@ -267,6 +279,10 @@ class GainMeter : public GainMeterBase, public Gtk::VBox
 	Gtk::HBox  meter_hbox;
 	Gtk::Alignment fader_alignment;
 	Gtk::Alignment meter_alignment;
+	Gtk::EventBox meter_resize_bar;
+	bool meter_resize_dragging;
+	int  meter_resize_start_y;
+	int  meter_resize_start_height;
 	std::vector<ARDOUR::DataType> _types;
 };
 

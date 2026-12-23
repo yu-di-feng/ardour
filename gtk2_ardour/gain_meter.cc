@@ -114,6 +114,7 @@ GainMeterBase::GainMeterBase (Session* s, bool horizontal, int fader_length, int
 	, _meter_peaked (false)
 	, _unscaled_fader_length (fader_length)
 	, _unscaled_fader_girth (fader_girth)
+	, _meter_height (0)
 {
 	using namespace Menu_Helpers;
 
@@ -388,6 +389,13 @@ GainMeterBase::setup_meters (int len)
 		Gtk::Requisition sz;
 		sz = gain_slider->size_request (); // XXX
 		len = gain_slider->orientation () == FaderWidget::VERT ? sz.height : sz.width;
+	}
+
+	/* a user-defined height (set via the resize handle above the
+	   fader/meter block in mixer strips) overrides the default
+	*/
+	if (_meter_height > 0) {
+		len = _meter_height;
 	}
 
 	switch (_width) {
@@ -940,9 +948,41 @@ GainMeterBase::reset_dpi ()
 {
 	int length = rint (_unscaled_fader_length * UIConfiguration::instance().get_ui_scale());
 	int girth = rint (_unscaled_fader_girth * UIConfiguration::instance().get_ui_scale());
+	if (_meter_height > 0) {
+		length = _meter_height;
+	}
 	dynamic_cast<ArdourFader*>(gain_slider)->update_min_size (length, girth);
 
 	setup_meters();
+}
+
+void
+GainMeterBase::set_meter_height (int h)
+{
+	/* 0 means "use the default height", anything else is clamped to
+	   a usable range
+	*/
+	if (h != 0 && h < 32) {
+		h = 32;
+	} else if (h > 1024) {
+		h = 1024;
+	}
+
+	_meter_height = h;
+
+	if (!gain_slider) {
+		return;
+	}
+
+	int length = h > 0 ? h : rint (_unscaled_fader_length * UIConfiguration::instance().get_ui_scale());
+	int girth = rint (_unscaled_fader_girth * UIConfiguration::instance().get_ui_scale ());
+
+	ArdourFader* fader = dynamic_cast<ArdourFader*> (gain_slider);
+	if (fader) {
+		fader->update_min_size (length, girth);
+	}
+
+	setup_meters (h > 0 ? h : 0);
 }
 
 void
@@ -1009,7 +1049,21 @@ GainMeter::GainMeter (Session* s, int fader_length)
 
 	hbox.pack_start (fader_alignment, true, true);
 
+	meter_resize_dragging = false;
+	meter_resize_start_y = 0;
+	meter_resize_start_height = 0;
+
+	meter_resize_bar.set_size_request (-1, PX_SCALE(5, 5));
+	meter_resize_bar.set_name ("MeterResizeBar");
+	meter_resize_bar.add_events (Gdk::EventMask (Gdk::BUTTON_PRESS_MASK|Gdk::BUTTON_RELEASE_MASK|Gdk::POINTER_MOTION_MASK));
+	meter_resize_bar.signal_button_press_event().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_press), false);
+	meter_resize_bar.signal_motion_notify_event().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_motion), false);
+	meter_resize_bar.signal_button_release_event().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_release), false);
+	meter_resize_bar.signal_realize().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_cursor));
+	set_tooltip (&meter_resize_bar, _("Drag to resize the level meter height"));
+
 	pack_start (gain_display_box, Gtk::PACK_SHRINK);
+	pack_start (meter_resize_bar, Gtk::PACK_SHRINK);
 	pack_start (hbox, true, true);
 
 	meter_alignment.set (0.5, 0.5, 0.0, 1.0);
@@ -1044,6 +1098,66 @@ GainMeter::reset_dpi ()
 	if (route()) {
 		GainMeterBase::reset_dpi ();
 	}
+}
+
+void
+GainMeter::meter_resize_cursor ()
+{
+	Glib::RefPtr<Gdk::Window> win = meter_resize_bar.get_window ();
+	if (win) {
+		gdk_window_set_cursor (win->gobj(), gdk_cursor_new (GDK_SB_V_DOUBLE_ARROW));
+	}
+}
+
+bool
+GainMeter::meter_resize_press (GdkEventButton* ev)
+{
+	if (ev->button != 1 || ev->type != GDK_BUTTON_PRESS) {
+		return false;
+	}
+
+	meter_resize_dragging = true;
+	meter_resize_start_y = (int) rint (ev->y_root);
+
+	Gtk::Requisition sz = gain_slider->size_request ();
+	meter_resize_start_height = gain_slider->orientation () == FaderWidget::VERT
+		? sz.height
+		: sz.width;
+
+	gdk_pointer_grab (meter_resize_bar.get_window()->gobj(), false,
+			  GdkEventMask (Gdk::POINTER_MOTION_MASK|Gdk::BUTTON_RELEASE_MASK),
+			  NULL, NULL, ev->time);
+
+	return true;
+}
+
+bool
+GainMeter::meter_resize_motion (GdkEventMotion* ev)
+{
+	if (!meter_resize_dragging) {
+		return false;
+	}
+
+	int const dy = (int) rint (ev->y_root) - meter_resize_start_y;
+	set_meter_height (meter_resize_start_height - dy);
+
+	return true;
+}
+
+bool
+GainMeter::meter_resize_release (GdkEventButton* ev)
+{
+	if (ev->button != 1 || !meter_resize_dragging) {
+		return false;
+	}
+
+	meter_resize_dragging = false;
+	gdk_pointer_ungrab (GDK_CURRENT_TIME);
+
+	/* persist and apply to all mixer strips */
+	UIConfiguration::instance().set_mixer_meter_height (meter_height ());
+
+	return true;
 }
 
 #undef PX_SCALE
