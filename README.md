@@ -1,3 +1,9 @@
+---
+font: 宋体
+fontSize: 16.0
+lineSpacing: 1.5
+firstLineIndent: true
+---
 # Ardour 9 个人定制构建（简体中文界面）
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
@@ -72,7 +78,7 @@
 | 功能 | 说明 | 主要代码位置 |
 |------|------|-------------|
 | Ogg OPUS 导出 | 导出对话框支持 Opus 格式，码率档 64/128/192/256 kb/s/声道；修复上游码率选择实际无效的问题（libsndfile opus 后端不处理原命令，改用 COMPRESSION_LEVEL 使档位生效） | `libs/ardour/export_formats.cc`、`export_graph_builder.cc` |
-| 自研 Opus 编解码 | libopus 使用本人修复版源码（[yu-di-feng/AudioCodecs](https://github.com/yu-di-feng/AudioCodecs)）构建，打包时替换官方版本，含完整编码器 | `opus/`（AudioCodecs 仓库） |
+| Opus 编解码 | libopus 使用本人修复版源码（[yu-di-feng/AudioCodecs](https://github.com/yu-di-feng/AudioCodecs)）构建，打包时替换官方版本，含完整编码器 | `opus/`（AudioCodecs 仓库） |
 | Opus 版权声明 | About 对话框许可页附 Ogg Opus BSD 版权声明，bundle 内附完整 COPYING（`Resources/doc/opus-COPYING.txt`） | `gtk2_ardour/about.cc` |
 
 ## Windows x64 构建要点（MSVC + vcpkg + waf）
