@@ -12,7 +12,7 @@ firstLineIndent: true
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.143-arm64.dmg` | 9.11.143 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.150-arm64.dmg` | 9.11.150 |
 | Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.150 |
 | Windows x64（安装器） | `Ardour9-9.11.150-Windows-x64-Setup.exe` | 9.11.150 |
 
@@ -51,6 +51,7 @@ firstLineIndent: true
 | 滚轮细调 | 旋钮 1% 满量程每格，Cmd/Alt 为 1/10、1/100 步长 | `libs/widgets/ardour_ctrl_base.cc` |
 | 双击复位默认值 | 音量回 0dB、声像回中央、插件参数回默认 | 各控件 |
 | 旋钮参数浮窗上移 | 修剪等旋钮悬停时参数浮窗显示在旋钮上方，不被鼠标遮挡（贴屏幕顶部自动回落下方） | `libs/gtkmm2ext/persistent_tooltip.cc` |
+| AU 插件滚轮统一 | AudioUnit 插件窗口滚轮方向与全程序规范一致（物理上滚=增大），自动适配系统"自然滚动"设置 | `gtk2_ardour/au_pluginui.mm` |
 
 ### 四、输入法与平台支持
 
@@ -72,6 +73,11 @@ firstLineIndent: true
 | 音轨锁止按钮 | 音轨头部第一按钮，锁定后该音轨区域不可编辑、不可录音、推子/静音/独奏/自动化不可改动，随 session 保存恢复 | `gtk2_ardour/route_time_axis.cc`、`libs/ardour/route.cc` |
 | 区域增益参考线 | 内部编辑模式下绘制的电平调整线，退出后以黄色只读线条保留在区域上供参考 | `gtk2_ardour/audio_region_view.cc` |
 | 电平表刻度线 | 音轨头部与调音台电平表绘制 0/-3/-10 dBFS 刻度线（Peak0dB/Peak/VU 表型），有刻度时关闭局部重绘以保持刻度完整 | `libs/widgets/fastmeter.cc`、`gtk2_ardour/level_meter.cc` |
+| 音轨头 VU 电平表 | 编辑器音轨头部电平表改为绿（-10dB 以下，-20dB 以下深绿）/黄（-10~-3dB）/红（-3dBFS 以上）三区纯色 + -20/-10/-3/0 dBFS 无字符刻度的 VU 风格；调音台不受影响 | `gtk2_ardour/level_meter.cc`、`route_time_axis.cc` |
+| 按钮快捷键提示 | 按钮 tooltip 自动追加所属快捷键（三层查找：控件层级 BindingSet → 全部静态 Binding 集合 → GTK AccelMap），鼠标模式按钮（描绘 D、内部编辑 E、吸附切换 4）等均可显示 | `libs/gtkmm2ext/gtk_ui.cc`、`gtk2_ardour/editing_context.cc` |
+| 调音台电平表高度可调 | 调音台条电平表与推子间的拖拽条可上下拖动调整电平表高度，记入配置 `mixer-meter-height` | `gtk2_ardour/gain_meter.h/.cc`、`ui_config_vars.inc.h` |
+| 默认电平表设置 | 新建音轨/总线默认表点为"输出"，主控/音轨/总线默认表型为"峰值（0dBFS）" | `libs/ardour/route.cc`、`libs/ardour/ardour/rc_configuration_vars.inc.h` |
+| 内部编辑单音轨限制 | 内部编辑模式仅对单条音轨内的选区生效，跨音轨选择时自动限制 | `gtk2_ardour/editor_selection.cc` |
 
 ### 六、导出与编解码
 
