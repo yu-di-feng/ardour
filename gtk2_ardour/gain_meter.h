@@ -78,6 +78,7 @@ enum MeterPointChangeTarget {
 	MeterPointChangeSingle
 };
 
+/* TEMPORARY: drag diagnostics (remove after investigation) */
 class GainMeterBase : virtual public sigc::trackable, ARDOUR::SessionHandlePtr
 {
 public:
@@ -242,7 +243,6 @@ class GainMeter : public GainMeterBase, public Gtk::VBox
   public:
          GainMeter (ARDOUR::Session*, int);
 	virtual ~GainMeter ();
-
 	virtual void set_controls (std::shared_ptr<ARDOUR::Stripable> stripable,
 	                           std::shared_ptr<ARDOUR::PeakMeter> meter,
 	                           std::shared_ptr<ARDOUR::Amp> amp,
