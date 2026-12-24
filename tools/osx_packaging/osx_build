@@ -704,6 +704,17 @@ for libdir in $Frameworks $Surfaces $Panners $Backends $Frameworks/LV2/* $GTK_EN
 	done
 done
 
+## fork: brotli — libfreetype pulls in libbrotlidec, which references
+## @rpath/libbrotlicommon; the otool-based walk above cannot resolve @rpath,
+## so copy libbrotlicommon in explicitly and rewrite the reference.
+BROTLI_DEC=${APPROOT}/lib/libbrotlidec.1.dylib
+BROTLI_COMMON=`ls /opt/homebrew/opt/brotli/lib/libbrotlicommon.1.dylib 2>/dev/null`
+if test -f "$BROTLI_DEC" -a -n "$BROTLI_COMMON" -a -f "$BROTLI_COMMON"; then
+	cp -L "$BROTLI_COMMON" ${APPROOT}/lib/
+	install_name_tool -change @rpath/libbrotlicommon.1.dylib @executable_path/../lib/libbrotlicommon.1.dylib "$BROTLI_DEC"
+	echo "brotli dependency: copied libbrotlicommon and rewrote libbrotlidec reference"
+fi
+
 #
 # and now ... the DMG
 #
