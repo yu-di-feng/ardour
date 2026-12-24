@@ -8,11 +8,11 @@ firstLineIndent: true
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.175-zh）
+## 下载（最新版本 v9.11.177-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.175-arm64.dmg` | 9.11.175 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.177-arm64.dmg` | 9.11.177 |
 | Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.150 |
 | Windows x64（安装器） | `Ardour9-9.11.150-Windows-x64-Setup.exe` | 9.11.150 |
 
@@ -76,7 +76,7 @@ firstLineIndent: true
 | 音轨头 VU 电平表 | 编辑器音轨头部电平表改为绿（-10dB 以下，-20dB 以下深绿）/黄（-10~-3dB）/红（-3dBFS 以上）三区纯色 + -20/-10/-3/0 dBFS 无字符刻度的 VU 风格；调音台不受影响 | `gtk2_ardour/level_meter.cc`、`route_time_axis.cc` |
 | 按钮快捷键提示 | 按钮 tooltip 自动追加所属快捷键（三层查找：控件层级 BindingSet → 全部静态 Binding 集合 → GTK AccelMap），鼠标模式按钮（描绘 D、内部编辑 E、吸附切换 4）等均可显示 | `libs/gtkmm2ext/gtk_ui.cc`、`gtk2_ardour/editing_context.cc` |
 | 调音台电平表高度可调 | 调音台条电平表与推子间的拖拽条可上下拖动调整电平表高度，记入配置 `mixer-meter-height` | `gtk2_ardour/gain_meter.h/.cc`、`ui_config_vars.inc.h` |
-| 菜单快捷键显示 | 主菜单各功能项右侧显示对应快捷键（如 ⌘E、Tab），借用 GTK AccelMap 仅显示不激活，不会干扰文本输入 | `libs/gtkmm2ext/bindings.cc` |
+| 菜单快捷键显示 | 主菜单及所有动作驱动的菜单（含右键菜单、动态子菜单）各功能项右侧显示对应快捷键（如 ⌘E、Tab），借用 GTK AccelMap 仅显示不激活，不会干扰文本输入 | `libs/gtkmm2ext/bindings.cc`、`actions.cc` |
 | 默认电平表设置 | 新建音轨/总线默认表点为"输出"，主控/音轨/总线默认表型为"峰值（0dBFS）" | `libs/ardour/route.cc`、`libs/ardour/ardour/rc_configuration_vars.inc.h` |
 | 内部编辑单音轨限制 | 内部编辑模式仅对单条音轨内的选区生效，跨音轨选择时自动限制 | `gtk2_ardour/editor_selection.cc` |
 
