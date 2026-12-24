@@ -32,6 +32,7 @@
 
 #include <map>
 #include <cerrno>
+#include <fstream>
 #include <sstream>
 #include <cmath>
 #include <algorithm>
@@ -98,6 +99,14 @@ using namespace PBD;
 using namespace std;
 using namespace Gtk;
 using namespace Gtkmm2ext;
+
+/* TEMPORARY DEBUG: trace import preview state; remove after diagnosis */
+static void
+dbg_log (std::string const& msg)
+{
+	std::ofstream dbg ("/tmp/sfdb_debug.log", std::ios::app);
+	dbg << msg << "\n";
+}
 using namespace Editing;
 
 using std::string;
@@ -393,6 +402,7 @@ SoundFileBox::setup_labels (const string& filename)
 	}
 
 	if(!AudioFileSource::get_soundfile_info (filename, sf_info, error_msg)) {
+		dbg_log (string_compose ("setup_labels INFO FAIL: %1 (%2)", filename, error_msg));
 
 		preview_label.set_markup (_("<b>File Information</b>"));
 		format_text.set_text ("");
@@ -441,6 +451,8 @@ SoundFileBox::setup_labels (const string& filename)
 		n = n.substr (8);
 	}
 	format_text.set_text (n);
+	dbg_log (string_compose ("setup_labels OK: %1 rate=%2 len=%3 chan=%4 seekable=%5 fmt=%6",
+	                         filename, sf_info.samplerate, sf_info.length, sf_info.channels, sf_info.seekable, n));
 	channels_value.set_text (to_string (sf_info.channels));
 
 	if (_session && sf_info.samplerate != _session->sample_rate()) {
@@ -583,15 +595,29 @@ SoundFileBox::range_key_press (unsigned int keyval)
 bool
 SoundFileBox::compute_wave_peaks ()
 {
-	SF_INFO info;
-	memset (&info, 0, sizeof (info));
-	SNDFILE* sf = sf_open (path.c_str (), SFM_READ, &info);
+	/* use ARDOUR's own file source readers so that every format the app can
+	 * import (including CoreAudio-only ones like m4a) gets a waveform */
 
-	if (!sf || info.frames < 1 || info.channels < 1) {
-		if (sf) {
-			sf_close (sf);
-		}
+	if (!_session) {
 		wave_view.clear_peaks ();
+		return false;
+	}
+
+	std::shared_ptr<AudioFileSource> afs;
+
+	try {
+		afs = std::dynamic_pointer_cast<AudioFileSource> (
+			SourceFactory::createExternal (DataType::AUDIO, *_session, path, 0,
+			                               Source::Flag (ARDOUR::AudioFileSource::NoPeakFile), false));
+	} catch (failed_constructor& err) {
+		afs.reset ();
+	} catch (...) {
+		afs.reset ();
+	}
+
+	if (!afs) {
+		wave_view.clear_peaks ();
+		dbg_log (string_compose ("peaks: no source for %1", path));
 		return false;
 	}
 
@@ -599,40 +625,33 @@ SoundFileBox::compute_wave_peaks ()
 	std::vector<float> mins (nbuckets, 1.0f);
 	std::vector<float> maxs (nbuckets, -1.0f);
 
-	sf_count_t const chunk = 4096;
-	std::vector<float> buf (chunk * info.channels);
-	sf_count_t pos = 0;
+	samplecnt_t const length = afs->readable_length_samples ();
+	samplecnt_t const chunk = 4096;
+	std::vector<Sample> buf (chunk);
+	samplepos_t pos = 0;
 
-	while (pos < info.frames) {
-		sf_count_t const to_read = std::min (chunk, info.frames - pos);
-		sf_count_t const got = sf_readf_float (sf, &buf[0], to_read);
+	while (pos < length) {
+		samplecnt_t const to_read = std::min (chunk, length - pos);
+		samplecnt_t const got = afs->read (&buf[0], pos, to_read, 0);
 		if (got <= 0) {
 			break;
 		}
-		float const* s = &buf[0];
-		for (sf_count_t f = 0; f < got; ++f) {
+		for (samplecnt_t f = 0; f < got; ++f) {
 			size_t const b = std::min ((size_t) nbuckets - 1,
-			                           (size_t) floorf (((float) (pos + f) * nbuckets) / info.frames));
-			float mn = s[0];
-			float mx = s[0];
-			for (int c = 1; c < info.channels; ++c) {
-				mn = std::min (mn, s[c]);
-				mx = std::max (mx, s[c]);
+			                           (size_t) floorf (((float) (pos + f) * nbuckets) / length));
+			if (buf[f] < mins[b]) {
+				mins[b] = buf[f];
 			}
-			if (mn < mins[b]) {
-				mins[b] = mn;
+			if (buf[f] > maxs[b]) {
+				maxs[b] = buf[f];
 			}
-			if (mx > maxs[b]) {
-				maxs[b] = mx;
-			}
-			s += info.channels;
 		}
 		pos += got;
 	}
 
-	sf_close (sf);
-
-	wave_view.set_peaks (mins, maxs, info.frames / (double) info.samplerate);
+	double const duration = afs->sample_rate () > 0 ? length / (double) afs->sample_rate () : 0.0;
+	wave_view.set_peaks (mins, maxs, duration);
+	dbg_log (string_compose ("peaks: %1 frames=%2 rate=%3", path, length, afs->sample_rate ()));
 	return true;
 }
 
@@ -1463,6 +1482,8 @@ SoundFileBrowser::update_preview ()
 	if (fname == preview.current_path ()) {
 		return; /* already showing this file */
 	}
+
+	dbg_log (string_compose ("update_preview: '%1' (was '%2')", fname, preview.current_path ()));
 
 	preview.setup_labels (fname);
 }
