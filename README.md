@@ -8,11 +8,11 @@ firstLineIndent: true
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.177-zh）
+## 下载（最新版本 v9.11.181-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.177-arm64.dmg` | 9.11.177 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.181-arm64.dmg` | 9.11.181 |
 | Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.150 |
 | Windows x64（安装器） | `Ardour9-9.11.150-Windows-x64-Setup.exe` | 9.11.150 |
 
@@ -87,6 +87,8 @@ firstLineIndent: true
 | 导出快捷键 | 导出会话改为 ⌘E（原 Ctrl+E），快速导出取消快捷键 | `gtk2_ardour/ardour.keys.in` |
 | 仅分析主菜单项 | Session 菜单新增「仅分析...」，⌘⌥B 直达：打开导出对话框并预置为分析模式，主按钮变为「分析」，执行后弹出分析报告 | `gtk2_ardour/export_dialog.*`、`editor_export_audio.cc` |
 | 导入音频范围选择 | 导入对话框预览面板新增「仅导入选定范围」：可填入点/出点（支持 `h:mm:ss.mmm` 或秒），导入前自动裁剪出该区段（无损格式逐字节复制，压缩格式重编码），应用于每个选中的音频文件 | `gtk2_ardour/sfdb_ui.*` |
+| 导出默认选项 | 文件名组件默认「会话名称」、时间跨度名称默认不勾选、日期默认 YYYYMMDD、时间默认 HHMM、「分析已导出的音频」默认勾选（仅影响无已保存导出配置的新会话） | `libs/ardour/export_filename.cc`、`libs/ardour/export_format_specification.cc` |
+| 启动画面版本号 | 启动 Logo 右下角显示程序版本号 | `gtk2_ardour/splash.cc` |
 | Ogg OPUS 导出 | 导出对话框支持 Opus 格式，码率档 64/128/192/256 kb/s/声道；修复上游码率选择实际无效的问题（libsndfile opus 后端不处理原命令，改用 COMPRESSION_LEVEL 使档位生效） | `libs/ardour/export_formats.cc`、`export_graph_builder.cc` |
 | Opus 编解码 | libopus 使用本人修复版源码（[yu-di-feng/AudioCodecs](https://github.com/yu-di-feng/AudioCodecs)）构建，打包时替换官方版本，含完整编码器 | `opus/`（AudioCodecs 仓库） |
 | Opus 版权声明 | About 对话框许可页附 Ogg Opus BSD 版权声明，bundle 内附完整 COPYING（`Resources/doc/opus-COPYING.txt`） | `gtk2_ardour/about.cc` |
