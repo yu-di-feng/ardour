@@ -318,7 +318,9 @@ Editor::set_selected_control_point_from_click (bool press, SelectionOperation op
 		if (selection->selected (clicked_control_point) && selection->points.size () == 1) {
 			return false;
 		}
+		begin_reversible_selection_op (X_("internal edit select point"));
 		selection->set (clicked_control_point);
+		commit_reversible_selection_op ();
 		return true;
 	}
 

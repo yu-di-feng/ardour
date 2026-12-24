@@ -260,12 +260,13 @@ ForkUpdateCheck::check_in_background ()
 		const string chunk = json.substr (key_pos,
 		                                  (next == string::npos) ? string::npos : next - key_pos);
 
-		string ct, cu;
+		string ct;
 		if (extract_json_string (chunk, "tag_name", ct) && !ct.empty ()
-		    && extract_json_string (chunk, "html_url", cu)
 		    && release_has_platform_asset (chunk)) {
 			tag = ct;
-			url = cu;
+			/* html_url 在 JSON 字段顺序上位于 tag_name 之前，无法在
+			 * 块内可靠提取，直接按 tag 构造 release 页面地址 */
+			url = "https://github.com/yu-di-feng/ardour/releases/tag/" + ct;
 			break;
 		}
 		p = (next == string::npos) ? string::npos : next;

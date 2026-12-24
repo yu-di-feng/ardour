@@ -660,6 +660,7 @@ ExportVideoDialog::encode_video ()
 	std::string outfn = outfn_path_entry.get_text ();
 	std::string invid = invid_path_entry.get_text ();
 
+	delete _transcoder; /* 重复导出时避免泄漏上一次的编码器 */
 	_transcoder = new TranscodeFfmpeg (invid);
 	if (!_transcoder->ffexec_ok ()) {
 		/* ffmpeg binary was not found. TranscodeFfmpeg prints a warning */
