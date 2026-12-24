@@ -290,7 +290,9 @@ SoundFileBox::set_session(Session* s)
 void
 SoundFileBox::audition_active(bool active) {
 	_auditioning = active;
-	wave_view.set_seekable (active);
+	/* pointer is draggable at all times; when not auditioning, dragging just
+	   moves the position marker (space resumes playback from there) */
+	wave_view.set_seekable (true);
 	if (!active) {
 		if (!_audition_paused) {
 			/* finished or stopped: rewind */
@@ -697,7 +699,7 @@ PreviewWaveform::set_peaks (std::vector<float> const& mins, std::vector<float> c
 	_position = 0;
 	_in_set = false;
 	_out_set = false;
-	set_seekable (false);
+	set_seekable (true);
 	queue_draw ();
 }
 
@@ -985,8 +987,8 @@ SoundFileBox::audition ()
 
 	_session->audition_region(r);
 
-	if (_audition_paused) {
-		/* resume from the paused position */
+	if (_audition_paused || _last_pos > 0.0) {
+		/* resume from the paused position, or start at the dragged marker position */
 		_audition_paused = false;
 		if (_session->the_auditioner ()) {
 			_session->the_auditioner ()->seek_to_percent (_last_pos);
