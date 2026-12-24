@@ -33,12 +33,17 @@
 #include <map>
 #include <cerrno>
 #include <sstream>
+#include <cmath>
+#include <algorithm>
+#include <stdlib.h>
 
 #include <limits.h>
 
 #include <glib.h>
 #include "pbd/gstdio_compat.h"
 #include <glibmm/fileutils.h>
+
+#include <sndfile.h>
 
 #include <ytkmm/box.h>
 #include <ytkmm/scrolledwindow.h>
@@ -73,6 +78,7 @@
 #include "ardour/profile.h"
 
 #include "ardour_ui.h"
+#include "ardour_message.h"
 #include "editing.h"
 #include "gui_thread.h"
 #include "sfdb_ui.h"
@@ -250,6 +256,31 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 	seek_slider.signal_button_release_event().connect(sigc::mem_fun(*this, &SoundFileBox::seek_button_release), false);
 	main_box.pack_start (seek_slider, false, false);
 
+	/* import range selection (hidden unless enable_import_range_ui() is called) */
+
+	range_btn.set_label (_("Import selected range only"));
+	range_btn.set_tooltip_text (_("Only import the audio between the range start and end. The range applies to every selected audio file."));
+	range_start_label.set_text (_("Start:"));
+	range_end_label.set_text (_("End:"));
+	range_start_entry.set_tooltip_text (_("Range start, e.g. 1:23.500 or 83.5 (seconds)"));
+	range_end_entry.set_tooltip_text (_("Range end, e.g. 1:30.000 or 90.0 (seconds). Leave empty for end of file."));
+	range_start_label.set_alignment (1, 0.5);
+	range_end_label.set_alignment (1, 0.5);
+
+	range_box.set_spacing (6);
+	range_box.pack_start (range_btn, false, false);
+	range_box.pack_start (range_start_label, false, false);
+	range_box.pack_start (range_start_entry, true, true);
+	range_box.pack_start (range_end_label, false, false);
+	range_box.pack_start (range_end_entry, true, true);
+
+	range_start_entry.set_sensitive (false);
+	range_end_entry.set_sensitive (false);
+	range_btn.signal_toggled().connect (sigc::mem_fun (*this, &SoundFileBox::range_btn_toggled));
+
+	range_box.hide ();
+	main_box.pack_start (range_box, false, false);
+
 	play_btn.signal_clicked().connect (sigc::mem_fun (*this, &SoundFileBox::audition));
 	stop_btn.signal_clicked().connect (sigc::mem_fun (*this, &SoundFileBox::stop_audition));
 
@@ -393,6 +424,10 @@ SoundFileBox::setup_labels (const string& filename)
 			play_btn.set_sensitive (false);
 		}
 
+		range_box.set_sensitive (false);
+		range_start_entry.set_text ("");
+		range_end_entry.set_text ("");
+
 		return true;
 	}
 
@@ -409,6 +444,9 @@ SoundFileBox::setup_labels (const string& filename)
 
 		tags_entry.set_sensitive (false);
 		play_btn.set_sensitive (false);
+		range_box.set_sensitive (false);
+		range_start_entry.set_text ("");
+		range_end_entry.set_text ("");
 
 		return false;
 	}
@@ -432,6 +470,9 @@ SoundFileBox::setup_labels (const string& filename)
 
 		tags_entry.set_sensitive (false);
 		play_btn.set_sensitive (false);
+		range_box.set_sensitive (false);
+		range_start_entry.set_text ("");
+		range_end_entry.set_text ("");
 
 		return false;
 	}
@@ -479,7 +520,121 @@ SoundFileBox::setup_labels (const string& filename)
 		play_btn.set_sensitive (true);
 	}
 
+	update_range_defaults ();
+
 	return true;
+}
+
+void
+SoundFileBox::enable_import_range_ui (bool yn)
+{
+	if (yn) {
+		range_box.show_all ();
+	} else {
+		range_box.hide ();
+	}
+}
+
+void
+SoundFileBox::range_btn_toggled ()
+{
+	range_start_entry.set_sensitive (range_btn.get_active ());
+	range_end_entry.set_sensitive (range_btn.get_active ());
+}
+
+void
+SoundFileBox::update_range_defaults ()
+{
+	bool const audio = !SMFSource::valid_midi_file (path) && sf_info.length > 0;
+
+	if (!audio) {
+		range_box.set_sensitive (false);
+		return;
+	}
+
+	range_box.set_sensitive (true);
+
+	range_start_entry.set_text ("0:00.000");
+	range_end_entry.set_text (format_time_string (sf_info.length / (double) sf_info.samplerate));
+}
+
+bool
+SoundFileBox::parse_time_string (std::string const& str, double& seconds)
+{
+	/* accepted formats: seconds (83.5), m:ss(.mmm), h:mm:ss(.mmm) */
+
+	std::vector<std::string> parts;
+	std::string s = str;
+	std::string::size_type colon;
+
+	while ((colon = s.find (':')) != std::string::npos) {
+		parts.push_back (s.substr (0, colon));
+		s = s.substr (colon + 1);
+	}
+	parts.push_back (s);
+
+	if (parts.empty () || parts.size () > 3) {
+		return false;
+	}
+
+	seconds = 0.0;
+	for (std::vector<std::string>::iterator i = parts.begin (); i != parts.end (); ++i) {
+		std::string const& p = *i;
+		if (p.empty ()) {
+			return false;
+		}
+		for (std::string::const_iterator c = p.begin (); c != p.end (); ++c) {
+			if (!isdigit (*c) && *c != '.') {
+				return false;
+			}
+		}
+		seconds = seconds * 60.0 + atof (p.c_str ());
+	}
+
+	return true;
+}
+
+std::string
+SoundFileBox::format_time_string (double seconds)
+{
+	char buf[32];
+	snprintf (buf, sizeof (buf), "%d:%02d:%06.3f",
+	          (int) floor (seconds / 3600.0),
+	          ((int) floor (seconds / 60.0)) % 60,
+	          fmod (seconds, 60.0));
+	return buf;
+}
+
+int
+SoundFileBox::import_range (double& start_sec, double& end_sec, std::string& err) const
+{
+	if (!range_btn.get_active ()) {
+		return 0;
+	}
+
+	std::string const& s = range_start_entry.get_text ();
+	std::string const& e = range_end_entry.get_text ();
+
+	if (!parse_time_string (s, start_sec)) {
+		err = string_compose (_("Invalid range start: %1"), s);
+		return -1;
+	}
+
+	end_sec = sf_info.length / (double) sf_info.samplerate;
+
+	if (!e.empty ()) {
+		if (!parse_time_string (e, end_sec)) {
+			err = string_compose (_("Invalid range end: %1"), e);
+			return -1;
+		}
+	}
+
+	if (end_sec - start_sec < 0.001) {
+		err = _("Range end must be after range start");
+		return -1;
+	}
+
+	return 1;
 }
 
 void
@@ -1897,6 +2052,8 @@ SoundFileOmega::SoundFileOmega (string title, ARDOUR::Session* s,
 
 	set_size_request (-1, 550);
 
+	preview.enable_import_range_ui (true);
+
 	options.set_row_spacings(8);
 	options.set_col_spacings(0);
 	options.set_border_width(6);
@@ -2223,6 +2380,132 @@ SoundFileOmega::file_selection_changed ()
 	}
 }
 
+/* Create a temporary file containing only the audio between start_sec and
+ * end_sec of src. Used to import a user-selected range of an audio file.
+ * @return true on success (result_path set), false on error (error_msg set).
+ */
+static bool
+trim_audio_file (string const& src, double start_sec, double end_sec, string& result_path, string& error_msg)
+{
+	SF_INFO info;
+	memset (&info, 0, sizeof (info));
+
+	SNDFILE* in = sf_open (src.c_str (), SFM_READ, &info);
+	if (!in) {
+		error_msg = string_compose (_("Could not open file: %1 (%2)"), src, sf_strerror (NULL));
+		return false;
+	}
+
+	sf_count_t start_frame = (sf_count_t) floor (start_sec * info.samplerate + 0.5);
+	sf_count_t end_frame = (sf_count_t) floor (end_sec * info.samplerate + 0.5);
+
+	if (start_frame < 0) {
+		start_frame = 0;
+	}
+	if (end_frame > info.frames) {
+		end_frame = info.frames;
+	}
+
+	if (end_frame - start_frame < 1) {
+		sf_close (in);
+		error_msg = string_compose (_("Range is beyond the end of file: %1"), Glib::path_get_basename (src));
+		return false;
+	}
+
+	int const major = info.format & SF_FORMAT_TYPEMASK;
+	int const sub = info.format & SF_FORMAT_SUBMASK;
+
+	/* raw (bit-exact) copy is only possible for PCM-like data in
+	 * container formats that libsndfile can write back.
+	 */
+	bool const raw_copy =
+		  (major == SF_FORMAT_WAV || major == SF_FORMAT_WAVEX || major == SF_FORMAT_AIFF ||
+		   major == SF_FORMAT_CAF)
+		&& (sub == SF_FORMAT_PCM_U8 || sub == SF_FORMAT_PCM_S8 || sub == SF_FORMAT_PCM_16 ||
+		    sub == SF_FORMAT_PCM_24 || sub == SF_FORMAT_PCM_32 || sub == SF_FORMAT_FLOAT ||
+		    sub == SF_FORMAT_DOUBLE);
+
+	/* create a private temporary directory */
+
+	char tmpl[64];
+	snprintf (tmpl, sizeof (tmpl), "%s/ardour-trim-XXXXXX", g_get_tmp_dir ());
+
+	if (!mkdtemp (tmpl)) {
+		sf_close (in);
+		error_msg = string_compose (_("Could not create temporary directory for trimmed import (%1)"), g_strerror (errno));
+		return false;
+	}
+
+	string const ext = raw_copy ? Glib::path_get_basename (src).substr (Glib::path_get_basename (src).find_last_of ('.') + 1) : "wav";
+	string dest = Glib::build_filename (tmpl, Glib::path_get_basename (src) + "-trim." + ext);
+
+	SF_INFO out_info = info;
+	SNDFILE* out = sf_open (dest.c_str (), SFM_WRITE, &out_info);
+
+	if (!out && !raw_copy) {
+		/* fall back to a plain WAV file */
+		out_info.format = SF_FORMAT_WAV | SF_FORMAT_PCM_24;
+		dest = Glib::build_filename (tmpl, Glib::path_get_basename (src) + "-trim.wav");
+		out = sf_open (dest.c_str (), SFM_WRITE, &out_info);
+	}
+
+	if (!out) {
+		sf_close (in);
+		error_msg = string_compose (_("Could not create trimmed file: %1 (%2)"), dest, sf_strerror (NULL));
+		return false;
+	}
+
+	sf_count_t frames = end_frame - start_frame;
+	sf_seek (in, start_frame, SEEK_SET);
+
+	if (raw_copy) {
+
+		/* copy raw sample data, byte-exact */
+
+		int const byterate = sf_current_byterate (in);
+		sf_count_t const frame_bytes = std::max<sf_count_t> (1, byterate / info.samplerate);
+		sf_count_t const total_bytes = frames * frame_bytes;
+
+		char buf[65536];
+		sf_count_t done = 0;
+
+		while (done < total_bytes) {
+			sf_count_t n = sf_read_raw (in, buf, std::min<sf_count_t> (sizeof (buf), total_bytes - done));
+			if (n <= 0) {
+				break;
+			}
+			if (sf_write_raw (out, buf, n) != n) {
+				break;
+			}
+			done += n;
+		}
+
+	} else {
+
+		/* decode/re-encode via float (compressed formats) */
+
+		std::vector<float> buf (4096 * info.channels);
+		sf_count_t remaining = frames;
+
+		while (remaining > 0) {
+			sf_count_t n = sf_readf_float (in, &buf[0], std::min<sf_count_t> (4096, remaining));
+			if (n <= 0) {
+				break;
+			}
+			if (sf_writef_float (out, &buf[0], n) != n) {
+				break;
+			}
+			remaining -= n;
+		}
+	}
+
+	sf_close (out);
+	sf_close (in);
+
+	result_path = dest;
+	return true;
+}
+
 void
 SoundFileOmega::do_something (int action)
 {
@@ -2236,6 +2519,51 @@ SoundFileOmega::do_something (int action)
 	/* lets do it */
 
 	vector<string> paths = get_paths ();
+
+	/* apply import range trimming, if requested */
+
+	double range_start, range_end;
+	string range_err;
+
+	switch (preview.import_range (range_start, range_end, range_err)) {
+	case -1:
+	{
+		ArdourMessageDialog msg (range_err, false, Gtk::MESSAGE_ERROR, Gtk::BUTTONS_OK, true);
+		msg.run ();
+		return;
+	}
+	case 1:
+	{
+		vector<string> trimmed;
+		trimmed.reserve (paths.size ());
+
+		for (vector<string>::iterator p = paths.begin (); p != paths.end (); ++p) {
+			string trimmed_path, err;
+			SoundFileInfo info;
+			string info_err;
+
+			if (SMFSource::valid_midi_file (*p) || !AudioFileSource::get_soundfile_info (*p, info, info_err)) {
+				/* not an audio file we can trim: pass through */
+				trimmed.push_back (*p);
+				continue;
+			}
+
+			if (!trim_audio_file (*p, range_start, range_end, trimmed_path, err)) {
+				ArdourMessageDialog msg (err, false, Gtk::MESSAGE_ERROR, Gtk::BUTTONS_OK, true);
+				msg.run ();
+				return;
+			}
+
+			trimmed.push_back (trimmed_path);
+		}
+
+		paths.swap (trimmed);
+		break;
+	}
+	default:
+		break;
+	}
+
 	ImportPosition pos = get_position ();
 	ImportMode mode = get_mode ();
 	ImportDisposition chns = get_channel_disposition ();

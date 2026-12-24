@@ -237,6 +237,9 @@ public:
 	/** Open main export dialog */
 	virtual void export_audio () = 0;
 
+	/** Open main export dialog in analysis-only mode */
+	virtual void export_audio_analysis () = 0;
+
 	/** Open stem export dialog */
 	virtual void stem_export () = 0;
 

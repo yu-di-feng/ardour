@@ -558,6 +558,11 @@ private:
 	void use_menubar_as_top_menubar ();
 	void build_menu_bar ();
 
+	/* display key bindings in menus */
+	void queue_bindings_association ();
+	void associate_bindings ();
+	bool _bindings_association_pending;
+
 	Gtk::Label   wall_clock_label;
 	gint update_wall_clock ();
 

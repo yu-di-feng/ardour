@@ -26,6 +26,8 @@
 
 #include <stdint.h>
 
+#include <glib-object.h>
+
 #include <ydk/gdkkeysyms.h>
 #include <ytkmm/action.h>
 #include <ytkmm/radioaction.h>
@@ -188,7 +190,14 @@ class LIBGTKMM2EXT_API Bindings {
 	MouseButtonBindingMap button_press_bindings;
 	MouseButtonBindingMap button_release_bindings;
 
-	void push_to_gtk (KeyboardKey, Glib::RefPtr<Gtk::Action>);
+	void push_to_gtk (KeyboardKey, Glib::RefPtr<Gtk::Action>, std::string const& action_name);
+
+	/* used to display key bindings in menu items. The accel group is
+	 * never attached to any window, so accelerators registered in it are
+	 * only ever displayed, never activated by GTK.
+	 */
+	static void add_menu_accel (std::string const& action_name, KeyboardKey, Glib::RefPtr<Gtk::Action>);
+	static std::map<std::string, GClosure*> display_closures;
 
 	KeybindingMap& get_keymap (Operation op);
 	const KeybindingMap& get_keymap (Operation op) const;

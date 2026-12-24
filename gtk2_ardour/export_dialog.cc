@@ -55,7 +55,7 @@ using namespace ARDOUR;
 using namespace PBD;
 using std::string;
 
-ExportDialog::ExportDialog (PublicEditor & editor, std::string title, ARDOUR::ExportProfileManager::ExportType type)
+ExportDialog::ExportDialog (PublicEditor & editor, std::string title, ARDOUR::ExportProfileManager::ExportType type, bool force_analysis_only)
   : ArdourDialog (title)
   , type (type)
   , editor (editor)
@@ -65,6 +65,7 @@ ExportDialog::ExportDialog (PublicEditor & editor, std::string title, ARDOUR::Ex
   , previous_progress (0)
   , _initialized (false)
   , _analysis_only (false)
+  , _force_analysis_only (force_analysis_only)
 { }
 
 ExportDialog::~ExportDialog ()
@@ -155,13 +156,21 @@ ExportDialog::init ()
 
 	/* Buttons */
 	cancel_button = add_button (Gtk::Stock::CANCEL, RESPONSE_CANCEL);
-	analyze_button = add_button (_("Only Analyze"), RESPONSE_ANALYZE);
-	export_button = add_button (_("Export"), RESPONSE_FAST);
+
+	if (_force_analysis_only) {
+		/* dialog opened in analysis-only mode: single primary action runs analysis */
+		export_button = add_button (_("Analyze"), RESPONSE_FAST);
+		analyze_button = add_button (_("Only Analyze"), RESPONSE_ANALYZE);
+		analyze_button->hide ();
+	} else {
+		analyze_button = add_button (_("Only Analyze"), RESPONSE_ANALYZE);
+		export_button = add_button (_("Export"), RESPONSE_FAST);
+	}
 
 	set_default_response (RESPONSE_FAST);
 
 	cancel_button->signal_clicked().connect (sigc::mem_fun (*this, &ExportDialog::close_dialog));
-	export_button->signal_clicked().connect (sigc::bind (sigc::mem_fun (*this, &ExportDialog::do_export), false));
+	export_button->signal_clicked().connect (sigc::bind (sigc::mem_fun (*this, &ExportDialog::do_export), _force_analysis_only));
 	analyze_button->signal_clicked().connect (sigc::bind (sigc::mem_fun (*this, &ExportDialog::do_export), true));
 
 	file_notebook->soundcloud_export_selector = soundcloud_selector;

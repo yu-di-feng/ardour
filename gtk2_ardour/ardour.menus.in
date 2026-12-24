@@ -33,6 +33,7 @@
       <menu name='Export' action='Export'>
         <menuitem action='QuickExport'/>
         <menuitem action='ExportAudio'/>
+        <menuitem action='ExportAnalysis'/>
 #ifdef VAPOR
         <menuitem action='SurroundExport'/>
 #endif

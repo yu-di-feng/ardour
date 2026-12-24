@@ -78,6 +78,14 @@ public:
 	void set_src_quality(ARDOUR::SrcQuality q) { _src_quality = q; }
 	void set_import_position(Editing::ImportPosition p) { _import_position = p; }
 
+	/* import range selection (only shown in the import dialog) */
+	void enable_import_range_ui (bool yn = true);
+
+	/** @return 0 if range import is disabled, 1 if enabled and valid
+	 *  (start/end filled in seconds), -1 if enabled but invalid (err set).
+	 */
+	int import_range (double& start_sec, double& end_sec, std::string& err) const;
+
 protected:
 	void on_size_request (Gtk::Requisition*);
 
@@ -116,6 +124,19 @@ protected:
 	Gtk::CheckButton autoplay_btn;
 	Gtk::Button apply_btn;
 	Gtk::HScale seek_slider;
+
+	/* import range widgets */
+	Gtk::HBox range_box;
+	Gtk::CheckButton range_btn;
+	Gtk::Label range_start_label;
+	Gtk::Entry range_start_entry;
+	Gtk::Label range_end_label;
+	Gtk::Entry range_end_entry;
+
+	void range_btn_toggled ();
+	void update_range_defaults ();
+	static bool parse_time_string (std::string const&, double&);
+	static std::string format_time_string (double);
 
 	PBD::ScopedConnectionList auditioner_connections;
 	void audition_active(bool);

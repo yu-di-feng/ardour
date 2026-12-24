@@ -21,6 +21,7 @@
 #include <iostream>
 
 #include "pbd/gstdio_compat.h"
+#include <ytkmm/accelgroup.h>
 #include <ytkmm/accelmap.h>
 #include <ytkmm/uimanager.h>
 
@@ -47,6 +48,7 @@ using namespace PBD;
 list<Bindings*> Bindings::bindings; /* global. Gulp */
 PBD::Signal<void(Bindings*)> Bindings::BindingsChanged;
 int Bindings::_drag_active = 0;
+std::map<std::string, GClosure*> Bindings::display_closures;
 
 template <typename IteratorValueType>
 struct ActionNameRegistered
@@ -563,7 +565,7 @@ Bindings::associate (bool force)
 	for (k = press_bindings.begin(); k != press_bindings.end(); ++k) {
 		k->second.action = ActionManager::get_action (k->second.action_name, false);
 		if (k->second.action) {
-			push_to_gtk (k->first, k->second.action);
+			push_to_gtk (k->first, k->second.action, k->second.action_name);
 		}
 	}
 
@@ -645,37 +647,62 @@ Bindings::clone_kbd_bindings (KeybindingMap const & src, KeybindingMap& target) 
 	target = src;
 }
 
-void
-Bindings::push_to_gtk (KeyboardKey kb, RefPtr<Action> what)
+static GtkAccelGroup*
+display_accel_group ()
 {
-	/* GTK has the useful feature of showing key bindings for actions in
-	 * menus. As of August 2015, we have no interest in trying to
-	 * reimplement this functionality, so we will use it even though we no
-	 * longer use GTK accelerators for handling key events. To do this, we
-	 * need to make sure that there is a fully populated GTK AccelMap set
-	 * up with all bindings/actions.
+	/* This group is never added to any toplevel window, so GTK will
+	 * never activate the accelerators registered in it. Its only purpose
+	 * is to provide the data that GtkAccelLabel needs to *display* the
+	 * accelerator next to menu items. Key event handling remains entirely
+	 * with Ardour's own binding system.
 	 */
 
-	Gtk::AccelKey gtk_key;
-	bool entry_exists = Gtk::AccelMap::lookup_entry (what->get_accel_path(), gtk_key);
+	static GtkAccelGroup* group = gtk_accel_group_new ();
+	return group;
+}
 
-	if (!entry_exists) {
+static void
+noop_accel_marshal (GClosure*, GValue*, guint, const GValue*, gpointer, gpointer)
+{
+	/* never invoked: the display accel group is never attached to a window */
+}
 
-		/* there is a trick happening here. It turns out that
-		 * gtk_accel_map_add_entry() performs no validation checks on
-		 * the accelerator keyval. This means we can use it to define
-		 * ANY accelerator, even if they violate GTK's rules
-		 * (e.g. about not using navigation keys). This works ONLY when
-		 * the entry in the GTK accelerator map has not already been
-		 * added. The entries will be added by the GTK UIManager when
-		 * building menus, so this code must be called before that
-		 * happens.
-		 */
+void
+Bindings::push_to_gtk (KeyboardKey kb, RefPtr<Action> what, string const& action_name)
+{
+	/* Display key bindings next to menu items, using the GTK accelerator
+	 * display machinery without ever activating anything from it (see
+	 * display_accel_group()).
+	 */
 
+	string const accel_path = string_compose ("<Actions>/%1", action_name);
 
-		int mod = kb.state();
+	Gtk::AccelMap::add_entry (accel_path, kb.key (), (Gdk::ModifierType) kb.state ());
 
-		Gtk::AccelMap::add_entry (what->get_accel_path(), kb.key(), (Gdk::ModifierType) mod);
+	GtkAccelGroup* group = display_accel_group ();
+	GClosure* closure = display_closures[action_name];
+
+	if (closure) {
+		gtk_accel_group_disconnect (group, closure);
+		closure = NULL;
+	}
+
+	closure = g_closure_new_simple (sizeof (gpointer), NULL);
+	g_closure_set_marshal (closure, noop_accel_marshal);
+	gtk_accel_group_connect (group, kb.key (), (GdkModifierType) kb.state (), GTK_ACCEL_VISIBLE, closure);
+	display_closures[action_name] = closure;
+
+	/* update the accel label of every existing menu item proxy */
+
+	for (GSList* p = gtk_action_get_proxies (what->gobj ()); p; p = p->next) {
+		GtkWidget* proxy = GTK_WIDGET (p->data);
+		if (!GTK_IS_MENU_ITEM (proxy)) {
+			continue;
+		}
+		GtkWidget* label = gtk_bin_get_child (GTK_BIN (proxy));
+		if (label && GTK_IS_ACCEL_LABEL (label)) {
+			gtk_accel_label_set_accel_closure (GTK_ACCEL_LABEL (label), closure);
+		}
 	}
 }
 

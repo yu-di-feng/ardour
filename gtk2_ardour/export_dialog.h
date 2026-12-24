@@ -53,7 +53,7 @@ class ExportDialog : public ArdourDialog, public PBD::ScopedConnectionList
 {
 public:
 
-	ExportDialog (PublicEditor & editor, std::string title, ARDOUR::ExportProfileManager::ExportType type);
+	ExportDialog (PublicEditor & editor, std::string title, ARDOUR::ExportProfileManager::ExportType type, bool force_analysis_only = false);
 	~ExportDialog ();
 
 	void set_session (ARDOUR::Session* s);
@@ -151,6 +151,7 @@ private:
 
 	bool _initialized;
 	bool _analysis_only;
+	bool _force_analysis_only; /* dialog opened in analysis-only mode (menu item) */
 
 	void soundcloud_upload_progress(double total, double now, std::string title);
 

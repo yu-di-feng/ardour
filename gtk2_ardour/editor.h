@@ -264,6 +264,7 @@ public:
 	/* export */
 
 	void export_audio ();
+	void export_audio_analysis ();
 	void stem_export ();
 	void export_selection ();
 	void export_range ();

@@ -82,6 +82,14 @@ Editor::export_audio ()
 }
 
 void
+Editor::export_audio_analysis ()
+{
+	ExportDialog dialog (*this, _("Analyze"), ExportProfileManager::RegularExport, true);
+	dialog.set_session (_session);
+	dialog.run();
+}
+
+void
 Editor::stem_export ()
 {
 	StemExportDialog dialog (*this);

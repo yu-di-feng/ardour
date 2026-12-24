@@ -316,6 +316,15 @@ ARDOUR_UI::setup_windows ()
 	build_menu_bar ();
 	setup_tooltips ();
 
+	/* display key bindings next to menu items. This must run once all
+	 * actions and menus have been created, and again whenever bindings
+	 * change (menu item accel labels are only patched at creation time
+	 * with data from the GTK accelmap).
+	 */
+
+	Glib::signal_idle().connect_once (sigc::mem_fun (*this, &ARDOUR_UI::queue_bindings_association));
+	Bindings::BindingsChanged.connect_same_thread (forever_connections, std::bind (&ARDOUR_UI::queue_bindings_association, this));
+
 	/* set DPI before realizing widgets */
 	UIConfiguration::instance().reset_dpi ();
 
@@ -346,6 +355,23 @@ ARDOUR_UI::setup_windows ()
 #endif
 
 	return 0;
+}
+
+void
+ARDOUR_UI::queue_bindings_association ()
+{
+	if (_bindings_association_pending) {
+		return;
+	}
+	_bindings_association_pending = true;
+	Glib::signal_idle().connect_once (sigc::mem_fun (*this, &ARDOUR_UI::associate_bindings));
+}
+
+void
+ARDOUR_UI::associate_bindings ()
+{
+	_bindings_association_pending = false;
+	Bindings::associate_all ();
 }
 
 void

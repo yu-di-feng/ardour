@@ -350,6 +350,7 @@ ARDOUR_UI::ARDOUR_UI (int *argcp, char **argvp[], const char* localedir)
 	, trigger_page_visibility_button (S_("Window|Cue"))
 	, nsm_first_session_opened (false)
 	, _loading_session (false)
+	, _bindings_association_pending (false)
 {
 	Gtkmm2ext::init (localedir);
 
