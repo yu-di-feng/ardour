@@ -8,11 +8,11 @@ firstLineIndent: true
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.168-zh）
+## 下载（最新版本 v9.11.173-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.168-arm64.dmg` | 9.11.168 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.173-arm64.dmg` | 9.11.173 |
 | Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.150 |
 | Windows x64（安装器） | `Ardour9-9.11.150-Windows-x64-Setup.exe` | 9.11.150 |
 
