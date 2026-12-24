@@ -41,6 +41,8 @@
 #include <limits.h>
 
 #include <glib.h>
+#include <locale.h>
+#include <glibmm/miscutils.h>
 #include "pbd/gstdio_compat.h"
 #include <glibmm/fileutils.h>
 
@@ -447,7 +449,10 @@ SoundFileBox::setup_labels_body (const string& filename)
 
 	} catch (Glib::ConvertError& err) {
 		dbg_log (string_compose ("setup_labels MARKUP EXCEPTION: %1 (%2)", filename, err.what ()));
-
+		/* TEMPORARY DEBUG: locale probe */
+		std::string cs;
+		bool const cs_utf8 = Glib::get_charset (cs);
+		dbg_log (string_compose ("locale=%1 charset=%2 utf8=%3 glibcode=%4", setlocale (LC_ALL, NULL), cs.empty () ? "(empty)" : cs, (int) cs_utf8, (int) err.code ()));
 		error << string_compose (_("Could not use confusing filename [%1] (%2)"), filename, err.what()) << endmsg;
 
 		preview_label.set_markup (_("<b>Sound File Information</b>"));
