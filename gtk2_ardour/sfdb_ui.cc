@@ -258,12 +258,10 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 
 	/* import range selection (hidden unless enable_import_range_ui() is called) */
 
-	range_btn.set_label (_("Import selected range only"));
-	range_btn.set_tooltip_text (_("Only import the audio between the I and O markers on the waveform. During preview playback, press I to set the range start and O to set the range end. The range applies to every selected audio file."));
 	range_info_label.set_alignment (0, 0.5);
+	range_info_label.set_tooltip_text (_("Only import the audio between the I and O markers on the waveform. During preview playback, press I to set the range start and O to set the range end. The range applies to every selected audio file."));
 
 	range_box.set_spacing (6);
-	range_box.pack_start (range_btn, false, false);
 	range_box.pack_start (range_info_label, true, true);
 
 	range_box.hide ();
@@ -664,13 +662,9 @@ SoundFileBox::compute_wave_peaks ()
 int
 SoundFileBox::import_range (double& start_sec, double& end_sec, std::string& err) const
 {
-	if (!range_btn.get_active ()) {
-		return 0;
-	}
-
 	if (!_in_set && !_out_set) {
-		err = _("Range not set: during preview playback, press I and O to mark the range");
-		return -1;
+		/* no markers set: import the whole file */
+		return 0;
 	}
 
 	double const duration = sf_info.length / (double) sf_info.samplerate;
@@ -1126,6 +1120,8 @@ SoundFileBrowser::SoundFileBrowser (string title, ARDOUR::Session* s, bool persi
 #endif
 	chooser.set_select_multiple (true);
 	chooser.signal_update_preview().connect(sigc::mem_fun(*this, &SoundFileBrowser::update_preview));
+	/* redraw the waveform immediately on every selection change */
+	chooser.signal_selection_changed().connect(sigc::mem_fun(*this, &SoundFileBrowser::update_preview));
 	chooser.signal_file_activated().connect (sigc::mem_fun (*this, &SoundFileBrowser::chooser_file_activated));
 
 #ifdef __APPLE__
@@ -1497,6 +1493,10 @@ SoundFileBrowser::update_preview ()
 		if (!sel.empty ()) {
 			fname = sel.front ();
 		}
+	}
+
+	if (fname == preview.current_path ()) {
+		return; /* already showing this file */
 	}
 
 	if (preview.setup_labels (fname)) {

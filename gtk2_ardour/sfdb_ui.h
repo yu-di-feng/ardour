@@ -110,6 +110,8 @@ public:
 	void set_session (ARDOUR::Session* s);
 	bool setup_labels (const std::string& filename);
 
+	const std::string& current_path () const { return path; }
+
 	void audition();
 	bool audition_oneshot();
 	bool autoplay () const;
@@ -168,7 +170,6 @@ protected:
 
 	/* import range widgets */
 	Gtk::HBox range_box;
-	Gtk::CheckButton range_btn;
 	Gtk::Label range_info_label;
 
 	void update_range_defaults ();

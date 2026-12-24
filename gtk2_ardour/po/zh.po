@@ -25457,9 +25457,6 @@ msgid "Analyze Only..."
 msgstr "仅分析..."
 
 #: sfdb_ui.cc import range
-msgid "Import selected range only"
-msgstr "仅导入选定范围"
-
 msgid "Only import the audio between the I and O markers on the waveform. During preview playback, press I to set the range start and O to set the range end. The range applies to every selected audio file."
 msgstr "仅导入波形上 I / O 标记之间的音频。预览播放时按 I 设定入点、O 设定出点，该范围将应用于每个选中的音频文件。"
 
@@ -25468,9 +25465,6 @@ msgstr "预览播放时按 I 设定入点、O 设定出点"
 
 msgid "I: %1   O: %2"
 msgstr "入点 I: %1   出点 O: %2"
-
-msgid "Range not set: during preview playback, press I and O to mark the range"
-msgstr "未设定范围：预览播放时按 I 和 O 标记入点与出点"
 
 msgid "Range end must be after range start"
 msgstr "范围终点必须晚于范围起点"
