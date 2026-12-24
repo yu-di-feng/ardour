@@ -1037,6 +1037,20 @@ if test -n "${APPLE_DEVELOPER_ID_FOR_APPLICATION}"; then
 
 		rm $ZIP_PATH
 	fi
+else
+	## fork: no signing credentials — ad-hoc sign per-file, then the bundle.
+	## Bundled Homebrew dylibs carry ad-hoc signatures that install_name_tool
+	## invalidated. Plain files (session utils are shell scripts) get a
+	## generic signature; the main executable is signed by the bundle step.
+	echo "no signing credentials; applying ad-hoc signatures"
+	find ${PRODUCT_PKG_DIR}/${APPROOT}/Resources -type f -not -name \*.mid -print0 | xargs -0 -I {} -P 7 codesign --force --sign - "{}"
+	find ${PRODUCT_PKG_DIR}/${APPROOT}/lib -type f -print0 | xargs -0 -I {} -P 7 codesign --force --sign - "{}"
+	find ${PRODUCT_PKG_DIR}/${APPROOT}/MacOS -type f -not -name "${MAIN_EXECUTABLE}" -print0 | xargs -0 -I {} -P 7 codesign --force --sign - "{}"
+	codesign --force --sign - ${PRODUCT_PKG_DIR}/${APPDIR}
+	if test -n "$WITH_XJADEO" -a -d ${PRODUCT_PKG_DIR}/Jadeo.app; then
+		find ${PRODUCT_PKG_DIR}/Jadeo.app/Contents -type f -print0 | xargs -0 -I {} -P 7 codesign --force --sign - "{}"
+		codesign --force --sign - ${PRODUCT_PKG_DIR}/Jadeo.app
+	fi
 fi
 
 if test -n "${APPLE_DEVELOPER_ID_FOR_APPLICATION}" -a -n "$WITH_XJADEO"; then

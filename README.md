@@ -8,11 +8,11 @@ firstLineIndent: true
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.156-zh）
+## 下载（最新版本 v9.11.158-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.156-arm64.dmg` | 9.11.156 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.158-arm64.dmg` | 9.11.158 |
 | Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.150 |
 | Windows x64（安装器） | `Ardour9-9.11.150-Windows-x64-Setup.exe` | 9.11.150 |
 
@@ -139,7 +139,7 @@ printf 1 > ~/Library/Preferences/Ardour9/.translate
 1. 为 keg-only 依赖显式配置 `CPATH`、`LIBRARY_PATH`、`PKG_CONFIG_PATH`（libarchive、jpeg-turbo、glibmm@2.66、libsigc++@2、cairomm@1.14、pangomm@2.46）
 2. 在 `libs/tk/ydk/wscript` 和 `libs/tk/ytk/wscript` 的 darwin 分支添加 `DISABLE_VISIBILITY` 定义，否则 Homebrew glib 的 GNUC 可见性机制会在 Mach-O 上报数千条 "aliases are not supported on darwin" 错误
 3. 打包：`tools/osx_packaging/osx_build --minimal --optimize`（注意是 `--optimize`）
-4. DMG 出厂签名：对包内全部 Mach-O 逐文件 ad-hoc 签名（禁止 `codesign --deep`，验证能过但内核运行时会杀进程），再签外层 bundle
+4. DMG ad-hoc 签名：`osx_build` 无签名凭据时自动对包内全部 Mach-O 逐文件 ad-hoc 签名（禁止 `codesign --deep`，验证能过但内核运行时会杀进程）；`Contents/MacOS` 下的会话工具为 shell 脚本，不做 bundle 级签名，否则 bundle 签名必然损坏导致运行时 "Invalid Page" 崩溃
 5. brotli 依赖：将 `libbrotlicommon.1.dylib` 补入 `Contents/lib/`，并用 `install_name_tool` 改写 `libbrotlidec` 的引用为 `@executable_path/../lib/`
 6. waf 不会自动编译 .mo（`waf i18n` 只更新 .po），需手动 `msgfmt` 编译并部署到 locale 目录
 7. waf 需要 `python` 命令：`ln -s /opt/homebrew/bin/python3 /tmp/bin/python` 并将其目录加入 `PATH`
