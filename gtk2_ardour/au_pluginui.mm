@@ -337,7 +337,7 @@ au_plugin_scroll_handler (NSEvent* ev)
 	NSView* hit = [[win contentView] hitTest:[ev locationInWindow]];
 	bool for_au_view = false;
 	for (std::vector<NSView*>::iterator x = plugin_au_views.begin(); x != plugin_au_views.end(); ++x) {
-		if (*x && [hit isDescendantOfView:*x]) {
+		if (*x && [hit isDescendantOf:*x]) {
 			for_au_view = true;
 			break;
 		}
