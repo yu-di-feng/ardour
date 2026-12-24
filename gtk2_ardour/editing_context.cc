@@ -2673,7 +2673,7 @@ EditingContext::bind_mouse_mode_buttons ()
 	   toggle snap (a context binding from the shared "Editing" set)
 	*/
 	Bindings* snap_bindings = Bindings::get_bindings (X_("Editing"));
-	RefPtr<Action> snap_action = ActionManager::get_action (X_("Editing/cycle-snap-mode"), false);
+	RefPtr<Action> snap_action = ActionManager::get_action (std::string (X_("Editing/cycle-snap-mode")), false);
 	std::string snap_tip = _("Snap Mode\n\nRight-click to visit Snap preferences.");
 	if (snap_bindings && snap_action) {
 		Bindings::Operation op;

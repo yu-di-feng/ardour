@@ -13,8 +13,7 @@ firstLineIndent: true
 | 平台 | 文件 | 版本 |
 |------|------|------|
 | macOS arm64 (Apple Silicon) | `Ardour-9.11.193-arm64.dmg` | 9.11.193 |
-| Windows x64（便携版） | `Ardour9-Windows-x64-portable.zip` | 9.11.150 |
-| Windows x64（安装器） | `Ardour9-9.11.150-Windows-x64-Setup.exe` | 9.11.150 |
+| Windows x64（安装器） | `Ardour9-9.11.193-Windows-x64-Setup.exe` | 9.11.193 |
 
 > \* 版本号 = 上游 `9.11` 标签之后的提交数（完整克隆 + 上游标签，`git describe` 自动推导）。本机构建需先 `git fetch --unshallow` 并拉取上游 `9.11` 标签、删除本地 fork 标签（`git config remote.origin.tagOpt --no-tags` 防止自动跟随）。macOS 与 Windows 版本随各自发布节奏演进，macOS 更新提示只认含 DMG 的 Release，Windows 只认含安装器 EXE 的 Release。
 

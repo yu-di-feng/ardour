@@ -2674,14 +2674,20 @@ trim_audio_file (string const& src, double start_sec, double end_sec, string& re
 		    sub == SF_FORMAT_PCM_24 || sub == SF_FORMAT_PCM_32 || sub == SF_FORMAT_FLOAT ||
 		    sub == SF_FORMAT_DOUBLE);
 
-	/* create a private temporary directory */
+	/* create a private temporary directory (g_dir_make_tmp is portable,
+	   POSIX mkdtemp does not exist on MSVC) */
 
-	char tmpl[64];
-	snprintf (tmpl, sizeof (tmpl), "%s/ardour-trim-XXXXXX", g_get_tmp_dir ());
+	string tmpl_template = string_compose ("%s/ardour-trim-XXXXXX", g_get_tmp_dir ());
+	GError* tmperr = nullptr;
+	gchar* tmpl = g_dir_make_tmp (tmpl_template.c_str (), &tmperr);
 
-	if (!mkdtemp (tmpl)) {
+	if (!tmpl) {
 		sf_close (in);
-		error_msg = string_compose (_("Could not create temporary directory for trimmed import (%1)"), g_strerror (errno));
+		error_msg = string_compose (_("Could not create temporary directory for trimmed import (%1)"),
+		                            tmperr ? tmperr->message : g_strerror (errno));
+		if (tmperr) {
+			g_error_free (tmperr);
+		}
 		return false;
 	}
 

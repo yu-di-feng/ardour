@@ -11,8 +11,8 @@
 ; Adjust the three WorkspaceRoot defines if your tree differs.
 
 #define WorkspaceRoot "..\..\.."
-#define AppVersion "9.11.150"
-#define MainExe "lib\ardour9\ardour-9.11.150.exe"
+#define AppVersion "9.11.193"
+#define MainExe "lib\ardour9\ardour-9.11.193.exe"
 
 [Setup]
 AppId={{8F7A2C9B-1D4E-4A6B-9C3D-2E5F1A7B8C9D}
