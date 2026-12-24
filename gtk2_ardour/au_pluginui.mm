@@ -38,7 +38,6 @@
 
 #include <gtkmm2ext/utils.h>
 #include <gtkmm2ext/window_proxy.h>
-#include <gtkmm2ext/scroll_direction.h>
 
 #include "au_pluginui.h"
 #include "gui_thread.h"
@@ -304,115 +303,6 @@ static void interposed_drawIfNeeded (id receiver, SEL selector, NSRect rect)
 
 /* END OF THE PLUGIN REDRAW HACK */
 
-/* --- Normalize mouse wheel direction inside AU plugin views ---
- *
- * Cocoa delivers scrollWheel NSEvents directly to the plugin's native
- * view, bypassing GTK. When macOS "natural scrolling" is enabled the
- * system inverts the deltas, so a physical wheel-up decreases parameters
- * in plugin views (standard AppKit controls increase on wheel-up when
- * natural scrolling is off).
- *
- * We install a local NSEvent monitor that rewrites scroll events aimed at
- * an AU plugin view so that their deltas always match the traditional
- * (natural-scrolling-off) mapping: physical wheel-up increases.
- */
-
-static std::vector<NSView*> plugin_au_views;
-
-static NSEvent*
-au_plugin_scroll_handler (NSEvent* ev)
-{
-	if ([ev type] != NSScrollWheel) {
-		return ev;
-	}
-
-	NSWindow* win = [ev window];
-	if (!win) {
-		return ev;
-	}
-
-	/* only rewrite events over an AU plugin view (the same NSWindow also
-	 * hosts the GTK widgets of the plugin editor toolbar)
-	 */
-	NSView* hit = [[win contentView] hitTest:[ev locationInWindow]];
-	bool for_au_view = false;
-	for (std::vector<NSView*>::iterator x = plugin_au_views.begin(); x != plugin_au_views.end(); ++x) {
-		if (*x && [hit isDescendantOf:*x]) {
-			for_au_view = true;
-			break;
-		}
-	}
-	if (!for_au_view) {
-		return ev;
-	}
-
-	if (!Gtkmm2ext::scroll_direction_inverted ()) {
-		/* natural scrolling off: deltas already match the physical
-		 * wheel direction
-		 */
-		return ev;
-	}
-
-	CGEventRef cg = [ev CGEvent];
-	if (!cg) {
-		return ev;
-	}
-
-	CGEventRef copy = CGEventCreateCopy (cg);
-	if (!copy) {
-		return ev;
-	}
-
-	/* invert vertical and horizontal scroll deltas (integer, pixel and
-	 * fixed-point variants) so that the plugin sees the same deltas it
-	 * would have received with natural scrolling disabled
-	 */
-	CGEventSetIntegerValueField (copy, kCGScrollWheelEventDeltaAxis1,
-	                             -CGEventGetIntegerValueField (copy, kCGScrollWheelEventDeltaAxis1));
-	CGEventSetIntegerValueField (copy, kCGScrollWheelEventDeltaAxis2,
-	                             -CGEventGetIntegerValueField (copy, kCGScrollWheelEventDeltaAxis2));
-	CGEventSetDoubleValueField (copy, kCGScrollWheelEventPointDeltaAxis1,
-	                            -CGEventGetDoubleValueField (copy, kCGScrollWheelEventPointDeltaAxis1));
-	CGEventSetDoubleValueField (copy, kCGScrollWheelEventPointDeltaAxis2,
-	                            -CGEventGetDoubleValueField (copy, kCGScrollWheelEventPointDeltaAxis2));
-	CGEventSetDoubleValueField (copy, kCGScrollWheelEventFixedPtDeltaAxis1,
-	                            -CGEventGetDoubleValueField (copy, kCGScrollWheelEventFixedPtDeltaAxis1));
-	CGEventSetDoubleValueField (copy, kCGScrollWheelEventFixedPtDeltaAxis2,
-	                            -CGEventGetDoubleValueField (copy, kCGScrollWheelEventFixedPtDeltaAxis2));
-
-	NSEvent* new_ev = NULL;
-	if ([NSEvent respondsToSelector:@selector(eventWithCGEvent:)]) {
-		new_ev = [NSEvent eventWithCGEvent:copy];
-	}
-
-	CFRelease (copy);
-
-	if (new_ev) {
-		/* a rebuilt NSEvent has no associated NSWindow, so the normal
-		 * AppKit routing would drop it; deliver it directly to the view
-		 * under the pointer (same view normal dispatch would use) and
-		 * swallow the original event
-		 */
-		[hit scrollWheel:new_ev];
-		return NULL;
-	}
-
-	return ev;
-}
-
-static void
-install_au_scroll_monitor ()
-{
-	static dispatch_once_t once_token;
-
-	dispatch_once (&once_token, ^{
-			[NSEvent addLocalMonitorForEventsMatchingMask:NSScrollWheelMask
-			    handler:^NSEvent* (NSEvent* ev) {
-				    return au_plugin_scroll_handler (ev);
-			    }];
-		});
-}
-
 @implementation NotificationObject
 
 - (NotificationObject*) initWithPluginUI: (AUPluginUI*) apluginui andCocoaParent: (NSWindow*) cp andTopLevelParent: (NSWindow*) tlp
@@ -559,8 +449,6 @@ AUPluginUI::AUPluginUI (std::shared_ptr<PlugInsertBase> pib)
 
 	/* prefer cocoa, fall back to cocoa, but use carbon if its there */
 
-	install_au_scroll_monitor ();
-
 	if (test_cocoa_view_support()) {
 		create_cocoa_view ();
 #ifdef WITH_CARBON
@@ -596,11 +484,6 @@ AUPluginUI::~AUPluginUI ()
 	NSWindow* win = get_nswindow();
 	if (au_view) {
 		remove_plugin_view ([[win contentView] superview]);
-
-		std::vector<NSView*>::iterator x = find (plugin_au_views.begin(), plugin_au_views.end(), au_view);
-		if (x != plugin_au_views.end()) {
-			plugin_au_views.erase (x);
-		}
 	}
 
 #ifdef WITH_CARBON
@@ -809,8 +692,6 @@ AUPluginUI::create_cocoa_view ()
 		req_width  = 0;
 		req_height = 0;
 	}
-
-	plugin_au_views.push_back (au_view);
 
 #ifdef AU_DEBUG_SIZE
 	std::cout << "NSView initial size: " << req_width << " x " << req_height << "\n";
