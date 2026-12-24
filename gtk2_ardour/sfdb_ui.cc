@@ -252,7 +252,7 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 	bottom_box.pack_start(stop_btn, true, true);
 	bottom_box.pack_start(autoplay_btn, false, false);
 
-	wave_view.set_size_request (-1, (int) rint (72 * UIConfiguration::instance().get_ui_scale ()));
+	wave_view.set_size_request (-1, (int) rint (88 * UIConfiguration::instance().get_ui_scale ()));
 	main_box.pack_start (wave_view, false, false);
 	wave_view.SeekRequested.connect (sigc::mem_fun (*this, &SoundFileBox::seek_to_percent));
 
@@ -285,7 +285,7 @@ void
 SoundFileBox::on_size_request (Gtk::Requisition* req)
 {
 	VBox::on_size_request (req);
-	req->width = std::max<gint> (req->width, 300 * UIConfiguration::instance().get_ui_scale ());
+	req->width = std::max<gint> (req->width, 440 * UIConfiguration::instance().get_ui_scale ());
 }
 
 void
@@ -1141,7 +1141,7 @@ SoundFileBrowser::SoundFileBrowser (string title, ARDOUR::Session* s, bool persi
 
 	hpacker.set_spacing (6);
 	hpacker.pack_start (notebook, true, true);
-	hpacker.pack_start (preview, false, false);
+	hpacker.pack_start (preview, true, false);
 
 	vpacker.set_spacing (6);
 	vpacker.pack_start (hpacker, true, true);
@@ -1488,7 +1488,18 @@ SoundFileBrowser::on_audio_and_midi_filter (const FileFilter::Info& filter_info)
 void
 SoundFileBrowser::update_preview ()
 {
-	if (preview.setup_labels (chooser.get_preview_filename())) {
+	/* GTK returns an empty preview filename when several files are selected;
+	   fall back to the first selected file so preview and range import work */
+	std::string fname = chooser.get_preview_filename ();
+
+	if (fname.empty ()) {
+		std::vector<std::string> const sel = chooser.get_filenames ();
+		if (!sel.empty ()) {
+			fname = sel.front ();
+		}
+	}
+
+	if (preview.setup_labels (fname)) {
 		if (preview.autoplay()) {
 			Glib::signal_idle().connect (sigc::mem_fun (preview, &SoundFileBox::audition_oneshot));
 		}
@@ -2318,7 +2329,7 @@ SoundFileOmega::SoundFileOmega (string title, ARDOUR::Session* s,
 {
 	vector<string> str;
 
-	set_size_request (-1, 550);
+	set_size_request (1020, 560);
 
 	preview.enable_import_range_ui (true);
 
