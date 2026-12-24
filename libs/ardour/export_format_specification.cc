@@ -390,7 +390,7 @@ ExportFormatSpecification::set_state (const XMLNode & root)
 	}
 
 	if (!root.get_property ("analyse", _analyse)) {
-		_analyse = false;
+		_analyse = true;
 	}
 
 	if (!root.get_property ("reimport", _reimport)) {

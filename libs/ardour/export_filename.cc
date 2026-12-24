@@ -51,19 +51,19 @@ namespace ARDOUR
 
 ExportFilename::ExportFilename (Session & session) :
   include_label (false),
-  include_session (false),
+  include_session (true),
   use_session_snapshot_name (false),
   include_revision (false),
   include_channel_config (false),
   include_format_name (false),
   include_channel (false),
-  include_timespan (true), // Include timespan name always
-  include_time (false),
-  include_date (false),
+  include_timespan (false),
+  include_time (true),
+  include_date (true),
   session (session),
   revision (1),
-  date_format (D_None),
-  time_format (T_None)
+  date_format (D_BE),
+  time_format (T_NoDelim)
 {
 	time_t rawtime;
 	std::time (&rawtime);
