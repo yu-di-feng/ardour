@@ -387,7 +387,17 @@ au_plugin_scroll_handler (NSEvent* ev)
 
 	CFRelease (copy);
 
-	return new_ev ? new_ev : ev;
+	if (new_ev) {
+		/* a rebuilt NSEvent has no associated NSWindow, so the normal
+		 * AppKit routing would drop it; deliver it directly to the view
+		 * under the pointer (same view normal dispatch would use) and
+		 * swallow the original event
+		 */
+		[hit scrollWheel:new_ev];
+		return NULL;
+	}
+
+	return ev;
 }
 
 static void
