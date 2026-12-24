@@ -162,7 +162,6 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 	  length_clock ("sfboxLengthClock", true, "", false, false, true, false),
 	  timecode_clock ("sfboxTimecodeClock", true, "", false, false, false, false),
 	  main_box (false, 6),
-	  autoplay_btn (_("Auto-play")),
 	  _src_quality (SrcBest),
 	  _import_position (ImportAtTimestamp),
 	  _range_ui_enabled (false),
@@ -170,7 +169,9 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 	  _out_set (false),
 	  _in_sec (0),
 	  _out_sec (0),
-	  _last_pos (0)
+	  _last_pos (0),
+	  _auditioning (false),
+	  _audition_paused (false)
 {
 	set_name (X_("SoundFileBox"));
 
@@ -238,20 +239,6 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 	main_box.pack_start (*label, false, false);
 	main_box.pack_start (tags_entry, true, true);
 
-	main_box.pack_start (bottom_box, false, false);
-
-	play_btn.set_image (*(manage (new Image (Stock::MEDIA_PLAY, ICON_SIZE_BUTTON))));
-//	play_btn.set_label (_("Play"));
-
-	stop_btn.set_image (*(manage (new Image (Stock::MEDIA_STOP, ICON_SIZE_BUTTON))));
-//	stop_btn.set_label (_("Stop"));
-
-	bottom_box.set_homogeneous (false);
-	bottom_box.set_spacing (6);
-	bottom_box.pack_start(play_btn, true, true);
-	bottom_box.pack_start(stop_btn, true, true);
-	bottom_box.pack_start(autoplay_btn, false, false);
-
 	wave_view.set_size_request (-1, (int) rint (88 * UIConfiguration::instance().get_ui_scale ()));
 	main_box.pack_start (wave_view, false, false);
 	wave_view.SeekRequested.connect (sigc::mem_fun (*this, &SoundFileBox::seek_to_percent));
@@ -266,14 +253,6 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 
 	range_box.hide ();
 	main_box.pack_start (range_box, false, false);
-
-	play_btn.signal_clicked().connect (sigc::mem_fun (*this, &SoundFileBox::audition));
-	stop_btn.signal_clicked().connect (sigc::mem_fun (*this, &SoundFileBox::stop_audition));
-
-	update_autoplay ();
-	autoplay_btn.signal_toggled().connect(sigc::mem_fun (*this, &SoundFileBox::autoplay_toggled));
-
-	stop_btn.set_sensitive (false);
 
 	channels_value.set_alignment (0.0f, 0.5f);
 	samplerate_value.set_alignment (0.0f, 0.5f);
@@ -292,8 +271,6 @@ SoundFileBox::set_session(Session* s)
 	SessionHandlePtr::set_session (s);
 
 	if (!_session) {
-		play_btn.set_sensitive (false);
-		stop_btn.set_sensitive (false);
 		auditioner_connections.drop_connections();
 	} else {
 		length_clock.set_session (s);
@@ -308,11 +285,15 @@ SoundFileBox::set_session(Session* s)
 
 void
 SoundFileBox::audition_active(bool active) {
-	stop_btn.set_sensitive (active);
+	_auditioning = active;
 	wave_view.set_seekable (active);
 	if (!active) {
-		wave_view.set_position (0);
-		_last_pos = 0;
+		if (!_audition_paused) {
+			/* finished or stopped: rewind */
+			wave_view.set_position (0);
+			_last_pos = 0;
+		}
+		/* paused: keep showing the pause position for resume */
 	}
 }
 
@@ -338,6 +319,13 @@ SoundFileBox::seek_to_percent (double percent)
 bool
 SoundFileBox::setup_labels (const string& filename)
 {
+	if (_session && _auditioning) {
+		_session->cancel_audition ();
+	}
+	_audition_paused = false;
+	_auditioning = false;
+	_last_pos = 0;
+
 	if (!path.empty()) {
 		// save existing tags
 		tags_changed ();
@@ -397,12 +385,6 @@ SoundFileBox::setup_labels (const string& filename)
 			tempomap_value.set_text (_("No tempo data"));
 		}
 
-		if (_session && !err) {
-			play_btn.set_sensitive (true);
-		} else {
-			play_btn.set_sensitive (false);
-		}
-
 		range_box.set_sensitive (false);
 		wave_view.clear_peaks ();
 		range_markers_reset ();
@@ -422,7 +404,6 @@ SoundFileBox::setup_labels (const string& filename)
 		timecode_clock.set (timepos_t());
 
 		tags_entry.set_sensitive (false);
-		play_btn.set_sensitive (false);
 		range_box.set_sensitive (false);
 		wave_view.clear_peaks ();
 		range_markers_reset ();
@@ -448,7 +429,6 @@ SoundFileBox::setup_labels (const string& filename)
 		timecode_clock.set (timepos_t());
 
 		tags_entry.set_sensitive (false);
-		play_btn.set_sensitive (false);
 		range_box.set_sensitive (false);
 		wave_view.clear_peaks ();
 		range_markers_reset ();
@@ -495,9 +475,6 @@ SoundFileBox::setup_labels (const string& filename)
 	tags_entry.get_buffer()->set_text (tag_string.str());
 
 	tags_entry.set_sensitive (true);
-	if (_session) {
-		play_btn.set_sensitive (true);
-	}
 
 	update_range_defaults ();
 
@@ -891,38 +868,16 @@ PreviewWaveform::on_expose_event (GdkEventExpose*)
 }
 
 void
-SoundFileBox::update_autoplay ()
-{
-	const bool config_autoplay = UIConfiguration::instance().get_autoplay_files();
-
-	if (autoplay_btn.get_active() != config_autoplay) {
-		autoplay_btn.set_active (config_autoplay);
-	}
-}
-
-void
-SoundFileBox::autoplay_toggled()
-{
-	UIConfiguration::instance().set_autoplay_files(autoplay_btn.get_active());
-}
-
-bool
-SoundFileBox::autoplay() const
-{
-	return autoplay_btn.get_active();
-}
-
-bool
-SoundFileBox::audition_oneshot()
-{
-	audition ();
-	return false;
-}
-
-void
 SoundFileBox::audition ()
 {
-	if (!_session) {
+	if (!_session || path.empty ()) {
+		return;
+	}
+
+	if (_auditioning) {
+		/* pause: remember the current position and stop */
+		_audition_paused = true;
+		_session->cancel_audition();
 		return;
 	}
 
@@ -1022,13 +977,13 @@ SoundFileBox::audition ()
 	r->set_position(audition_position);
 
 	_session->audition_region(r);
-}
 
-void
-SoundFileBox::stop_audition ()
-{
-	if (_session) {
-		_session->cancel_audition();
+	if (_audition_paused) {
+		/* resume from the paused position */
+		_audition_paused = false;
+		if (_session->the_auditioner ()) {
+			_session->the_auditioner ()->seek_to_percent (_last_pos);
+		}
 	}
 }
 
@@ -1361,6 +1316,16 @@ SoundFileBrowser::on_key_press_event (GdkEventKey* ev)
 			return true;
 		}
 	}
+	if ((ev->keyval == GDK_Return || ev->keyval == GDK_KP_Enter) && ev->type == GDK_KEY_PRESS) {
+		/* don't hijack keys typed into editable widgets (tags, search) */
+		Gtk::Widget* focus = get_focus ();
+		if (!dynamic_cast<Gtk::Entry*> (focus) && !dynamic_cast<Gtk::TextView*> (focus)) {
+			if (get_action_sensitive()) {
+				do_something (RESPONSE_OK);
+				return true;
+			}
+		}
+	}
 	if (ev->type == GDK_KEY_PRESS) {
 		/* don't hijack keys typed into editable widgets (tags, search) */
 		Gtk::Widget* focus = get_focus ();
@@ -1499,11 +1464,7 @@ SoundFileBrowser::update_preview ()
 		return; /* already showing this file */
 	}
 
-	if (preview.setup_labels (fname)) {
-		if (preview.autoplay()) {
-			Glib::signal_idle().connect (sigc::mem_fun (preview, &SoundFileBox::audition_oneshot));
-		}
-	}
+	preview.setup_labels (fname);
 }
 
 void

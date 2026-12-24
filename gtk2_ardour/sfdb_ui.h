@@ -112,9 +112,7 @@ public:
 
 	const std::string& current_path () const { return path; }
 
-	void audition();
-	bool audition_oneshot();
-	bool autoplay () const;
+	void audition(); /* toggles play/pause */
 	void set_src_quality(ARDOUR::SrcQuality q) { _src_quality = q; }
 	void set_import_position(Editing::ImportPosition p) { _import_position = p; }
 
@@ -160,11 +158,7 @@ protected:
 
 	Gtk::VBox main_box;
 	Gtk::VBox path_box;
-	Gtk::HBox bottom_box;
 
-	Gtk::Button play_btn;
-	Gtk::Button stop_btn;
-	Gtk::CheckButton autoplay_btn;
 	Gtk::Button apply_btn;
 	PreviewWaveform wave_view;
 
@@ -184,13 +178,9 @@ protected:
 	void audition_active(bool);
 	void audition_progress(ARDOUR::samplecnt_t, ARDOUR::samplecnt_t);
 
-	void update_autoplay ();
-	void autoplay_toggled ();
-
 	bool tags_entry_left (GdkEventFocus* event);
 	void tags_changed ();
 	void save_tags (const std::vector<std::string>&);
-	void stop_audition ();
 	ARDOUR::SrcQuality _src_quality;
 	Editing::ImportPosition _import_position;
 
@@ -198,6 +188,8 @@ protected:
 	bool _in_set, _out_set;
 	double _in_sec, _out_sec;
 	double _last_pos; /* last playback position, percent 0..100 */
+	bool _auditioning;
+	bool _audition_paused;
 };
 
 class SoundFileBrowser : public ArdourWindow
