@@ -490,7 +490,7 @@ UI::set_tip (Widget *w, const gchar *tip, const gchar *hlp)
 		if (!shortcut.empty()) {
 			replace_all (shortcut, "<", "");
 			replace_all (shortcut, ">", "-");
-			msg.append(_("\n\nShortcut: ")).append (shortcut);
+			msg.append("\n\n").append (shortcut);
 		}
 	}
 

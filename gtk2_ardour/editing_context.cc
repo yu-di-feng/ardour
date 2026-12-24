@@ -2679,7 +2679,7 @@ EditingContext::bind_mouse_mode_buttons ()
 		Bindings::Operation op;
 		std::string const s = snap_bindings->get_binding_for_action (snap_action, op).display_label ();
 		if (!s.empty()) {
-			snap_tip += string_compose (_("\n\nShortcut: %1"), s);
+			snap_tip += "\n\n" + s;
 		}
 	}
 	set_tooltip (snap_mode_button, snap_tip);
