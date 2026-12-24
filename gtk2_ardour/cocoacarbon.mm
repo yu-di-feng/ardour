@@ -198,7 +198,20 @@ set_language_preference ()
 	NSString* nslocale = (NSString*) CFLocaleGetValue (cflocale, kCFLocaleIdentifier);
 
 	cout << "Apple's CoreFoundation API says that this user's locale is " << [nslocale UTF8String] << endl;
-	setenv ("LC_ALL", [nslocale UTF8String], 0);
+
+	/* CoreFoundation locale identifiers carry no codeset (e.g. "zh_CN"), and
+	   a bare setlocale (LC_ALL, "zh_CN") on Darwin yields an ASCII charset.
+	   That makes glib's locale-based ustring <-> std::string conversions throw
+	   Glib::ConvertError ("Invalid byte sequence in conversion input") for any
+	   non-ASCII text, e.g. Chinese file names in the import dialog. Force the
+	   UTF-8 codeset when none is specified. */
+	string locale_id ([nslocale UTF8String]);
+	if (locale_id.find ('.') == string::npos) {
+		locale_id += ".UTF-8";
+		cout << "Locale identifier lacks a codeset, using " << locale_id << endl;
+	}
+
+	setenv ("LC_ALL", locale_id.c_str (), 0);
 	CFRelease (cflocale);
 }
 
