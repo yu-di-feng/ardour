@@ -295,6 +295,8 @@
         <menuitem action='editor-analyze-spectrum'/>
         <menuitem action='editor-analyze-loudness'/>
         <menuitem action='editor-loudness-assistant'/>
+        <separator/>
+        <menuitem action='ExportAnalysis'/>
       </menu>
      <separator/>
       <menuitem action='tag-last-capture'/>
