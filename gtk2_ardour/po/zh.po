@@ -1053,7 +1053,7 @@ msgstr "声音叠加"
 #: application_bar.cc:120 editor_actions.cc:653 rc_option_editor.cc:3802
 #: region_editor.cc:77
 msgid "Audition"
-msgstr "监听"
+msgstr "试听"
 
 #: application_bar.cc:121 editor_actions.cc:156 mixer_strip.cc:1752
 #: monitor_section.cc:328 rc_option_editor.cc:4655 route_time_axis.cc:268
@@ -2402,7 +2402,7 @@ msgstr "停止"
 
 #: ardour_ui_ed.cc:363
 msgid "Roll"
-msgstr "滚动"
+msgstr "播放"
 
 #: ardour_ui_ed.cc:367 ardour_ui_ed.cc:370
 msgid "Start/Stop"
@@ -2903,7 +2903,7 @@ msgstr "当停止时返回至最后一次回放的起点"
 
 #: ardour_ui_ed.cc:842 editing_context.cc:255
 msgid "Playhead follows Range tool clicks, and Range selections"
-msgstr "指针跟随范围工具的点击，及范围已选择部分"
+msgstr "播放头跟随范围工具点击与范围选择"
 
 #: ardour_ui_ed.cc:844 monitor_section.cc:134
 msgid ""
@@ -3486,7 +3486,7 @@ msgstr "NSM（网络服务管理）：JACK后端是强制性的，不能被加�
 
 #: ardour_ui_startup.cc:848
 msgid "NSM: %1 cannot connect to the JACK server. Please start jackd first."
-msgstr ""
+msgstr "NSM: %1 无法连接到 JACK 服务器，请先启动 jackd。"
 "NSM（网络服务管理）：%1 无法连接到 JACK 服务器。请先启动  jackd  程序。"
 
 #: ardour_ui_video.cc:69
@@ -3804,17 +3804,17 @@ msgstr "播放"
 #: automation_time_axis.cc:184 automation_time_axis.cc:431
 #: automation_time_axis.cc:694 gain_meter.cc:849
 msgid "Write"
-msgstr "编写"
+msgstr "写入"
 
 #: automation_time_axis.cc:185 automation_time_axis.cc:445
 #: automation_time_axis.cc:699 gain_meter.cc:845
 msgid "Touch"
-msgstr "改动"
+msgstr "触碰"
 
 #: automation_time_axis.cc:186 automation_time_axis.cc:459
 #: automation_time_axis.cc:704 editor_actions.cc:116 gain_meter.cc:847
 msgid "Latch"
-msgstr "暂锁"
+msgstr "锁存"
 
 #: automation_time_axis.cc:193 generic_pluginui.cc:853
 msgid "Mgnual"
@@ -4580,7 +4580,7 @@ msgstr "选中时播放音符"
 
 #: editing_context.cc:254
 msgid "Switch between sustained and percussive mode"
-msgstr "在持续和打击模式之间切换"
+msgstr "在持续与打击音符模式之间切换"
 
 #: editing_context.cc:257
 msgid "Select visible MIDI channel"
@@ -4620,11 +4620,11 @@ msgstr "关闭用于自动化编辑的数值输入窗口"
 
 #: editing_context.cc:485 editing_context.cc:2628
 msgid "Zoom Out"
-msgstr "拉远缩小"
+msgstr "缩小"
 
 #: editing_context.cc:486 editing_context.cc:2624
 msgid "Zoom In"
-msgstr "推近放大"
+msgstr "放大"
 
 #: editing_context.cc:489
 msgid "Stationary Playhead"
@@ -5093,7 +5093,7 @@ msgstr "力度:"
 
 #: editing_context.cc:2664
 msgid "Grab Mode (select/move objects)"
-msgstr "抓取模式（选择/移动对象物体）"
+msgstr "抓取模式（选择并移动对象）"
 
 #: editing_context.cc:2665
 msgid "Cut Mode (split regions)"
@@ -5113,7 +5113,7 @@ msgstr "描绘模式（描绘和编辑增益/音符/自动化）"
 
 #: editing_context.cc:2669
 msgid "Stretch Mode (time-stretch audio and midi regions, preserving pitch)"
-msgstr "延伸模式（时间延伸音频和MIDI区域，保持音高）"
+msgstr "伸缩模式（时间伸缩音频和MIDI区域，保持音高）"
 
 #: editing_context.cc:2670
 msgid "Internal Edit Mode (edit notes and automation points)"
@@ -5222,7 +5222,7 @@ msgstr "分:秒"
 #: editor.cc:419 editor_actions.cc:109 editor_actions.cc:159
 #: editor_actions.cc:581
 msgid "Tempo"
-msgstr "节奏"
+msgstr "速度"
 
 #: editor.cc:422 editor_actions.cc:580
 msgid "Time Signature"
@@ -10197,7 +10197,7 @@ msgstr "-inf"
 
 #: gain_meter.cc:172 gain_meter.cc:1000
 msgid "Fader automation mode"
-msgstr "淡化器自动模式"
+msgstr "推子自动化模式"
 
 #: gain_meter.cc:173
 msgid "dBFS - Digital Peak Hold. Click to reset."
@@ -10217,11 +10217,11 @@ msgstr "播"
 
 #: gain_meter.cc:845
 msgid "Touch|T"
-msgstr "改"
+msgstr "触"
 
 #: gain_meter.cc:847
 msgid "Latch|L"
-msgstr "闩"
+msgstr "锁"
 
 #: gain_meter.cc:849
 msgid "Write|W"
@@ -10229,11 +10229,11 @@ msgstr "写"
 
 #: gain_meter.cc:862 mixer_strip.cc:2045
 msgid "Pre Fader"
-msgstr "前置于淡化器"
+msgstr "推子前"
 
 #: gain_meter.cc:864 mixer_strip.cc:2046
 msgid "Post Fader"
-msgstr "后置于淡化器"
+msgstr "推子后"
 
 #: generic_pluginui.cc:93
 msgid "MIDI Keyboard (audition only)"
@@ -15812,7 +15812,7 @@ msgstr "显示第一个 MIDI 库/程序为 0"
 
 #: rc_option_editor.cc:2929
 msgid "Don't display periodic (MTC, MMC) SysEx messages in MIDI Regions"
-msgstr ""
+msgstr "不在 MIDI 区域中显示周期性（MTC、MMC）系统专有消息"
 "在 MIDI 区域里不显示周期性的（MTC MIDI时间码，MMC MIDI机器控制）系统专用信息"
 
 #: rc_option_editor.cc:2936
@@ -16739,7 +16739,7 @@ msgstr "<b>启用后</b>，如果启用了自动返回，播放头将在倒带/�
 
 #: rc_option_editor.cc:3963
 msgid "Preroll"
-msgstr "预滚"
+msgstr "预卷"
 
 #: rc_option_editor.cc:3968
 msgid ""
@@ -18639,7 +18639,7 @@ msgstr "微调"
 
 #: route_time_axis.cc:611
 msgid "Pan"
-msgstr "声相"
+msgstr "声像"
 
 #: route_time_axis.cc:708
 msgid "Overlaid"
@@ -19630,7 +19630,7 @@ msgstr "从属时间码偏移"
 
 #: session_option_editor.cc:101
 msgid "The specified offset is added to the received timecode (MTC or LTC)."
-msgstr ""
+msgstr "将指定偏移量加到接收到的时间码（MTC 或 LTC）上。"
 "指定的偏移已被添加到已接收的时间码（ MTC “时间码”或 LTC “线性时间码”）。"
 
 #: session_option_editor.cc:107
@@ -25447,3 +25447,7 @@ msgstr "前往下载"
 
 msgid "Skip"
 msgstr "忽略"
+
+#: fork translation audit
+msgid "Drag to resize the level meter height"
+msgstr "拖动以调整电平表高度"
