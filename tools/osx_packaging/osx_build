@@ -826,6 +826,17 @@ if test x$WITH_XJADEO != x ; then
 		mv ${file}.thin ${file}
 	done
 
+	## fork: complete Jadeo.app Info.plist (upstream lacks version/id keys)
+	## and re-sign — lipo/plist rewrites would invalidate any signature
+	XJPLIST=${XJCONTENT}/Info.plist
+	if ! plutil -extract CFBundleShortVersionString raw "$XJPLIST" >/dev/null 2>&1; then
+		plutil -insert CFBundleShortVersionString -string "${XJADEO_VERSION:1}" "$XJPLIST"
+	fi
+	if ! plutil -extract CFBundleIdentifier raw "$XJPLIST" >/dev/null 2>&1; then
+		plutil -insert CFBundleIdentifier -string "org.xjadeo.Jadeo" "$XJPLIST"
+	fi
+	codesign --force --deep --sign - "${PRODUCT_PKG_DIR}/Jadeo.app"
+
 	DMGWINBOTTOM=580
 	YPOS=$[ $DMGWINBOTTOM - 300 ]
 	XJADEOPOS="set position of item \"Jadeo.app\" of container window to {310, ${YPOS}}"
