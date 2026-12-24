@@ -123,6 +123,13 @@ class LIBGTKMM2EXT_API Bindings {
 	Bindings (std::string const & name, Bindings & other);
 	~Bindings ();
 
+	/* closures used to display key bindings in menu items, keyed by
+	 * full action name ("GroupName/ActionName"). The accel group they
+	 * are connected to is never attached to any window, so accelerators
+	 * registered in it are only ever displayed, never activated by GTK.
+	 */
+	static std::map<std::string, GClosure*> display_closures;
+
 	std::string const& name() const { return _name; }
 	Bindings const * parent() const { return _parent; }
 
@@ -192,13 +199,6 @@ class LIBGTKMM2EXT_API Bindings {
 
 	void push_to_gtk (KeyboardKey, Glib::RefPtr<Gtk::Action>, std::string const& action_name);
 
-	/* used to display key bindings in menu items. The accel group is
-	 * never attached to any window, so accelerators registered in it are
-	 * only ever displayed, never activated by GTK.
-	 */
-	static void add_menu_accel (std::string const& action_name, KeyboardKey, Glib::RefPtr<Gtk::Action>);
-	static std::map<std::string, GClosure*> display_closures;
-
 	KeybindingMap& get_keymap (Operation op);
 	const KeybindingMap& get_keymap (Operation op) const;
 	MouseButtonBindingMap& get_mousemap (Operation op);
@@ -234,6 +234,14 @@ typedef std::vector<Bindings*> BindingSet;
 
 LIBGTKMM2EXT_API void set_widget_bindings (Gtk::Widget&, Bindings&, char const * const name);
 LIBGTKMM2EXT_API void set_widget_bindings (Gtk::Widget&, BindingSet&, char const * const name);
+
+/* If a key binding is known for the given action (looked up by
+ * "group_name/action_name"), display it on the accel label of a newly
+ * created menu item proxy. Used via the "connect-proxy" signal of
+ * GtkActionGroup so that menus built after the bindings were loaded
+ * also show key bindings.
+ */
+LIBGTKMM2EXT_API void patch_proxy_accel (char const* group_name, GtkAction* action, GtkWidget* proxy);
 
 static char const * const ARDOUR_BINDING_KEY = "ardour-bindings";
 

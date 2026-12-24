@@ -667,6 +667,35 @@ noop_accel_marshal (GClosure*, GValue*, guint, const GValue*, gpointer, gpointer
 	/* never invoked: the display accel group is never attached to a window */
 }
 
+static void
+patch_proxy_label (GtkWidget* proxy, GClosure* closure)
+{
+	if (!GTK_IS_MENU_ITEM (proxy)) {
+		return;
+	}
+	GtkWidget* label = gtk_bin_get_child (GTK_BIN (proxy));
+	if (label && GTK_IS_ACCEL_LABEL (label)) {
+		gtk_accel_label_set_accel_closure (GTK_ACCEL_LABEL (label), closure);
+	}
+}
+
+void
+patch_proxy_accel (char const* group_name, GtkAction* action, GtkWidget* proxy)
+{
+	if (!group_name || !action || !proxy) {
+		return;
+	}
+
+	std::map<std::string, GClosure*>::iterator c =
+		Bindings::display_closures.find (string_compose ("%1/%2", group_name, gtk_action_get_name (action)));
+
+	if (c == Bindings::display_closures.end () || !c->second) {
+		return;
+	}
+
+	patch_proxy_label (proxy, c->second);
+}
+
 void
 Bindings::push_to_gtk (KeyboardKey kb, RefPtr<Action> what, string const& action_name)
 {
@@ -695,14 +724,7 @@ Bindings::push_to_gtk (KeyboardKey kb, RefPtr<Action> what, string const& action
 	/* update the accel label of every existing menu item proxy */
 
 	for (GSList* p = gtk_action_get_proxies (what->gobj ()); p; p = p->next) {
-		GtkWidget* proxy = GTK_WIDGET (p->data);
-		if (!GTK_IS_MENU_ITEM (proxy)) {
-			continue;
-		}
-		GtkWidget* label = gtk_bin_get_child (GTK_BIN (proxy));
-		if (label && GTK_IS_ACCEL_LABEL (label)) {
-			gtk_accel_label_set_accel_closure (GTK_ACCEL_LABEL (label), closure);
-		}
+		patch_proxy_label (GTK_WIDGET (p->data), closure);
 	}
 }
 

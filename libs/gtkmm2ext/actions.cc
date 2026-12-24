@@ -41,6 +41,7 @@
 #include "pbd/stacktrace.h"
 
 #include "gtkmm2ext/actions.h"
+#include "gtkmm2ext/bindings.h"
 #include "gtkmm2ext/debug.h"
 #include "gtkmm2ext/utils.h"
 
@@ -346,6 +347,13 @@ ActionManager::get_radio_action (char const * group_name, char const * action_na
 	return RefPtr<RadioAction>();
 }
 
+static void
+connect_proxy_cb (GtkActionGroup* group, GtkAction* action, GtkWidget* proxy, gpointer)
+{
+	/* show the action's key binding on the new menu item's accel label */
+	Gtkmm2ext::patch_proxy_accel (gtk_action_group_get_name (group), action, proxy);
+}
+
 RefPtr<ActionGroup>
 ActionManager::create_action_group (void * owner, string const & name)
 {
@@ -369,6 +377,7 @@ ActionManager::create_action_group (void * owner, string const & name)
 
 	if (g) {
 		ActionManager::ui_manager->insert_action_group (g);
+		g_signal_connect (g->gobj (), "connect-proxy", G_CALLBACK (connect_proxy_cb), NULL);
 	}
 
 	return g;
