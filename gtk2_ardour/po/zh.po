@@ -25460,20 +25460,17 @@ msgstr "仅分析..."
 msgid "Import selected range only"
 msgstr "仅导入选定范围"
 
-msgid "Range start, e.g. 1:23.500 or 83.5 (seconds)"
-msgstr "范围起点，如 1:23.500 或 83.5（秒）"
+msgid "Only import the audio between the I and O markers on the waveform. During preview playback, press I to set the range start and O to set the range end. The range applies to every selected audio file."
+msgstr "仅导入波形上 I / O 标记之间的音频。预览播放时按 I 设定入点、O 设定出点，该范围将应用于每个选中的音频文件。"
 
-msgid "Range end, e.g. 1:30.000 or 90.0 (seconds). Leave empty for end of file."
-msgstr "范围终点，如 1:30.000 或 90.0（秒）。留空表示到文件末尾。"
+msgid "During preview playback, press I to set the range start and O to set the range end"
+msgstr "预览播放时按 I 设定入点、O 设定出点"
 
-msgid "Only import the audio between the range start and end. The range applies to every selected audio file."
-msgstr "仅导入选定范围之间的音频。该范围将应用于每个选中的音频文件。"
+msgid "I: %1   O: %2"
+msgstr "入点 I: %1   出点 O: %2"
 
-msgid "Invalid range start: %1"
-msgstr "无效的范围起点：%1"
-
-msgid "Invalid range end: %1"
-msgstr "无效的范围终点：%1"
+msgid "Range not set: during preview playback, press I and O to mark the range"
+msgstr "未设定范围：预览播放时按 I 和 O 标记入点与出点"
 
 msgid "Range end must be after range start"
 msgstr "范围终点必须晚于范围起点"

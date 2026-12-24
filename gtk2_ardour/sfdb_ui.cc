@@ -163,11 +163,14 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 	  timecode_clock ("sfboxTimecodeClock", true, "", false, false, false, false),
 	  main_box (false, 6),
 	  autoplay_btn (_("Auto-play")),
-	  seek_slider(0,1000,1),
-	  _seeking(false),
 	  _src_quality (SrcBest),
-	  _import_position (ImportAtTimestamp)
-
+	  _import_position (ImportAtTimestamp),
+	  _range_ui_enabled (false),
+	  _in_set (false),
+	  _out_set (false),
+	  _in_sec (0),
+	  _out_sec (0),
+	  _last_pos (0)
 {
 	set_name (X_("SoundFileBox"));
 
@@ -249,34 +252,19 @@ SoundFileBox::SoundFileBox (bool /*persistent*/)
 	bottom_box.pack_start(stop_btn, true, true);
 	bottom_box.pack_start(autoplay_btn, false, false);
 
-	seek_slider.set_draw_value(false);
-
-	seek_slider.add_events(Gdk::BUTTON_PRESS_MASK|Gdk::BUTTON_RELEASE_MASK);
-	seek_slider.signal_button_press_event().connect(sigc::mem_fun(*this, &SoundFileBox::seek_button_press), false);
-	seek_slider.signal_button_release_event().connect(sigc::mem_fun(*this, &SoundFileBox::seek_button_release), false);
-	main_box.pack_start (seek_slider, false, false);
+	wave_view.set_size_request (-1, (int) rint (72 * UIConfiguration::instance().get_ui_scale ()));
+	main_box.pack_start (wave_view, false, false);
+	wave_view.SeekRequested.connect (sigc::mem_fun (*this, &SoundFileBox::seek_to_percent));
 
 	/* import range selection (hidden unless enable_import_range_ui() is called) */
 
 	range_btn.set_label (_("Import selected range only"));
-	range_btn.set_tooltip_text (_("Only import the audio between the range start and end. The range applies to every selected audio file."));
-	range_start_label.set_text (_("Start:"));
-	range_end_label.set_text (_("End:"));
-	range_start_entry.set_tooltip_text (_("Range start, e.g. 1:23.500 or 83.5 (seconds)"));
-	range_end_entry.set_tooltip_text (_("Range end, e.g. 1:30.000 or 90.0 (seconds). Leave empty for end of file."));
-	range_start_label.set_alignment (1, 0.5);
-	range_end_label.set_alignment (1, 0.5);
+	range_btn.set_tooltip_text (_("Only import the audio between the I and O markers on the waveform. During preview playback, press I to set the range start and O to set the range end. The range applies to every selected audio file."));
+	range_info_label.set_alignment (0, 0.5);
 
 	range_box.set_spacing (6);
 	range_box.pack_start (range_btn, false, false);
-	range_box.pack_start (range_start_label, false, false);
-	range_box.pack_start (range_start_entry, true, true);
-	range_box.pack_start (range_end_label, false, false);
-	range_box.pack_start (range_end_entry, true, true);
-
-	range_start_entry.set_sensitive (false);
-	range_end_entry.set_sensitive (false);
-	range_btn.signal_toggled().connect (sigc::mem_fun (*this, &SoundFileBox::range_btn_toggled));
+	range_box.pack_start (range_info_label, true, true);
 
 	range_box.hide ();
 	main_box.pack_start (range_box, false, false);
@@ -323,37 +311,30 @@ SoundFileBox::set_session(Session* s)
 void
 SoundFileBox::audition_active(bool active) {
 	stop_btn.set_sensitive (active);
-	seek_slider.set_sensitive (active);
+	wave_view.set_seekable (active);
 	if (!active) {
-		seek_slider.set_value(0);
-		_seeking = false;
+		wave_view.set_position (0);
+		_last_pos = 0;
 	}
 }
 
 void
 SoundFileBox::audition_progress(ARDOUR::samplecnt_t pos, ARDOUR::samplecnt_t len) {
-	if (!_seeking) {
-		seek_slider.set_value( 1000.0 * pos / len);
-		seek_slider.set_sensitive (true);
+	if (!wave_view.is_pressed () && len) {
+		double const percent = 100.0 * pos / len;
+		_last_pos = percent;
+		wave_view.set_position (percent);
 	}
 }
 
-bool
-SoundFileBox::seek_button_press (GdkEventButton*)
+void
+SoundFileBox::seek_to_percent (double percent)
 {
-	_seeking = true;
-	return false; // pass on to slider
-}
-
-bool
-SoundFileBox::seek_button_release (GdkEventButton*)
-{
-	_seeking = false;
-	if (_session->the_auditioner()) {
-		_session->the_auditioner()->seek_to_percent(seek_slider.get_value() / 10.0);
+	if (_session && _session->the_auditioner ()) {
+		_session->the_auditioner ()->seek_to_percent (percent);
 	}
-	seek_slider.set_sensitive (false);
-	return false; // pass on to slider
+	_last_pos = percent;
+	wave_view.set_position (percent);
 }
 
 bool
@@ -425,8 +406,8 @@ SoundFileBox::setup_labels (const string& filename)
 		}
 
 		range_box.set_sensitive (false);
-		range_start_entry.set_text ("");
-		range_end_entry.set_text ("");
+		wave_view.clear_peaks ();
+		range_markers_reset ();
 
 		return true;
 	}
@@ -445,8 +426,8 @@ SoundFileBox::setup_labels (const string& filename)
 		tags_entry.set_sensitive (false);
 		play_btn.set_sensitive (false);
 		range_box.set_sensitive (false);
-		range_start_entry.set_text ("");
-		range_end_entry.set_text ("");
+		wave_view.clear_peaks ();
+		range_markers_reset ();
 
 		return false;
 	}
@@ -471,8 +452,8 @@ SoundFileBox::setup_labels (const string& filename)
 		tags_entry.set_sensitive (false);
 		play_btn.set_sensitive (false);
 		range_box.set_sensitive (false);
-		range_start_entry.set_text ("");
-		range_end_entry.set_text ("");
+		wave_view.clear_peaks ();
+		range_markers_reset ();
 
 		return false;
 	}
@@ -528,18 +509,13 @@ SoundFileBox::setup_labels (const string& filename)
 void
 SoundFileBox::enable_import_range_ui (bool yn)
 {
+	_range_ui_enabled = yn;
 	if (yn) {
 		range_box.show_all ();
+		update_range_info ();
 	} else {
 		range_box.hide ();
 	}
-}
-
-void
-SoundFileBox::range_btn_toggled ()
-{
-	range_start_entry.set_sensitive (range_btn.get_active ());
-	range_end_entry.set_sensitive (range_btn.get_active ());
 }
 
 void
@@ -554,44 +530,160 @@ SoundFileBox::update_range_defaults ()
 
 	range_box.set_sensitive (true);
 
-	range_start_entry.set_text ("0:00.000");
-	range_end_entry.set_text (format_time_string (sf_info.length / (double) sf_info.samplerate));
+	compute_wave_peaks ();
+	range_markers_reset ();
+}
+
+void
+SoundFileBox::range_markers_reset ()
+{
+	_in_set = false;
+	_out_set = false;
+	_in_sec = 0;
+	_out_sec = 0;
+	wave_view.set_range_markers (0, 0, false, false);
+	update_range_info ();
+}
+
+void
+SoundFileBox::update_range_info ()
+{
+	if (!_range_ui_enabled) {
+		return;
+	}
+
+	if (!_in_set && !_out_set) {
+		range_info_label.set_markup (string_compose ("<small><i>%1</i></small>",
+		                                             _("During preview playback, press I to set the range start and O to set the range end")));
+		return;
+	}
+
+	std::string const in_txt  = _in_set  ? format_time_string (_in_sec)  : std::string (X_("--:--"));
+	std::string const out_txt = _out_set ? format_time_string (_out_sec) : std::string (X_("--:--"));
+	range_info_label.set_text (string_compose (_("I: %1   O: %2"), in_txt, out_txt));
+}
+
+void
+SoundFileBox::set_range_point (bool is_in)
+{
+	if (!range_box.get_sensitive () || sf_info.samplerate == 0 || sf_info.length == 0) {
+		return;
+	}
+
+	double const duration = sf_info.length / (double) sf_info.samplerate;
+	double const sec = (_last_pos / 100.0) * duration;
+
+	if (is_in) {
+		_in_sec = sec;
+		_in_set = true;
+	} else {
+		_out_sec = sec;
+		_out_set = true;
+	}
+
+	wave_view.set_range_markers (_in_sec, _out_sec, _in_set, _out_set);
+	update_range_info ();
 }
 
 bool
-SoundFileBox::parse_time_string (std::string const& str, double& seconds)
+SoundFileBox::range_key_press (unsigned int keyval)
 {
-	/* accepted formats: seconds (83.5), m:ss(.mmm), h:mm:ss(.mmm) */
-
-	std::vector<std::string> parts;
-	std::string s = str;
-	std::string::size_type colon;
-
-	while ((colon = s.find (':')) != std::string::npos) {
-		parts.push_back (s.substr (0, colon));
-		s = s.substr (colon + 1);
-	}
-	parts.push_back (s);
-
-	if (parts.empty () || parts.size () > 3) {
+	if (!_range_ui_enabled) {
 		return false;
 	}
 
-	seconds = 0.0;
-	for (std::vector<std::string>::iterator i = parts.begin (); i != parts.end (); ++i) {
-		std::string const& p = *i;
-		if (p.empty ()) {
-			return false;
-		}
-		for (std::string::const_iterator c = p.begin (); c != p.end (); ++c) {
-			if (!isdigit (*c) && *c != '.') {
-				return false;
-			}
-		}
-		seconds = seconds * 60.0 + atof (p.c_str ());
+	if (keyval == GDK_i || keyval == GDK_I) {
+		set_range_point (true);
+		return true;
 	}
 
+	if (keyval == GDK_o || keyval == GDK_O) {
+		set_range_point (false);
+		return true;
+	}
+
+	return false;
+}
+
+bool
+SoundFileBox::compute_wave_peaks ()
+{
+	SF_INFO info;
+	memset (&info, 0, sizeof (info));
+	SNDFILE* sf = sf_open (path.c_str (), SFM_READ, &info);
+
+	if (!sf || info.frames < 1 || info.channels < 1) {
+		if (sf) {
+			sf_close (sf);
+		}
+		wave_view.clear_peaks ();
+		return false;
+	}
+
+	int const nbuckets = 1024;
+	std::vector<float> mins (nbuckets, 1.0f);
+	std::vector<float> maxs (nbuckets, -1.0f);
+
+	sf_count_t const chunk = 4096;
+	std::vector<float> buf (chunk * info.channels);
+	sf_count_t pos = 0;
+
+	while (pos < info.frames) {
+		sf_count_t const to_read = std::min (chunk, info.frames - pos);
+		sf_count_t const got = sf_readf_float (sf, &buf[0], to_read);
+		if (got <= 0) {
+			break;
+		}
+		float const* s = &buf[0];
+		for (sf_count_t f = 0; f < got; ++f) {
+			size_t const b = std::min ((size_t) nbuckets - 1,
+			                           (size_t) floorf (((float) (pos + f) * nbuckets) / info.frames));
+			float mn = s[0];
+			float mx = s[0];
+			for (int c = 1; c < info.channels; ++c) {
+				mn = std::min (mn, s[c]);
+				mx = std::max (mx, s[c]);
+			}
+			if (mn < mins[b]) {
+				mins[b] = mn;
+			}
+			if (mx > maxs[b]) {
+				maxs[b] = mx;
+			}
+			s += info.channels;
+		}
+		pos += got;
+	}
+
+	sf_close (sf);
+
+	wave_view.set_peaks (mins, maxs, info.frames / (double) info.samplerate);
 	return true;
+}
+
+int
+SoundFileBox::import_range (double& start_sec, double& end_sec, std::string& err) const
+{
+	if (!range_btn.get_active ()) {
+		return 0;
+	}
+
+	if (!_in_set && !_out_set) {
+		err = _("Range not set: during preview playback, press I and O to mark the range");
+		return -1;
+	}
+
+	double const duration = sf_info.length / (double) sf_info.samplerate;
+
+	start_sec = _in_set ? _in_sec : 0.0;
+	end_sec = _out_set ? _out_sec : duration;
+
+	if (end_sec - start_sec < 0.001) {
+		err = _("Range end must be after range start");
+		return -1;
+	}
+
+	return 1;
 }
 
 std::string
@@ -605,36 +697,203 @@ SoundFileBox::format_time_string (double seconds)
 	return buf;
 }
 
-int
-SoundFileBox::import_range (double& start_sec, double& end_sec, std::string& err) const
+PreviewWaveform::PreviewWaveform ()
+	: _duration (0)
+	, _position (0)
+	, _in_sec (0)
+	, _out_sec (0)
+	, _in_set (false)
+	, _out_set (false)
+	, _seekable (false)
+	, _pressed (false)
 {
-	if (!range_btn.get_active ()) {
-		return 0;
+	add_events (Gdk::BUTTON_PRESS_MASK | Gdk::BUTTON_RELEASE_MASK | Gdk::POINTER_MOTION_MASK);
+}
+
+void
+PreviewWaveform::set_peaks (std::vector<float> const& mins, std::vector<float> const& maxs, double duration_sec)
+{
+	_mins = mins;
+	_maxs = maxs;
+	_duration = duration_sec;
+	_position = 0;
+	_in_set = false;
+	_out_set = false;
+	set_seekable (false);
+	queue_draw ();
+}
+
+void
+PreviewWaveform::clear_peaks ()
+{
+	_mins.clear ();
+	_maxs.clear ();
+	_duration = 0;
+	_position = 0;
+	_in_set = false;
+	_out_set = false;
+	_seekable = false;
+	queue_draw ();
+}
+
+void
+PreviewWaveform::set_position (double percent)
+{
+	_position = std::max (0.0, std::min (100.0, percent));
+	queue_draw ();
+}
+
+void
+PreviewWaveform::set_range_markers (double in_sec, double out_sec, bool in_set, bool out_set)
+{
+	_in_sec = in_sec;
+	_out_sec = out_sec;
+	_in_set = in_set;
+	_out_set = out_set;
+	queue_draw ();
+}
+
+void
+PreviewWaveform::set_seekable (bool yn)
+{
+	_seekable = yn;
+}
+
+double
+PreviewWaveform::position_from_x (double x) const
+{
+	double const w = std::max (1.0, (double) get_width ());
+	return std::max (0.0, std::min (100.0, 100.0 * x / w));
+}
+
+bool
+PreviewWaveform::on_button_press_event (GdkEventButton* ev)
+{
+	if (ev->button == 1 && _seekable) {
+		_pressed = true;
+		_position = position_from_x (ev->x);
+		queue_draw ();
+		return true;
+	}
+	return DrawingArea::on_button_press_event (ev);
+}
+
+bool
+PreviewWaveform::on_motion_notify_event (GdkEventMotion* ev)
+{
+	if (_pressed) {
+		_position = position_from_x (ev->x);
+		queue_draw ();
+		return true;
+	}
+	return DrawingArea::on_motion_notify_event (ev);
+}
+
+bool
+PreviewWaveform::on_button_release_event (GdkEventButton* ev)
+{
+	if (ev->button == 1 && _pressed) {
+		_pressed = false;
+		_position = position_from_x (ev->x);
+		queue_draw ();
+		SeekRequested (_position);
+		return true;
+	}
+	return DrawingArea::on_button_release_event (ev);
+}
+
+bool
+PreviewWaveform::on_expose_event (GdkEventExpose*)
+{
+	Glib::RefPtr<Gdk::Window> win = get_window ();
+	if (!win) {
+		return true;
 	}
 
-	std::string const& s = range_start_entry.get_text ();
-	std::string const& e = range_end_entry.get_text ();
+	Cairo::RefPtr<Cairo::Context> cr = win->create_cairo_context ();
 
-	if (!parse_time_string (s, start_sec)) {
-		err = string_compose (_("Invalid range start: %1"), s);
-		return -1;
-	}
+	int const w = get_width ();
+	int const h = get_height ();
+	double const mid = h / 2.0;
+	double const amp = (h / 2.0) - 4.0;
 
-	end_sec = sf_info.length / (double) sf_info.samplerate;
+	Gdk::Color const base = get_style ()->get_base (Gtk::STATE_NORMAL);
+	Gdk::Color const text = get_style ()->get_text (Gtk::STATE_NORMAL);
 
-	if (!e.empty ()) {
-		if (!parse_time_string (e, end_sec)) {
-			err = string_compose (_("Invalid range end: %1"), e);
-			return -1;
+	cr->set_source_rgb (base.get_red_p (), base.get_green_p (), base.get_blue_p ());
+	cr->rectangle (0, 0, w, h);
+	cr->fill ();
+
+	/* selected I/O range: amber tint inside, dimmed outside */
+
+	if (_duration > 0 && (_in_set || _out_set)) {
+		double const xin  = _in_set  ? (_in_sec  / _duration) * w : 0.0;
+		double const xout = _out_set ? (_out_sec / _duration) * w : (double) w;
+		cr->set_source_rgba (1.0, 0.65, 0.33, 0.14);
+		cr->rectangle (xin, 0, xout - xin, h);
+		cr->fill ();
+		cr->set_source_rgba (0.0, 0.0, 0.0, 0.35);
+		if (xin > 0) {
+			cr->rectangle (0, 0, xin, h);
+			cr->fill ();
+		}
+		if (xout < w) {
+			cr->rectangle (xout, 0, w - xout, h);
+			cr->fill ();
 		}
 	}
 
-	if (end_sec - start_sec < 0.001) {
-		err = _("Range end must be after range start");
-		return -1;
+	/* waveform */
+
+	if (!_mins.empty () && !_maxs.empty ()) {
+		size_t const n = std::min (_mins.size (), _maxs.size ());
+		cr->set_source_rgb (text.get_red_p (), text.get_green_p (), text.get_blue_p ());
+		cr->set_line_width (1.0);
+		for (int x = 0; x < w; ++x) {
+			size_t const b = std::min (n - 1, (size_t) floorf (((float) (x + 0.5) * n) / w));
+			double const y0 = mid - _maxs[b] * amp;
+			double const y1 = mid - _mins[b] * amp;
+			cr->move_to (x + 0.5, y0);
+			cr->line_to (x + 0.5, std::max (y1, y0 + 1.0));
+		}
+		cr->stroke ();
 	}
 
-	return 1;
+	/* I/O markers */
+
+	if (_duration > 0) {
+		cr->set_source_rgb (1.0, 0.65, 0.33);
+		cr->set_line_width (1.5);
+		cr->select_font_face ("sans", Cairo::FONT_SLANT_NORMAL, Cairo::FONT_WEIGHT_BOLD);
+		cr->set_font_size (11.0);
+		if (_in_set) {
+			double const x = (_in_sec / _duration) * w;
+			cr->move_to (x, 0);
+			cr->line_to (x, h);
+			cr->stroke ();
+			cr->move_to (x + 3, 12);
+			cr->show_text ("I");
+		}
+		if (_out_set) {
+			double const x = (_out_sec / _duration) * w;
+			cr->move_to (x, 0);
+			cr->line_to (x, h);
+			cr->stroke ();
+			cr->move_to (x - 12, 12);
+			cr->show_text ("O");
+		}
+	}
+
+	/* playhead */
+
+	cr->set_source_rgb (0.9, 0.2, 0.2);
+	cr->set_line_width (1.5);
+	double const px = (_position / 100.0) * w;
+	cr->move_to (px, 0);
+	cr->line_to (px, h);
+	cr->stroke ();
+
+	return true;
 }
 
 void
@@ -1104,6 +1363,15 @@ SoundFileBrowser::on_key_press_event (GdkEventKey* ev)
 		if (get_action_sensitive()) {
 			preview.audition();
 			return true;
+		}
+	}
+	if (ev->type == GDK_KEY_PRESS) {
+		/* don't hijack keys typed into editable widgets (tags, search) */
+		Gtk::Widget* focus = get_focus ();
+		if (!dynamic_cast<Gtk::Entry*> (focus) && !dynamic_cast<Gtk::TextView*> (focus)) {
+			if (preview.range_key_press (ev->keyval)) {
+				return true;
+			}
 		}
 	}
 	return ArdourWindow::on_key_press_event (ev);

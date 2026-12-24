@@ -36,6 +36,7 @@
 #include <ytkmm/checkbutton.h>
 #include <ytkmm/comboboxtext.h>
 #include <ytkmm/dialog.h>
+#include <ytkmm/drawingarea.h>
 #include <ytkmm/entry.h>
 #include <ytkmm/filechooserwidget.h>
 #include <ytkmm/frame.h>
@@ -63,6 +64,43 @@ namespace ARDOUR {
 class GainMeter;
 class Mootcher;
 
+/** Waveform display for the import dialog preview: shows the whole file,
+ *  the playback position, and the I/O range markers.
+ */
+class PreviewWaveform : public Gtk::DrawingArea
+{
+public:
+	PreviewWaveform ();
+
+	void set_peaks (std::vector<float> const& mins, std::vector<float> const& maxs, double duration_sec);
+	void clear_peaks ();
+	void set_position (double percent); /* 0..100 */
+	void set_range_markers (double in_sec, double out_sec, bool in_set, bool out_set);
+	void set_seekable (bool yn);
+
+	double position_percent () const { return _position; }
+	bool is_pressed () const { return _pressed; }
+
+	sigc::signal<void,double> SeekRequested; /* percent 0..100 */
+
+protected:
+	bool on_expose_event (GdkEventExpose*);
+	bool on_button_press_event (GdkEventButton*);
+	bool on_button_release_event (GdkEventButton*);
+	bool on_motion_notify_event (GdkEventMotion*);
+
+	double position_from_x (double x) const;
+
+	std::vector<float> _mins;
+	std::vector<float> _maxs;
+	double _duration;
+	double _position; /* percent 0..100 */
+	double _in_sec, _out_sec;
+	bool _in_set, _out_set;
+	bool _seekable;
+	bool _pressed;
+};
+
 class SoundFileBox : public Gtk::VBox, public ARDOUR::SessionHandlePtr, public PBD::ScopedConnectionList
 {
 public:
@@ -85,6 +123,9 @@ public:
 	 *  (start/end filled in seconds), -1 if enabled but invalid (err set).
 	 */
 	int import_range (double& start_sec, double& end_sec, std::string& err) const;
+
+	/* handle a key press (I/O) for the range markers; @return true if consumed */
+	bool range_key_press (unsigned int keyval);
 
 protected:
 	void on_size_request (Gtk::Requisition*);
@@ -123,19 +164,19 @@ protected:
 	Gtk::Button stop_btn;
 	Gtk::CheckButton autoplay_btn;
 	Gtk::Button apply_btn;
-	Gtk::HScale seek_slider;
+	PreviewWaveform wave_view;
 
 	/* import range widgets */
 	Gtk::HBox range_box;
 	Gtk::CheckButton range_btn;
-	Gtk::Label range_start_label;
-	Gtk::Entry range_start_entry;
-	Gtk::Label range_end_label;
-	Gtk::Entry range_end_entry;
+	Gtk::Label range_info_label;
 
-	void range_btn_toggled ();
 	void update_range_defaults ();
-	static bool parse_time_string (std::string const&, double&);
+	void update_range_info ();
+	void set_range_point (bool is_in);
+	bool compute_wave_peaks ();
+	void seek_to_percent (double percent);
+	void range_markers_reset ();
 	static std::string format_time_string (double);
 
 	PBD::ScopedConnectionList auditioner_connections;
@@ -149,11 +190,13 @@ protected:
 	void tags_changed ();
 	void save_tags (const std::vector<std::string>&);
 	void stop_audition ();
-	bool seek_button_press(GdkEventButton*);
-	bool seek_button_release(GdkEventButton*);
-	bool _seeking;
 	ARDOUR::SrcQuality _src_quality;
 	Editing::ImportPosition _import_position;
+
+	bool _range_ui_enabled;
+	bool _in_set, _out_set;
+	double _in_sec, _out_sec;
+	double _last_pos; /* last playback position, percent 0..100 */
 };
 
 class SoundFileBrowser : public ArdourWindow
