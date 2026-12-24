@@ -41,7 +41,7 @@
 	<string>@BUNDLENAME@</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
-	<key>CFBundleShortVersions</key>
+	<key>CFBundleShortVersionString</key>
 	<string>@VERSION@</string>
 	<key>CFBundleSignature</key>
 	<string>ArDr</string>
