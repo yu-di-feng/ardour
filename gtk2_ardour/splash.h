@@ -59,6 +59,7 @@ private:
 	Glib::RefPtr<Gdk::Pixbuf> pixbuf;
 	Gtk::DrawingArea darea;
 	Glib::RefPtr<Pango::Layout> layout;
+	Glib::RefPtr<Pango::Layout> version_layout;
 
 	void pop_front ();
 	std::set<Gtk::Window*> _window_stack;

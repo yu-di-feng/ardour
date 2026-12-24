@@ -35,6 +35,7 @@
 #endif
 
 #include "gui_thread.h"
+#include "gtk2ardour-version.h"
 #include "opts.h"
 #include "splash.h"
 #include "ui_config.h"
@@ -107,6 +108,11 @@ Splash::Splash ()
 	str += "</b>";
 
 	layout->set_markup (str);
+
+	/* show the program version in the bottom-right corner of the splash */
+
+	version_layout = create_pango_layout ("");
+	version_layout->set_markup (string_compose ("<b>v%1</b>", VERSIONSTRING));
 
 	darea.show ();
 	darea.signal_expose_event().connect (sigc::mem_fun (*this, &Splash::expose));
@@ -218,6 +224,7 @@ Splash::on_realize ()
 	Window::on_realize ();
 	get_window()->set_decorations (Gdk::WMDecoration(0));
 	layout->set_font_description (get_style()->get_font());
+	version_layout->set_font_description (get_style()->get_font());
 }
 
 bool
@@ -256,7 +263,14 @@ Splash::expose (GdkEventExpose* ev)
 	Glib::RefPtr<Gtk::Style> style = darea.get_style();
 	Glib::RefPtr<Gdk::GC> white = style->get_white_gc();
 
+	int vw = 0, vh = 0;
+	version_layout->get_pixel_size (vw, vh);
+
 	window->draw_layout (white, 10, pixbuf->get_height() - 30, layout);
+	window->draw_layout (white,
+			     pixbuf->get_width() - vw - 10,
+			     pixbuf->get_height() - 30,
+			     version_layout);
 
 	/* this must execute AFTER the GDK idle update mechanism
 	 */
