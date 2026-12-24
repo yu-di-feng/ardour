@@ -325,8 +325,28 @@ SoundFileBox::seek_to_percent (double percent)
 	wave_view.set_position (percent);
 }
 
+/* TEMPORARY DEBUG: instrumented wrapper to catch silent deaths; remove after diagnosis */
 bool
 SoundFileBox::setup_labels (const string& filename)
+{
+	dbg_log (string_compose ("setup_labels ENTER: '%1'", filename));
+	try {
+		bool const r = setup_labels_body (filename);
+		dbg_log (string_compose ("setup_labels EXIT %1", (int) r));
+		return r;
+	} catch (Glib::Error& e) {
+		dbg_log (string_compose ("setup_labels GLIB EXCEPTION: %1", e.what ()));
+	} catch (std::exception& e) {
+		dbg_log (string_compose ("setup_labels STD EXCEPTION: %1", e.what ()));
+	} catch (...) {
+		dbg_log ("setup_labels UNKNOWN EXCEPTION");
+	}
+	wave_view.clear_peaks ();
+	return false;
+}
+
+bool
+SoundFileBox::setup_labels_body (const string& filename)
 {
 	if (_session && _auditioning) {
 		_session->cancel_audition ();
@@ -426,6 +446,7 @@ SoundFileBox::setup_labels (const string& filename)
 		preview_label.set_markup (string_compose ("<b>%1</b>", Glib::Markup::escape_text (Glib::path_get_basename (filename))));
 
 	} catch (Glib::ConvertError& err) {
+		dbg_log (string_compose ("setup_labels MARKUP EXCEPTION: %1 (%2)", filename, err.what ()));
 
 		error << string_compose (_("Could not use confusing filename [%1] (%2)"), filename, err.what()) << endmsg;
 
