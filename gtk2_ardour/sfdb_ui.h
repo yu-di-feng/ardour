@@ -109,7 +109,6 @@ public:
 
 	void set_session (ARDOUR::Session* s);
 	bool setup_labels (const std::string& filename);
-	bool setup_labels_body (const std::string& filename); /* TEMPORARY DEBUG wrapper target */
 
 	const std::string& current_path () const { return path; }
 

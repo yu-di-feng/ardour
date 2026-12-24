@@ -27,7 +27,6 @@
 
 #include <cstdlib>
 #include <cerrno>
-#include <fstream>
 #include <vector>
 
 #include <signal.h>
@@ -261,15 +260,6 @@ int main (int argc, char *argv[])
 	if (!getenv ("LANG") && !getenv ("LC_ALL") && !getenv ("LC_CTYPE")) {
 		setenv ("LANG", "en_US.UTF-8", 1);
 		setlocale (LC_ALL, "");
-	}
-	{
-		/* TEMPORARY DEBUG: locale probe, remove after diagnosis */
-		std::ofstream dbg ("/tmp/sfdb_debug.log", std::ios::app);
-		dbg << "main: LANG=" << (getenv ("LANG") ? getenv ("LANG") : "(null)")
-			<< " LC_ALL=" << (getenv ("LC_ALL") ? getenv ("LC_ALL") : "(null)")
-			<< " LC_CTYPE=" << (getenv ("LC_CTYPE") ? getenv ("LC_CTYPE") : "(null)")
-			<< " locale=" << (setlocale (LC_ALL, NULL) ? setlocale (LC_ALL, NULL) : "(null)")
-			<< "\n";
 	}
 #endif
 

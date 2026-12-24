@@ -102,13 +102,6 @@ using namespace std;
 using namespace Gtk;
 using namespace Gtkmm2ext;
 
-/* TEMPORARY DEBUG: trace import preview state; remove after diagnosis */
-static void
-dbg_log (std::string const& msg)
-{
-	std::ofstream dbg ("/tmp/sfdb_debug.log", std::ios::app);
-	dbg << msg << "\n";
-}
 using namespace Editing;
 
 using std::string;
@@ -327,28 +320,8 @@ SoundFileBox::seek_to_percent (double percent)
 	wave_view.set_position (percent);
 }
 
-/* TEMPORARY DEBUG: instrumented wrapper to catch silent deaths; remove after diagnosis */
 bool
 SoundFileBox::setup_labels (const string& filename)
-{
-	dbg_log (string_compose ("setup_labels ENTER: '%1'", filename));
-	try {
-		bool const r = setup_labels_body (filename);
-		dbg_log (string_compose ("setup_labels EXIT %1", (int) r));
-		return r;
-	} catch (Glib::Error& e) {
-		dbg_log (string_compose ("setup_labels GLIB EXCEPTION: %1", e.what ()));
-	} catch (std::exception& e) {
-		dbg_log (string_compose ("setup_labels STD EXCEPTION: %1", e.what ()));
-	} catch (...) {
-		dbg_log ("setup_labels UNKNOWN EXCEPTION");
-	}
-	wave_view.clear_peaks ();
-	return false;
-}
-
-bool
-SoundFileBox::setup_labels_body (const string& filename)
 {
 	if (_session && _auditioning) {
 		_session->cancel_audition ();
@@ -424,8 +397,6 @@ SoundFileBox::setup_labels_body (const string& filename)
 	}
 
 	if(!AudioFileSource::get_soundfile_info (filename, sf_info, error_msg)) {
-		dbg_log (string_compose ("setup_labels INFO FAIL: %1 (%2)", filename, error_msg));
-
 		preview_label.set_markup (_("<b>File Information</b>"));
 		format_text.set_text ("");
 		channels_value.set_text ("");
@@ -448,11 +419,6 @@ SoundFileBox::setup_labels_body (const string& filename)
 		preview_label.set_markup (string_compose ("<b>%1</b>", Glib::Markup::escape_text (Glib::path_get_basename (filename))));
 
 	} catch (Glib::ConvertError& err) {
-		dbg_log (string_compose ("setup_labels MARKUP EXCEPTION: %1 (%2)", filename, err.what ()));
-		/* TEMPORARY DEBUG: locale probe */
-		std::string cs;
-		bool const cs_utf8 = Glib::get_charset (cs);
-		dbg_log (string_compose ("locale=%1 charset=%2 utf8=%3 glibcode=%4", setlocale (LC_ALL, NULL), cs.empty () ? "(empty)" : cs, (int) cs_utf8, (int) err.code ()));
 		error << string_compose (_("Could not use confusing filename [%1] (%2)"), filename, err.what()) << endmsg;
 
 		preview_label.set_markup (_("<b>Sound File Information</b>"));
@@ -477,8 +443,6 @@ SoundFileBox::setup_labels_body (const string& filename)
 		n = n.substr (8);
 	}
 	format_text.set_text (n);
-	dbg_log (string_compose ("setup_labels OK: %1 rate=%2 len=%3 chan=%4 seekable=%5 fmt=%6",
-	                         filename, sf_info.samplerate, sf_info.length, sf_info.channels, sf_info.seekable, n));
 	channels_value.set_text (to_string (sf_info.channels));
 
 	if (_session && sf_info.samplerate != _session->sample_rate()) {
@@ -643,7 +607,6 @@ SoundFileBox::compute_wave_peaks ()
 
 	if (!afs) {
 		wave_view.clear_peaks ();
-		dbg_log (string_compose ("peaks: no source for %1", path));
 		return false;
 	}
 
@@ -677,7 +640,6 @@ SoundFileBox::compute_wave_peaks ()
 
 	double const duration = afs->sample_rate () > 0 ? length / (double) afs->sample_rate () : 0.0;
 	wave_view.set_peaks (mins, maxs, duration);
-	dbg_log (string_compose ("peaks: %1 frames=%2 rate=%3", path, length, afs->sample_rate ()));
 	return true;
 }
 
@@ -1508,8 +1470,6 @@ SoundFileBrowser::update_preview ()
 	if (fname == preview.current_path ()) {
 		return; /* already showing this file */
 	}
-
-	dbg_log (string_compose ("update_preview: '%1' (was '%2')", fname, preview.current_path ()));
 
 	preview.setup_labels (fname);
 }
