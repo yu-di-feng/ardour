@@ -1055,11 +1055,12 @@ GainMeter::GainMeter (Session* s, int fader_length)
 
 	meter_resize_bar.set_size_request (-1, PX_SCALE(5, 5));
 	meter_resize_bar.set_name ("MeterResizeBar");
-	meter_resize_bar.add_events (Gdk::EventMask (Gdk::BUTTON_PRESS_MASK|Gdk::BUTTON_RELEASE_MASK|Gdk::POINTER_MOTION_MASK));
+	meter_resize_bar.add_events (Gdk::EventMask (Gdk::BUTTON_PRESS_MASK|Gdk::BUTTON_RELEASE_MASK|Gdk::POINTER_MOTION_MASK|Gdk::EXPOSURE_MASK));
 	meter_resize_bar.signal_button_press_event().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_press), false);
 	meter_resize_bar.signal_motion_notify_event().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_motion), false);
 	meter_resize_bar.signal_button_release_event().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_release), false);
 	meter_resize_bar.signal_realize().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_cursor));
+	meter_resize_bar.signal_expose_event().connect (sigc::mem_fun (*this, &GainMeter::meter_resize_expose), false);
 	set_tooltip (&meter_resize_bar, _("Drag to resize the level meter height"));
 
 	pack_start (gain_display_box, Gtk::PACK_SHRINK);
@@ -1109,6 +1110,40 @@ GainMeter::meter_resize_cursor ()
 	}
 }
 
+/* draw a subtle grip so that the resize bar can be found */
+gboolean
+GainMeter::meter_resize_expose (GdkEventExpose* ev)
+{
+	Gtk::Allocation a = meter_resize_bar.get_allocation ();
+	cairo_t* cr = gdk_cairo_create (meter_resize_bar.get_window()->gobj ());
+
+	/* clip to the exposed area */
+	gdk_cairo_region (cr, ev->region);
+	cairo_clip (cr);
+
+	Gdk::Color fg = meter_resize_bar.get_style()->get_fg (Gtk::STATE_NORMAL);
+	double r = fg.get_red () / 65535.0;
+	double g = fg.get_green () / 65535.0;
+	double b = fg.get_blue () / 65535.0;
+
+	/* two short horizontal grip lines, centered */
+	double w = a.get_width () * 0.28;
+	double x0 = (a.get_width () - w) / 2.0;
+	double y0 = a.get_height () / 2.0 - 1.5;
+	double y1 = a.get_height () / 2.0 + 1.5;
+
+	cairo_set_source_rgba (cr, r, g, b, 0.55);
+	cairo_set_line_width (cr, 1.0);
+	cairo_move_to (cr, x0, y0);
+	cairo_line_to (cr, x0 + w, y0);
+	cairo_move_to (cr, x0, y1);
+	cairo_line_to (cr, x0 + w, y1);
+	cairo_stroke (cr);
+
+	cairo_destroy (cr);
+	return false;
+}
+
 bool
 GainMeter::meter_resize_press (GdkEventButton* ev)
 {
@@ -1124,9 +1159,10 @@ GainMeter::meter_resize_press (GdkEventButton* ev)
 		? sz.height
 		: sz.width;
 
-	gdk_pointer_grab (meter_resize_bar.get_window()->gobj(), false,
-			  GdkEventMask (Gdk::POINTER_MOTION_MASK|Gdk::BUTTON_RELEASE_MASK),
-			  NULL, NULL, ev->time);
+	/* toolkit-level grab: reliable on all backends (Quartz included),
+	   redirects motion/release events to the bar while dragging
+	*/
+	gtk_grab_add (GTK_WIDGET (meter_resize_bar.gobj ()));
 
 	return true;
 }
@@ -1136,6 +1172,16 @@ GainMeter::meter_resize_motion (GdkEventMotion* ev)
 {
 	if (!meter_resize_dragging) {
 		return false;
+	}
+
+	/* safety net: if the button was released outside our windows
+	   (never see the release event), end the drag
+	*/
+	if ((ev->state & Gdk::BUTTON1_MASK) == 0) {
+		meter_resize_dragging = false;
+		gtk_grab_remove (GTK_WIDGET (meter_resize_bar.gobj ()));
+		UIConfiguration::instance().set_mixer_meter_height (meter_height ());
+		return true;
 	}
 
 	int const dy = (int) rint (ev->y_root) - meter_resize_start_y;
@@ -1152,7 +1198,7 @@ GainMeter::meter_resize_release (GdkEventButton* ev)
 	}
 
 	meter_resize_dragging = false;
-	gdk_pointer_ungrab (GDK_CURRENT_TIME);
+	gtk_grab_remove (GTK_WIDGET (meter_resize_bar.gobj ()));
 
 	/* persist and apply to all mixer strips */
 	UIConfiguration::instance().set_mixer_meter_height (meter_height ());

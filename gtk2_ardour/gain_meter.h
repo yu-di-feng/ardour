@@ -271,6 +271,7 @@ class GainMeter : public GainMeterBase, public Gtk::VBox
 	bool meter_resize_motion (GdkEventMotion*);
 	bool meter_resize_release (GdkEventButton*);
 	void meter_resize_cursor ();
+	gboolean meter_resize_expose (GdkEventExpose*);
 
 	Gtk::HBox  gain_display_box;
 	Gtk::HBox  fader_box;
