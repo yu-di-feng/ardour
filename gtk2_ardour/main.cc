@@ -250,6 +250,19 @@ int main (int argc, char *argv[])
 {
 	console_madness_begin();
 
+#ifdef __APPLE__
+	/* macOS GUI processes inherit no locale environment, so setlocale (LC_ALL, "")
+	 * below falls back to the "C" (ASCII) locale. That makes Glib's locale-based
+	 * ustring <-> std::string conversions throw Glib::ConvertError ("Invalid byte
+	 * sequence in conversion input") for any non-ASCII text, e.g. Chinese file
+	 * names in the import dialog. Provide a UTF-8 locale when the environment
+	 * specifies none; message language is still chosen via LANGUAGE. */
+	if (!getenv ("LANG") && !getenv ("LC_ALL") && !getenv ("LC_CTYPE")) {
+		setenv ("LANG", "en_US.UTF-8", 1);
+		setlocale (LC_ALL, "");
+	}
+#endif
+
 	ARDOUR::check_for_old_configuration_files();
 
 	/* global init is not thread safe.*/
