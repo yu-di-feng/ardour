@@ -2583,24 +2583,39 @@ Session::set_state (const XMLNode& node, int version)
 	if ((child = find_named_node (node, "Regions")) == 0) {
 		error << _("Session: XML state has no 'Regions' section") << endmsg;
 		goto out;
-	} else if (load_regions (*child)) {
-		error << _("Session: failed to load regions") << endmsg;
-		goto out;
+	} else {
+		/* fork: drop regions that reference skipped missing files */
+		prune_missing_content (child);
+
+		if (load_regions (*child)) {
+			error << _("Session: failed to load regions") << endmsg;
+			goto out;
+		}
 	}
 
 	if ((child = find_named_node (node, "Playlists")) == 0) {
 		error << _("Session: XML state has no 'Playlists' section") << endmsg;
 		goto out;
-	} else if (_playlists->load (*this, *child)) {
-		error << _("Session: failed to load active playlists") << endmsg;
-		goto out;
+	} else {
+		/* fork: drop playlist copies of regions whose files are missing */
+		prune_missing_content (child);
+
+		if (_playlists->load (*this, *child)) {
+			error << _("Session: failed to load active playlists") << endmsg;
+			goto out;
+		}
 	}
 
 	if ((child = find_named_node (node, "UnusedPlaylists")) == 0) {
 		// this is OK
-	} else if (_playlists->load_unused (*this, *child)) {
-		error << _("Session: failed to load playlists") << endmsg;
-		goto out;
+	} else {
+		/* fork */
+		prune_missing_content (child);
+
+		if (_playlists->load_unused (*this, *child)) {
+			error << _("Session: failed to load playlists") << endmsg;
+			goto out;
+		}
 	}
 
 	if ((child = find_named_node (node, "CompoundAssociations")) != 0) {
@@ -3414,10 +3429,47 @@ Session::reset_write_sources (bool mark_write_complete)
 	}
 }
 
+/* fork: remove every Region description that references an audio source the
+ * user chose to skip at load time (file missing). Called after load_sources
+ * and before regions/playlists are loaded, so neither the session nor any
+ * saved snapshot will retain a reference to the missing files.
+ */
+void
+Session::prune_missing_content (XMLNode* node)
+{
+	if (_removed_missing_sources.empty ()) {
+		return;
+	}
+
+	/* recurse first so that deeply nested descriptions are handled too
+	 * (e.g. regions embedded in playlists, nested sources of compound
+	 * regions)
+	 */
+	for (XMLNodeList::const_iterator i = node->children().begin(); i != node->children().end(); ++i) {
+		prune_missing_content (*i);
+	}
+
+	for (auto const& sid : _removed_missing_sources) {
+		std::string const id = sid.to_s ();
+
+		/* regions referencing the missing source, via either the
+		 * old "source" property or the per-channel "source-N" ones
+		 */
+		node->remove_nodes_and_delete (X_("source"), id);
+		for (int n = 0; n < 16; ++n) {
+			node->remove_nodes_and_delete (string_compose (X_("source-%1"), n), id);
+		}
+
+		/* drop the skipped source's own description (top-level Sources
+		 * section as well as nested copies); IDs are unique, so no other
+		 * node can carry this id */
+		node->remove_nodes_and_delete (X_("id"), id);
+	}
+}
+
 int
 Session::load_sources (const XMLNode& node)
-{
-	XMLNodeList nlist;
+{	XMLNodeList nlist;
 	XMLNodeConstIterator niter;
 	/* don't need this but it stops some
 	 * versions of gcc complaining about
@@ -3425,6 +3477,7 @@ Session::load_sources (const XMLNode& node)
 	 */
 	std::shared_ptr<Source> source;
 
+	_removed_missing_sources.clear ();
 	nlist = node.children();
 
 	set_dirty();
@@ -3473,17 +3526,13 @@ retry:
 			int user_choice;
 			_missing_file_replacement = "";
 
-			/* fork: this file was already skipped by the user in an earlier
-			 * session (silent replacement saved with a "missing" attribute);
-			 * reload it as silence without asking again.
-			 */
-			if (srcnode.property (X_("missing")) != 0) {
-				user_choice = -1;
-			} else if (err.type == DataType::MIDI && Glib::path_is_absolute (err.path)) {
+			if (err.type == DataType::MIDI && Glib::path_is_absolute (err.path)) {
 				error << string_compose (_("An external MIDI file is missing. %1 cannot currently recover from missing external MIDI files"),
 						PROGRAM_NAME) << endmsg;
 				return -1;
-			} else if (!no_questions_about_missing_files) {
+			}
+
+			if (!no_questions_about_missing_files) {
 				user_choice = MissingFile (this, err.path, err.type).value_or (-1);
 			} else {
 				user_choice = -2;
@@ -3524,7 +3573,17 @@ retry:
 					switch (err.type) {
 
 						case DataType::AUDIO:
-							source = SourceFactory::createSilent (*this, **niter, max_samplecnt, _current_sample_rate);
+							/* fork: remove the missing content entirely: do not
+							 * create a silent replacement. All regions referencing
+							 * this source are pruned from the session state before
+							 * they are loaded (see prune_missing_content), so the
+							 * saved session will no longer reference the missing
+							 * file and it will not be asked about again.
+							 */
+							if (XMLProperty const* idp = (**niter).property (X_("id"))) {
+								_removed_missing_sources.insert (ID (idp->value ()));
+							}
+							warning << string_compose (_("Missing audio file %1 was skipped; regions using it have been removed from the session"), err.path) << endmsg;
 							break;
 
 						case DataType::MIDI:

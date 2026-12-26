@@ -1531,6 +1531,12 @@ private:
 
 	std::string             _missing_file_replacement;
 
+	/* fork: IDs of audio sources the user chose to skip at load time
+	 * because their files are missing; all regions referencing them
+	 * are removed from the session state instead of being replaced
+	 * with silence. */
+	std::set<PBD::ID>       _removed_missing_sources;
+
 	mutable std::atomic<int> _processing_prohibited;
 	mutable std::atomic<RecordState> _record_status;
 
@@ -2116,6 +2122,7 @@ private:
 	SourceMap sources;
 
 	int load_sources (const XMLNode& node);
+	void prune_missing_content (XMLNode* node); /* fork: remove regions referencing skipped missing files */
 	XMLNode& get_sources_as_xml ();
 
 	std::shared_ptr<Source> XMLSourceFactory (const XMLNode&);
