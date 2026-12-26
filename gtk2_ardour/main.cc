@@ -388,6 +388,13 @@ int main (int argc, char *argv[])
 	   we use that when handling them.
 	*/
 	(void) bind_textdomain_codeset (PACKAGE,"UTF-8");
+
+	/* GTK stock labels (Open/Quit/Cancel/Save...) are translated in the
+	   ytk domain, which GTK binds to its compiled-in LOCALEDIR. Point it
+	   at our own locale tree so stock labels follow the UI language too.
+	   gtk_gettext_initialization() honours this env var.
+	*/
+	Glib::setenv ("GTK_LOCALEDIR", localedir.c_str(), true);
 #endif
 
 	pthread_setcanceltype (PTHREAD_CANCEL_ASYNCHRONOUS, 0);
