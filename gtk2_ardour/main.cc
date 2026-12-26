@@ -395,6 +395,20 @@ int main (int argc, char *argv[])
 	   gtk_gettext_initialization() honours this env var.
 	*/
 	Glib::setenv ("GTK_LOCALEDIR", localedir.c_str(), true);
+
+	/* ytk's config.h overrides GETTEXT_PACKAGE to "gtk20" (upstream leftover),
+	   and the built-in stock tables also use the derived domains
+	   "gtk20-navigation" and "gtk20-media", which GTK never binds itself.
+	   Bind every domain the stock lookups can hit to our locale tree.
+	*/
+	(void) bindtextdomain ("gtk20", localedir.c_str());
+	(void) bind_textdomain_codeset ("gtk20", "UTF-8");
+	(void) bindtextdomain ("gtk20-properties", localedir.c_str());
+	(void) bind_textdomain_codeset ("gtk20-properties", "UTF-8");
+	(void) bindtextdomain ("gtk20-navigation", localedir.c_str());
+	(void) bind_textdomain_codeset ("gtk20-navigation", "UTF-8");
+	(void) bindtextdomain ("gtk20-media", localedir.c_str());
+	(void) bind_textdomain_codeset ("gtk20-media", "UTF-8");
 #endif
 
 	pthread_setcanceltype (PTHREAD_CANCEL_ASYNCHRONOUS, 0);
