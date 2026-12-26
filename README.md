@@ -8,11 +8,11 @@ firstLineIndent: true
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.197-zh）
+## 下载（最新版本 v9.11.201-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.197-arm64.dmg` | 9.11.197 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.201-arm64.dmg` | 9.11.201 |
 | Windows x64（安装器） | `Ardour9-9.11.197-Windows-x64-Setup.exe` | 9.11.197 |
 
 > \* 版本号 = 上游 `9.11` 标签之后的提交数（完整克隆 + 上游标签，`git describe` 自动推导）。本机构建需先 `git fetch --unshallow` 并拉取上游 `9.11` 标签、删除本地 fork 标签（`git config remote.origin.tagOpt --no-tags` 防止自动跟随）。macOS 与 Windows 版本随各自发布节奏演进，macOS 更新提示只认含 DMG 的 Release，Windows 只认含安装器 EXE 的 Release。
@@ -92,6 +92,7 @@ firstLineIndent: true
 | Ogg OPUS 导出 | 导出对话框支持 Opus 格式，码率档 64/128/192/256 kb/s/声道；修复上游码率选择实际无效的问题（libsndfile opus 后端不处理原命令，改用 COMPRESSION_LEVEL 使档位生效） | `libs/ardour/export_formats.cc`、`export_graph_builder.cc` |
 | Opus 编解码 | libopus 使用本人修复版源码（[yu-di-feng/AudioCodecs](https://github.com/yu-di-feng/AudioCodecs)）构建，打包时替换官方版本，含完整编码器 | `opus/`（AudioCodecs 仓库） |
 | Opus 版权声明 | About 对话框许可页附 Ogg Opus BSD 版权声明，bundle 内附完整 COPYING（`Resources/doc/opus-COPYING.txt`） | `gtk2_ardour/about.cc` |
+| 跳过缺失文件彻底剔除 | 打开含缺失音频文件的工程选「跳过」后，不再生成静音占位源，而是把缺失源及引用它的全部区域（Regions 段、播放列表、未用播放列表、复合区域嵌套副本）从工程中剔除；保存后项目不再包含缺失引用，重新打开不会重复提示，日志列出被剔除的区域 | `libs/ardour/session_state.cc`（v9.11.201） |
 
 ## Windows x64 构建要点（MSVC + vcpkg + waf）
 
