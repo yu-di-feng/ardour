@@ -8428,6 +8428,10 @@ msgstr "当锁定编辑时，无法插入或删除时间。"
 msgid "remove time"
 msgstr "移除时间"
 
+#: editor_ops.cc:7539
+msgid "remove transient"
+msgstr "移除瞬态"
+
 #: editor_ops.cc:8480
 msgid "There are too many tracks to fit in the current window"
 msgstr "音轨太多以至于无法匹配当前窗口"
