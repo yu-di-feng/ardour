@@ -57,7 +57,7 @@ firstLineIndent: true
 | 功能 | 说明 | 主要代码位置 |
 |------|------|-------------|
 | macOS 中文输入法 | 修复 GTK2 quartz 后端 IME 消费逻辑，拼音等输入法可在所有文本框输入（上游仅支持粘贴非拉丁文本） | `libs/tk/ydk/quartz/gdkevents-quartz.c` |
-| Windows x64 构建 | MSVC + vcpkg 路线，GitHub Actions 云端构建发布（推送 `v*` 标签触发，产物为便携版 ZIP） | `.github/workflows/windows-release.yml`、`tools/win_packaging/` |
+| Windows x64 构建 | MSVC + vcpkg 路线，由 Windows 环境本地编译打包并提交 | `tools/win_packaging/` |
 | Windows 安装器 | Setup.exe 安装器由 Windows 环境单独打包，CI 不再构建 Inno Setup | `tools/win_packaging/Ardour9-Setup.iss` |
 | DMG 内置签名 | macOS 安装包出厂即含完整 ad-hoc 签名与 brotli 依赖修复，拖装即用 | `tools/osx_packaging/` |
 
@@ -110,7 +110,7 @@ firstLineIndent: true
 4. 中文语言文件：`waf i18n_mo` 后用 vcpkg gettext 的 msgfmt 编译四个 `zh.po`，部署到 `<prefix>/share/ardour9/locale/zh/LC_MESSAGES/`
 5. `wscript` 已含 MSVC 适配：`-utf-8` 编译标志、CPDeviceIdentifier/ControlProtocol 符号导出、fp8_base.h 弯引号修复、luasession getopt 链接、git describe 失败时回退到存储的修订串
 6. 运行 DLL：按导入表从 vcpkg `installed/x64-windows/bin` 递归补齐所需 DLL，复制到 `bin/` 与 `lib/ardour9/`
-7. 自动构建：推送 `v*` 标签触发 GitHub Actions 云端构建并自动发布 Release
+7. 自动构建：Windows 构建与打包由 Windows 环境本地完成（曾使用 GitHub Actions 云端构建，该 workflow 已移除）
 
 ## macOS 产物
 
