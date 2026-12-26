@@ -3473,13 +3473,17 @@ retry:
 			int user_choice;
 			_missing_file_replacement = "";
 
-			if (err.type == DataType::MIDI && Glib::path_is_absolute (err.path)) {
+			/* fork: this file was already skipped by the user in an earlier
+			 * session (silent replacement saved with a "missing" attribute);
+			 * reload it as silence without asking again.
+			 */
+			if (srcnode.property (X_("missing")) != 0) {
+				user_choice = -1;
+			} else if (err.type == DataType::MIDI && Glib::path_is_absolute (err.path)) {
 				error << string_compose (_("An external MIDI file is missing. %1 cannot currently recover from missing external MIDI files"),
 						PROGRAM_NAME) << endmsg;
 				return -1;
-			}
-
-			if (!no_questions_about_missing_files) {
+			} else if (!no_questions_about_missing_files) {
 				user_choice = MissingFile (this, err.path, err.type).value_or (-1);
 			} else {
 				user_choice = -2;

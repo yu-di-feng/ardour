@@ -40,6 +40,17 @@ public:
 
 	bool clamped_at_unity() const { return false; }
 
+	/* fork: mark the state so that a session saved after the user chose to
+	 * skip this missing file reloads the silent replacement without asking
+	 * again. The attribute is dropped automatically once the real file is
+	 * restored and loads normally.
+	 */
+	XMLNode& get_state () const {
+		XMLNode& node (AudioFileSource::get_state ());
+		node.set_property ("missing", true);
+		return node;
+	}
+
 protected:
 	void close() {}
 	friend class SourceFactory;
