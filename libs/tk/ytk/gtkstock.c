@@ -202,6 +202,35 @@ gtk_stock_lookup (const gchar  *stock_id,
 	  
 	  if (translate != NULL && translate->func != NULL)
 	    item->label = (* translate->func) (item->label, translate->data);
+	  else if (item->translation_domain != NULL)
+	    {
+	      /* The items registered below use a msgctxt in the .po files
+	         ("Stock label", "Stock label, navigation", "Stock label, media"),
+	         but the stored label has no context, so a plain g_dgettext()
+	         can never find them. Try each known context first, then fall
+	         back to a plain lookup for items registered by applications.
+	      */
+	      static const char * const contexts[] = {
+		"Stock label",
+		"Stock label, navigation",
+		"Stock label, media"
+	      };
+	      const char *translated = NULL;
+	      unsigned int i;
+
+	      for (i = 0; i < G_N_ELEMENTS (contexts); ++i) {
+		  translated = g_dpgettext2 (item->translation_domain,
+					     contexts[i], item->label);
+		  if (translated != item->label)
+		      break;
+	      }
+
+	      if (translated == item->label)
+		  translated = g_dgettext (item->translation_domain,
+					   item->label);
+
+	      item->label = (gchar *) translated;
+	    }
 	  else
 	    item->label = (gchar *) g_dgettext (item->translation_domain, item->label);
 	}
