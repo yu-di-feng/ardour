@@ -258,9 +258,10 @@ guint Keyboard::ScrollZoomVerticalModifier   = Keyboard::TertiaryModifier;  // S
 guint Keyboard::ScrollZoomHorizontalModifier = Keyboard::Level4Modifier;    // Option
 guint Keyboard::ScrollHorizontalModifier     = Keyboard::PrimaryModifier;   // Command
 #else
-guint Keyboard::ScrollZoomVerticalModifier   = Keyboard::SecondaryModifier;
-guint Keyboard::ScrollZoomHorizontalModifier = Keyboard::PrimaryModifier;
-guint Keyboard::ScrollHorizontalModifier     = Keyboard::TertiaryModifier;
+/* fork: Shift = track height, Alt = horizontal scroll (move view), Ctrl = horizontal zoom */
+guint Keyboard::ScrollZoomVerticalModifier   = Keyboard::TertiaryModifier;  // Shift
+guint Keyboard::ScrollZoomHorizontalModifier = Keyboard::PrimaryModifier;   // Control
+guint Keyboard::ScrollHorizontalModifier     = Keyboard::SecondaryModifier; // Alt/Option
 #endif
 
 Keyboard*    Keyboard::_the_keyboard                = 0;
