@@ -710,11 +710,11 @@ Editor::canvas_control_point_event (GdkEvent *event, ArdourCanvas::Item* item, C
 
 /** fork: adjust control point value(s) with the mouse wheel in internal-edit
  *  mode. Physical wheel-up increases the value; gain-like lines use exact
- *  0.1 dB steps (fine-adjust modifier gives 1/10 steps). With the control
- *  modifier held, the wheel instead moves the points in time (10 ms per step,
- *  1 ms with fine-adjust; physical wheel-up moves later) without changing the
- *  level. Moves the hovered point, or all co-selected points if the hovered
- *  one is part of the selection.
+ *  0.1 dB steps (fine-adjust modifier gives 1/10 steps). With the command
+ *  and control modifiers held together, the wheel instead moves the points
+ *  in time (10 ms per step, 1 ms with fine-adjust; physical wheel-up moves
+ *  later) without changing the level. Moves the hovered point, or all
+ *  co-selected points if the hovered one is part of the selection.
  */
 bool
 Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
@@ -739,7 +739,7 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 
 	bool const up = Gtkmm2ext::scroll_direction_is_physical_up (ev->direction);
 	bool const fine = Keyboard::modifier_state_equals (ev->state, ArdourKeyboard::fine_adjust_modifier ());
-	bool const move_in_time = Keyboard::modifier_state_equals (ev->state, Keyboard::SecondaryModifier);
+	bool const move_in_time = Keyboard::modifier_state_equals (ev->state, Keyboard::ModifierMask (Keyboard::PrimaryModifier | Keyboard::SecondaryModifier));
 
 	/* hovered point, or the whole point selection if it is part of it */
 	std::list<ControlPoint*> points;
@@ -781,9 +781,11 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 		std::pair<float, float> result;
 
 		if (move_in_time) {
-			/* fork: control-modifier wheel moves points in time, level unchanged */
+			/* fork: command+control wheel moves points in time, level unchanged;
+			 * option gives 1/10 steps */
+			bool const fine_time = Keyboard::modifier_state_equals (ev->state, Keyboard::Level4Modifier);
 			timepos_t const point_absolute = (*rep->model ())->when + line->get_origin ().shift_earlier (line->offset ());
-			timecnt_t const step = timecnt_t::from_superclock (step_sc, point_absolute);
+			timecnt_t const step = timecnt_t::from_superclock (fine_time ? step_sc / 10 : step_sc, point_absolute);
 			timepos_t const target = point_absolute + (up ? step : -step);
 			timecnt_t const dt = point_absolute.distance (target);
 			result = line->drag_motion (dt, fraction, false, false);

@@ -786,6 +786,11 @@ Editor::button_press_handler_1 (ArdourCanvas::Item* item, GdkEvent* event, ItemT
 			return true;
 
 		case GainLineItem:
+			if (current_mouse_mode () == Editing::MouseContent) {
+				/* fork: internal-edit mode — no point creation, points are
+				 * added only in draw mode */
+				return true;
+			}
 			_drags->set (new LineDrag (*this, item, [&](GdkEvent* ev,timepos_t const & pos, double y) { line_drag_click (ev, pos, y); }), event);
 			return true;
 			break;
@@ -796,6 +801,11 @@ Editor::button_press_handler_1 (ArdourCanvas::Item* item, GdkEvent* event, ItemT
 			break;
 
 		case EditorAutomationLineItem:
+			if (current_mouse_mode () == Editing::MouseContent) {
+				/* fork: internal-edit mode — no point creation, points are
+				 * added only in draw mode */
+				return true;
+			}
 			_drags->set (new LineDrag (*this, item, [&](GdkEvent* ev,timepos_t const & pos, double y) { line_drag_click (ev, pos, y); }), event);
 			return true;
 			break;
