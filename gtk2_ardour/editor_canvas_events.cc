@@ -710,7 +710,7 @@ Editor::canvas_control_point_event (GdkEvent *event, ArdourCanvas::Item* item, C
 
 /** fork: adjust control point value(s) with the mouse wheel in internal-edit
  *  mode. Physical wheel-up increases the value; gain-like lines use exact
- *  0.01 dB steps (fine-adjust modifier gives 1/10 steps). With the primary
+ *  0.1 dB steps (fine-adjust modifier gives 1/10 steps). With the control
  *  modifier held, the wheel instead moves the points in time (10 ms per step,
  *  1 ms with fine-adjust; physical wheel-up moves later) without changing the
  *  level. Moves the hovered point, or all co-selected points if the hovered
@@ -739,7 +739,7 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 
 	bool const up = Gtkmm2ext::scroll_direction_is_physical_up (ev->direction);
 	bool const fine = Keyboard::modifier_state_equals (ev->state, ArdourKeyboard::fine_adjust_modifier ());
-	bool const move_in_time = Keyboard::modifier_state_equals (ev->state, Keyboard::PrimaryModifier);
+	bool const move_in_time = Keyboard::modifier_state_equals (ev->state, Keyboard::SecondaryModifier);
 
 	/* hovered point, or the whole point selection if it is part of it */
 	std::list<ControlPoint*> points;
@@ -778,28 +778,33 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 
 		line->start_drag_single (rep, x, fraction);
 
+		std::pair<float, float> result;
+
 		if (move_in_time) {
-			/* fork: primary-modifier wheel moves points in time, level unchanged */
+			/* fork: control-modifier wheel moves points in time, level unchanged */
 			timepos_t const point_absolute = (*rep->model ())->when + line->get_origin ().shift_earlier (line->offset ());
 			timecnt_t const step = timecnt_t::from_superclock (step_sc, point_absolute);
 			timepos_t const target = point_absolute + (up ? step : -step);
 			timecnt_t const dt = point_absolute.distance (target);
-			line->drag_motion (dt, fraction, false, false);
+			result = line->drag_motion (dt, fraction, false, false);
 		} else {
 			float new_fraction = fraction;
 			if (line->get_uses_gain_mapping ()) {
-				/* fork: exact 0.01 dB steps for gain-like lines */
+				/* fork: exact 0.1 dB steps for gain-like lines */
 				double model = fraction;
 				line->view_to_model_coord_y (model);
-				model *= dB_to_coefficient ((float) ((up ? 0.01 : -0.01) * (fine ? 0.1 : 1.0)));
+				model *= dB_to_coefficient ((float) ((up ? 0.1 : -0.1) * (fine ? 0.1 : 1.0)));
 				new_fraction = line->param ().to_interface ((float) model);
 			} else {
 				new_fraction = fraction + (float) ((up ? 0.01 : -0.01) * (fine ? 0.1 : 1.0));
 			}
-			line->drag_motion (timecnt_t (line->the_list ()->time_domain ()), new_fraction, true, false);
+			result = line->drag_motion (timecnt_t (line->the_list ()->time_domain ()), new_fraction, true, false);
 		}
 
 		line->end_drag (false);
+
+		verbose_cursor ().set (line->get_verbose_cursor_relative_string (result.first, result.second));
+		verbose_cursor ().show ();
 	}
 
 	commit_reversible_command ();
