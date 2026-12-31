@@ -8,11 +8,11 @@ firstLineIndent: true
 
 [Ardour](https://ardour.org/) 的个人定制 fork，基于上游 9.11 系列，提供 **macOS arm64** 与 **Windows x64** 两种构建，均包含完整的简体中文界面翻译。产物发布在 [GitHub Releases](https://github.com/yu-di-feng/ardour/releases)。
 
-## 下载（最新版本 v9.11.206-zh）
+## 下载（最新版本 v9.11.230-zh）
 
 | 平台 | 文件 | 版本 |
 |------|------|------|
-| macOS arm64 (Apple Silicon) | `Ardour-9.11.206-arm64.dmg` | 9.11.206 |
+| macOS arm64 (Apple Silicon) | `Ardour-9.11.230-arm64.dmg` | 9.11.230 |
 | Windows x64（安装器） | `Ardour9-9.11.206-Windows-x64-Setup.exe` | 9.11.206 |
 
 > \* 版本号 = 上游 `9.11` 标签之后的提交数（完整克隆 + 上游标签，`git describe` 自动推导）。本机构建需先 `git fetch --unshallow` 并拉取上游 `9.11` 标签、删除本地 fork 标签（`git config remote.origin.tagOpt --no-tags` 防止自动跟随）。macOS 与 Windows 版本随各自发布节奏演进，macOS 更新提示只认含 DMG 的 Release，Windows 只认含安装器 EXE 的 Release。
@@ -47,6 +47,10 @@ firstLineIndent: true
 | 参数滚轮方向统一 | 所有参数控件物理上滚=增大、下滚=减少，自动适配系统"自然滚动"设置 | `libs/gtkmm2ext/scroll_direction.h` |
 | 覆盖的控件 | 旋钮（ArdourCtrlBase）、推子、Spinner/Display、单声道/立体声/2D 声像、快门速度、点按音量、AudioClock、MIDI 音色、RTA | 各控件 `on_scroll_event` |
 | 编辑区修饰键重映射 | Shift+滚轮=音轨高度（上宽下窄）、水平滚动（移动视窗）：macOS Command / Windows Alt+滚轮、水平缩放：macOS Option / Windows Ctrl+滚轮 | `libs/gtkmm2ext/keyboard.cc` |
+| 会话搜索 | 打开/最近会话对话框各页签顶部搜索框，输入工程名部分文字实时筛选（名称/路径，大小写不敏感） | `gtk2_ardour/session_dialog.cc` |
+| 内部编辑滚轮调电平 | 内部编辑模式（E）悬停/选中增益控制点，滚轮=±0.1dB（Option=0.01dB），浮窗实时显示数值 | `gtk2_ardour/editor_canvas_events.cc` |
+| 内部编辑滚轮移动控制点 | macOS Cmd+Ctrl+滚轮在编辑区任意位置水平移动选中控制点（电平不变，100ms/步，Option=10ms），事件被吞掉不触发窗口滚动 | `gtk2_ardour/editor_canvas_events.cc` |
+| 内部编辑禁止新增控制点 | 内部编辑模式点击增益线/自动化线不再创建控制点，仅描绘模式（D）可新增 | `gtk2_ardour/editor_mouse.cc` |
 | 滚轮细调 | 旋钮 1% 满量程每格，Cmd/Alt 为 1/10、1/100 步长 | `libs/widgets/ardour_ctrl_base.cc` |
 | 双击复位默认值 | 音量回 0dB、声像回中央、插件参数回默认 | 各控件 |
 | 旋钮参数浮窗上移 | 修剪等旋钮悬停时参数浮窗显示在旋钮上方，不被鼠标遮挡（贴屏幕顶部自动回落下方） | `libs/gtkmm2ext/persistent_tooltip.cc` |
