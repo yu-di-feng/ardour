@@ -3779,6 +3779,14 @@ msgstr[0] "设置为 %1 拍"
 msgid "automation event move"
 msgstr "自动化事件移动"
 
+#: editor_canvas_events.cc
+msgid "adjust control points"
+msgstr "调整控制点"
+
+#: editor_canvas_events.cc
+msgid "move control points"
+msgstr "移动控制点"
+
 #: automation_line.cc:1096 region_gain_line.cc:89
 msgid "remove control point"
 msgstr "移除控制点"
@@ -12278,6 +12286,10 @@ msgstr "前十插件"
 #: plugin_selector.cc:210 sfdb_ui.cc:666 sfdb_ui.cc:668
 msgid "Search"
 msgstr "搜索"
+
+#: session_dialog.cc
+msgid "Type part of a session name to filter the list"
+msgstr "输入工程名称的一部分以筛选列表"
 
 #: mixer_ui.cc:375 mixer_ui.cc:380
 msgid "Search All Plugins"

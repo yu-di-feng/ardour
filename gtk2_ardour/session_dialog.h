@@ -35,6 +35,9 @@
 #include <ytkmm/textview.h>
 #include <ytkmm/treeview.h>
 #include <ytkmm/treestore.h>
+#include <ytkmm/treemodelfilter.h>
+#include <ytkmm/treemodelsort.h>
+#include <ytkmm/entry.h>
 #include <ytkmm/checkbutton.h>
 #include <ytkmm/table.h>
 #include <ytkmm/frame.h>
@@ -170,9 +173,16 @@ private:
 	RecentSessionModelColumns    recent_session_columns;
 	Gtk::TreeView                recent_session_display;
 	Glib::RefPtr<Gtk::TreeStore> recent_session_model;
+	Glib::RefPtr<Gtk::TreeModelFilter> recent_session_filter;
+	Glib::RefPtr<Gtk::TreeModelSort> recent_session_sort;
+	Gtk::Entry                   recent_search;
 	Gtk::ScrolledWindow          recent_scroller;
 	Gtk::Label                   recent_label;
 	Gtk::FileChooserWidget       existing_session_chooser;
+	Gtk::VBox                    existing_box;
+	Gtk::Entry                   existing_search;
+	Gtk::FileFilter*             existing_session_filter;
+	Gtk::FileFilter*             existing_search_filter;
 	int redisplay_recent_sessions ();
 	void recent_session_row_selected ();
 	void recent_session_sort_changed ();
@@ -180,6 +190,10 @@ private:
 	bool recent_button_press (GdkEventButton*);
 	void recent_context_mennu (GdkEventButton*);
 	void recent_remove_selected ();
+	bool recent_search_filter_visible (const Gtk::TreeModel::const_iterator& iter);
+	void recent_search_changed ();
+	void existing_search_changed ();
+	bool existing_search_filter_func (const Gtk::FileFilter::Info& info);
 
 	void session_selected ();
 

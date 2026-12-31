@@ -33,6 +33,7 @@
 
 #include "ardour/audioregion.h"
 #include "ardour/audio_track.h"
+#include "ardour/dB.h"
 #include "ardour/midi_track.h"
 #include "ardour/midi_region.h"
 #include "ardour/operations.h"
@@ -708,9 +709,12 @@ Editor::canvas_control_point_event (GdkEvent *event, ArdourCanvas::Item* item, C
 }
 
 /** fork: adjust control point value(s) with the mouse wheel in internal-edit
- *  mode. Physical wheel-up increases the value; fine-adjust modifier gives
- *  1/10 steps. Moves the hovered point, or all co-selected points if the
- *  hovered one is part of the selection.
+ *  mode. Physical wheel-up increases the value; gain-like lines use exact
+ *  0.01 dB steps (fine-adjust modifier gives 1/10 steps). With the primary
+ *  modifier held, the wheel instead moves the points in time (10 ms per step,
+ *  1 ms with fine-adjust; physical wheel-up moves later) without changing the
+ *  level. Moves the hovered point, or all co-selected points if the hovered
+ *  one is part of the selection.
  */
 bool
 Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
@@ -735,7 +739,7 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 
 	bool const up = Gtkmm2ext::scroll_direction_is_physical_up (ev->direction);
 	bool const fine = Keyboard::modifier_state_equals (ev->state, ArdourKeyboard::fine_adjust_modifier ());
-	double const step = (up ? 0.01 : -0.01) * (fine ? 0.1 : 1.0);
+	bool const move_in_time = Keyboard::modifier_state_equals (ev->state, Keyboard::PrimaryModifier);
 
 	/* hovered point, or the whole point selection if it is part of it */
 	std::list<ControlPoint*> points;
@@ -760,7 +764,10 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 		lp[&p->line ()].push_back (p);
 	}
 
-	begin_reversible_command (_("adjust control points"));
+	/* horizontal step: 10 ms per wheel step (1 ms with fine-adjust) */
+	superclock_t const step_sc = Temporal::samples_to_superclock (llround (session ()->sample_rate () / 100.0), TEMPORAL_SAMPLE_RATE);
+
+	begin_reversible_command (move_in_time ? _("move control points") : _("adjust control points"));
 
 	for (auto const& pair : lp) {
 		AutomationLine* line = pair.first;
@@ -770,7 +777,28 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 		float const fraction = 1.0f - (rep->get_y () / line->height ());
 
 		line->start_drag_single (rep, x, fraction);
-		line->drag_motion (timecnt_t (line->the_list ()->time_domain ()), fraction + step, true, false);
+
+		if (move_in_time) {
+			/* fork: primary-modifier wheel moves points in time, level unchanged */
+			timepos_t const point_absolute = (*rep->model ())->when + line->get_origin ().shift_earlier (line->offset ());
+			timecnt_t const step = timecnt_t::from_superclock (step_sc, point_absolute);
+			timepos_t const target = point_absolute + (up ? step : -step);
+			timecnt_t const dt = point_absolute.distance (target);
+			line->drag_motion (dt, fraction, false, false);
+		} else {
+			float new_fraction = fraction;
+			if (line->get_uses_gain_mapping ()) {
+				/* fork: exact 0.01 dB steps for gain-like lines */
+				double model = fraction;
+				line->view_to_model_coord_y (model);
+				model *= dB_to_coefficient ((float) ((up ? 0.01 : -0.01) * (fine ? 0.1 : 1.0)));
+				new_fraction = line->param ().to_interface ((float) model);
+			} else {
+				new_fraction = fraction + (float) ((up ? 0.01 : -0.01) * (fine ? 0.1 : 1.0));
+			}
+			line->drag_motion (timecnt_t (line->the_list ()->time_domain ()), new_fraction, true, false);
+		}
+
 		line->end_drag (false);
 	}
 

@@ -223,12 +223,14 @@ SessionDialog::SessionDialog (DialogTab initial_tab, const std::string& session_
 
 	_tabs.append_page(session_new_vbox);
 	_tabs.append_page(recent_vbox);
-	_tabs.append_page(existing_session_chooser);
+	existing_box.pack_start (existing_search, false, false, 3);
+	existing_box.pack_start (existing_session_chooser, true, true);
+	_tabs.append_page(existing_box);
 	_tabs.append_page(demo_vbox);
 
 	session_new_vbox.show_all();
 	recent_vbox.show_all();
-	existing_session_chooser.show_all();
+	existing_box.show_all();
 	demo_vbox.show_all ();
 
 	_tabs.show_all();
@@ -277,6 +279,7 @@ SessionDialog::SessionDialog (DialogTab initial_tab, const std::string& session_
 		setup_demo_sessions ();
 	}
 
+	recent_vbox.pack_start (recent_search, false, false, 3);
 	recent_vbox.pack_start (recent_scroller, true, true);
 
 	get_vbox()->show_all ();
@@ -286,10 +289,12 @@ SessionDialog::SessionDialog (DialogTab initial_tab, const std::string& session_
 		if (cnt > 0) {
 			recent_scroller.show();
 			recent_label.show ();
+			recent_search.show ();
 			recent_scroller.set_size_request (-1, 300);
 		} else {
 			recent_scroller.hide();
 			recent_label.hide ();
+			recent_search.hide ();
 		}
 	}
 
@@ -547,7 +552,18 @@ SessionDialog::setup_recent_sessions ()
 	recent_session_model = TreeStore::create (recent_session_columns);
 	recent_session_model->signal_sort_column_changed().connect (sigc::mem_fun (*this, &SessionDialog::recent_session_sort_changed));
 
-	recent_session_display.set_model (recent_session_model);
+	/* fork: filter recent sessions by (partial) name; TreeModelFilter is not
+	 * sortable in GTK2, so wrap it in a TreeModelSort for the view */
+	recent_session_filter = Gtk::TreeModelFilter::create (recent_session_model);
+	recent_session_filter->set_visible_func (sigc::mem_fun (*this, &SessionDialog::recent_search_filter_visible));
+	recent_session_sort = Gtk::TreeModelSort::create (recent_session_filter);
+	recent_session_sort->signal_sort_column_changed().connect (sigc::mem_fun (*this, &SessionDialog::recent_session_sort_changed));
+	recent_search.signal_changed().connect (sigc::mem_fun (*this, &SessionDialog::recent_search_changed));
+	if (UIConfiguration::instance().get_use_tooltips()) {
+		recent_search.set_tooltip_text (_("Type part of a session name to filter the list"));
+	}
+
+	recent_session_display.set_model (recent_session_sort);
 	recent_session_display.append_column (_("Session Name"), recent_session_columns.visible_name);
 	recent_session_display.append_column (_("Sample Rate"), recent_session_columns.sample_rate);
 #ifdef MIXBUS
@@ -606,6 +622,85 @@ SessionDialog::setup_existing_box ()
 
 	existing_session_chooser.signal_selection_changed().connect (mem_fun (*this, &SessionDialog::existing_file_selected));
 	existing_session_chooser.signal_file_activated().connect (sigc::mem_fun (*this, &SessionDialog::existing_file_activated));
+
+	/* fork: search box that filters displayed session files by (partial) name */
+	existing_session_filter = manage (new FileFilter);
+	existing_session_filter->add_pattern (string_compose(X_("*%1"), ARDOUR::statefile_suffix));
+	existing_search_filter = manage (new FileFilter);
+	existing_search_filter->add_custom (Gtk::FILE_FILTER_FILENAME | Gtk::FILE_FILTER_DISPLAY_NAME,
+	                                    sigc::mem_fun (*this, &SessionDialog::existing_search_filter_func));
+	existing_search_filter->set_name (_("Search"));
+	existing_session_chooser.add_filter (*existing_search_filter);
+	existing_search.signal_changed().connect (sigc::mem_fun (*this, &SessionDialog::existing_search_changed));
+	if (UIConfiguration::instance().get_use_tooltips()) {
+		existing_search.set_tooltip_text (_("Type part of a session name to filter the list"));
+	}
+}
+
+/** fork: visible when the entry text is empty, the row name matches, the
+ *  full path matches, or (top-level rows) any snapshot child matches.
+ */
+bool
+SessionDialog::recent_search_filter_visible (const Gtk::TreeModel::const_iterator& iter)
+{
+	Glib::ustring const text = Glib::ustring (recent_search.get_text ()).lowercase ();
+	if (text.empty ()) {
+		return true;
+	}
+
+	Glib::ustring const name = Glib::ustring ((std::string)(*iter)[recent_session_columns.visible_name]).lowercase ();
+	if (name.find (text) != Glib::ustring::npos) {
+		return true;
+	}
+	Glib::ustring const fullpath = Glib::ustring ((std::string)(*iter)[recent_session_columns.fullpath]).lowercase ();
+	if (fullpath.find (text) != Glib::ustring::npos) {
+		return true;
+	}
+
+	/* top-level row: keep visible while any child snapshot matches */
+	Gtk::TreeModel::Children const kids = iter->children ();
+	for (Gtk::TreeModel::Children::const_iterator k = kids.begin (); k != kids.end (); ++k) {
+		if (recent_search_filter_visible (k)) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void
+SessionDialog::recent_search_changed ()
+{
+	if (recent_session_filter) {
+		recent_session_filter->refilter ();
+	}
+}
+
+/** fork: search text drives a custom file filter on the OPEN file chooser;
+ *  folders always remain visible so navigation still works.
+ */
+bool
+SessionDialog::existing_search_filter_func (const Gtk::FileFilter::Info& info)
+{
+	Glib::ustring const text = Glib::ustring (existing_search.get_text ()).lowercase ();
+	if (text.empty ()) {
+		return true;
+	}
+	/* folders never reach the filter in GTK2, so display_name is always a file */
+	Glib::ustring const name = info.display_name.lowercase ();
+	return name.find (text) != Glib::ustring::npos;
+}
+
+void
+SessionDialog::existing_search_changed ()
+{
+	Glib::ustring const text = Glib::ustring (existing_search.get_text ()).lowercase ();
+	if (text.empty ()) {
+		existing_session_chooser.set_filter (*existing_session_filter);
+	} else {
+		/* force a refilter even if the search filter is already active */
+		existing_session_chooser.set_filter (*existing_session_filter);
+		existing_session_chooser.set_filter (*existing_search_filter);
+	}
 }
 
 void
@@ -1107,7 +1202,7 @@ SessionDialog::redisplay_recent_sessions ()
 	ARDOUR::read_recent_sessions (rs);
 
 	if (rs.empty()) {
-		recent_session_display.set_model (recent_session_model);
+		recent_session_display.set_model (recent_session_sort);
 		return 0;
 	}
 
@@ -1297,7 +1392,7 @@ SessionDialog::redisplay_recent_sessions ()
 	if (UIConfiguration::instance().get_use_tooltips()) {
 		recent_session_display.set_tooltip_column(1); // recent_session_columns.tip
 	}
-	recent_session_display.set_model (recent_session_model);
+	recent_session_display.set_model (recent_session_sort);
 
 	// custom sort
 	Gtk::TreeView::Column* pColumn;
@@ -1313,12 +1408,18 @@ SessionDialog::redisplay_recent_sessions ()
 	    abs(sort) != 1 + recent_session_columns.time_modified.index ()) {
 		sort = 1 + recent_session_columns.visible_name.index();
 	}
-	recent_session_model->set_sort_column (abs (sort) -1, sort < 0 ? Gtk::SORT_DESCENDING : Gtk::SORT_ASCENDING);
+	recent_session_sort->set_sort_column (abs (sort) -1, sort < 0 ? Gtk::SORT_DESCENDING : Gtk::SORT_ASCENDING);
 
 	//auto-select the first item in the list
 	Gtk::TreeModel::Row first = recent_session_model->children()[0];
 	if(first) {
-		recent_session_display.get_selection()->select(first);
+		Gtk::TreeModel::iterator fit = recent_session_filter->convert_child_iter_to_iter (first);
+		if (fit) {
+			Gtk::TreeModel::iterator sit = recent_session_sort->convert_child_iter_to_iter (fit);
+			if (sit) {
+				recent_session_display.get_selection()->select (sit);
+			}
+		}
 	}
 
 	return session_snapshot_count;
@@ -1329,7 +1430,7 @@ SessionDialog::recent_session_sort_changed ()
 {
 	int column;
 	SortType order;
-	if (recent_session_model->get_sort_column_id (column, order)) {
+	if (recent_session_sort->get_sort_column_id (column, order)) {
 		int32_t sort = (column + 1) * (order == Gtk::SORT_DESCENDING ? -1 : 1);
 		if (sort != UIConfiguration::instance().get_recent_session_sort()) {
 			UIConfiguration::instance().set_recent_session_sort(sort);
@@ -1405,7 +1506,7 @@ SessionDialog::recent_context_mennu (GdkEventButton *ev)
 		return;
 	}
 
-	Gtk::TreeModel::Path tpath = recent_session_model->get_path(iter);
+	Gtk::TreeModel::Path tpath = recent_session_display.get_model ()->get_path (iter);
 	const bool is_child = tpath.up () && tpath.up ();
 
 	Gtk::Menu* m = ARDOUR_UI::instance()->shared_popup_menu ();
