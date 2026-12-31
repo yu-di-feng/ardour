@@ -83,6 +83,17 @@ Editor::track_canvas_scroll (GdkEventScroll* ev)
 {
 	int direction = ev->direction;
 
+	/* fork: in internal-edit mode, command+control wheel moves the selected
+	 * control points in time from anywhere over the canvas — the event is
+	 * consumed, so it can never scroll the window */
+	if (direction == GDK_SCROLL_UP || direction == GDK_SCROLL_DOWN) {
+		if (current_mouse_mode () == Editing::MouseContent
+		    && Keyboard::modifier_state_equals (ev->state, Keyboard::ModifierMask (Keyboard::PrimaryModifier | Keyboard::SecondaryModifier))
+		    && !get_selection ().points.empty ()) {
+			return adjust_control_point_by_scroll (get_selection ().points.front (), ev);
+		}
+	}
+
 	/* this event arrives without transformation by the canvas, so we have
 	 * to transform the coordinates to be able to look things up.
 	 */
@@ -711,8 +722,8 @@ Editor::canvas_control_point_event (GdkEvent *event, ArdourCanvas::Item* item, C
 /** fork: adjust control point value(s) with the mouse wheel in internal-edit
  *  mode. Physical wheel-up increases the value; gain-like lines use exact
  *  0.1 dB steps (fine-adjust modifier gives 1/10 steps). With the command
- *  and control modifiers held together, the wheel instead moves the points
- *  in time (10 ms per step, 1 ms with fine-adjust; physical wheel-up moves
+ *  and control modifiers held together, the wheel moves the selected points
+ *  in time (100 ms per step, 10 ms with option; physical wheel-up moves
  *  later) without changing the level. Moves the hovered point, or all
  *  co-selected points if the hovered one is part of the selection.
  */
@@ -723,39 +734,50 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 		return false;
 	}
 
-	/* same edit-lock rule as point editing */
-	TimeAxisView& tv = dynamic_cast<EditorAutomationLine*> (&cp->line())->trackview;
-	RouteTimeAxisView* rtv = dynamic_cast<RouteTimeAxisView*> (&tv);
-	AutomationTimeAxisView* atv = dynamic_cast<AutomationTimeAxisView*> (&tv);
-	std::shared_ptr<ARDOUR::Route> r;
-	if (rtv) {
-		r = rtv->route ();
-	} else if (atv) {
-		r = std::dynamic_pointer_cast<ARDOUR::Route> (atv->stripable ());
-	}
-	if (r && r->edit_locked ()) {
-		return false;
-	}
-
+	bool const move_in_time = Keyboard::modifier_state_equals (ev->state, Keyboard::ModifierMask (Keyboard::PrimaryModifier | Keyboard::SecondaryModifier));
 	bool const up = Gtkmm2ext::scroll_direction_is_physical_up (ev->direction);
 	bool const fine = Keyboard::modifier_state_equals (ev->state, ArdourKeyboard::fine_adjust_modifier ());
-	bool const move_in_time = Keyboard::modifier_state_equals (ev->state, Keyboard::ModifierMask (Keyboard::PrimaryModifier | Keyboard::SecondaryModifier));
 
-	/* hovered point, or the whole point selection if it is part of it */
 	std::list<ControlPoint*> points;
-	bool cp_selected = false;
-	for (auto const& p : get_selection ().points) {
-		if (p == cp) {
-			cp_selected = true;
-			break;
+
+	if (move_in_time) {
+		/* canvas-level: all selected points, no hovering required */
+		if (get_selection ().points.empty ()) {
+			return false;
 		}
-	}
-	if (cp_selected) {
 		for (auto const& p : get_selection ().points) {
 			points.push_back (p);
 		}
 	} else {
-		points.push_back (cp);
+		/* same edit-lock rule as point editing */
+		TimeAxisView& tv = dynamic_cast<EditorAutomationLine*> (&cp->line())->trackview;
+		RouteTimeAxisView* rtv = dynamic_cast<RouteTimeAxisView*> (&tv);
+		AutomationTimeAxisView* atv = dynamic_cast<AutomationTimeAxisView*> (&tv);
+		std::shared_ptr<ARDOUR::Route> r;
+		if (rtv) {
+			r = rtv->route ();
+		} else if (atv) {
+			r = std::dynamic_pointer_cast<ARDOUR::Route> (atv->stripable ());
+		}
+		if (r && r->edit_locked ()) {
+			return false;
+		}
+
+		/* hovered point, or the whole point selection if it is part of it */
+		bool cp_selected = false;
+		for (auto const& p : get_selection ().points) {
+			if (p == cp) {
+				cp_selected = true;
+				break;
+			}
+		}
+		if (cp_selected) {
+			for (auto const& p : get_selection ().points) {
+				points.push_back (p);
+			}
+		} else {
+			points.push_back (cp);
+		}
 	}
 
 	typedef std::map<AutomationLine*, std::list<ControlPoint*> > LinePoints;
@@ -764,8 +786,8 @@ Editor::adjust_control_point_by_scroll (ControlPoint* cp, GdkEventScroll* ev)
 		lp[&p->line ()].push_back (p);
 	}
 
-	/* horizontal step: 10 ms per wheel step (1 ms with fine-adjust) */
-	superclock_t const step_sc = Temporal::samples_to_superclock (llround (session ()->sample_rate () / 100.0), TEMPORAL_SAMPLE_RATE);
+	/* horizontal step: 100 ms per wheel step (10 ms with option) */
+	superclock_t const step_sc = Temporal::samples_to_superclock (llround (session ()->sample_rate () / 10.0), TEMPORAL_SAMPLE_RATE);
 
 	begin_reversible_command (move_in_time ? _("move control points") : _("adjust control points"));
 
